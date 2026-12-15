@@ -207,8 +207,8 @@ export class DisplacementColormapNode extends ChladniOverlayNode {
     // PDOM accessibility
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = ResonanceStrings.chladni.a11y.displacementColormapLabelStringProperty;
-    this.descriptionContent = ResonanceStrings.chladni.a11y.displacementColormapDescriptionStringProperty;
+    this.accessibleName = ResonanceStrings.a11y.chladni.displacementColormapLabelStringProperty;
+    this.descriptionContent = ResonanceStrings.a11y.chladni.displacementColormapDescriptionStringProperty;
   }
 
   /**

@@ -52,7 +52,7 @@ export class DisplayOptionsSection extends VBox {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.chladni.a11y.controlPanel.showResonanceCurveLabelStringProperty,
+        accessibleName: ResonanceStrings.a11y.chladni.controls.showResonanceCurveLabelStringProperty,
       },
     );
 
@@ -68,7 +68,7 @@ export class DisplayOptionsSection extends VBox {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.chladni.a11y.controlPanel.showRulerLabelStringProperty,
+        accessibleName: ResonanceStrings.a11y.chladni.controls.showRulerLabelStringProperty,
       },
     );
 
@@ -84,7 +84,7 @@ export class DisplayOptionsSection extends VBox {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.chladni.a11y.controlPanel.showGridLabelStringProperty,
+        accessibleName: ResonanceStrings.a11y.chladni.controls.showGridLabelStringProperty,
       },
     );
 
@@ -100,7 +100,7 @@ export class DisplayOptionsSection extends VBox {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.chladni.a11y.controlPanel.showColormapLabelStringProperty,
+        accessibleName: ResonanceStrings.a11y.chladni.controls.showColormapLabelStringProperty,
       },
     );
 

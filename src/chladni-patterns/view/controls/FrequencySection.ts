@@ -40,7 +40,7 @@ export class FrequencySection extends VBox {
       toggleSweep: () => {
         model.toggleSweep();
       },
-      accessibleName: ResonanceStrings.chladni.a11y.controlPanel.sweepButtonLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.chladni.controls.sweepButtonLabelStringProperty,
     });
 
     super({

@@ -123,8 +123,8 @@ export class OscillatorControlPanel extends Panel {
         top: layoutBounds.minY + ResonanceConstants.CONTROL_PANEL_TOP_MARGIN,
         tagName: "div",
         labelTagName: "h2",
-        labelContent: ResonanceStrings.a11y.resonatorPanel.labelStringProperty,
-        descriptionContent: ResonanceStrings.a11y.resonatorPanel.descriptionStringProperty,
+        labelContent: ResonanceStrings.a11y.controls.resonatorPanel.labelStringProperty,
+        descriptionContent: ResonanceStrings.a11y.controls.resonatorPanel.descriptionStringProperty,
       },
       providedOptions,
     );
@@ -506,10 +506,10 @@ export class OscillatorControlPanel extends Panel {
       arrowsPosition: "bothRight",
       arrowsScale: 0.8,
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.resonatorPanel.resonatorSelectorLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
       // Voicing support
-      voicingNameResponse: ResonanceStrings.a11y.resonatorPanel.resonatorSelectorLabelStringProperty,
-      voicingHintResponse: ResonanceStrings.a11y.resonatorPanel.resonatorSelectorDescriptionStringProperty,
+      voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
+      voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
     });
 
     const resonatorLabel = new Text(ResonanceStrings.controls.resonatorStringProperty, {
@@ -613,10 +613,10 @@ export class OscillatorControlPanel extends Panel {
       trackFillRight: ResonanceColors.gravityToggleOnProperty,
       scale: 0.7,
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.resonatorPanel.gravityToggleLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleLabelStringProperty,
       // Voicing support - announce name on focus
-      voicingNameResponse: ResonanceStrings.a11y.resonatorPanel.gravityToggleLabelStringProperty,
-      voicingHintResponse: ResonanceStrings.a11y.resonatorPanel.gravityToggleDescriptionStringProperty,
+      voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleLabelStringProperty,
+      voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
     });
 
     // Announce state changes via voicing
@@ -655,10 +655,10 @@ export class OscillatorControlPanel extends Panel {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.a11y.resonatorPanel.rulerCheckboxLabelStringProperty,
+        accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
         // Voicing support
-        voicingNameResponse: ResonanceStrings.a11y.resonatorPanel.rulerCheckboxLabelStringProperty,
-        voicingHintResponse: ResonanceStrings.a11y.resonatorPanel.rulerCheckboxDescriptionStringProperty,
+        voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
+        voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
       },
     );
 
@@ -691,10 +691,10 @@ export class OscillatorControlPanel extends Panel {
       checkboxColor: ResonanceColors.textProperty,
       checkboxColorBackground: ResonanceColors.panelFillProperty,
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.resonatorPanel.gridCheckboxLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxLabelStringProperty,
       // Voicing support
-      voicingNameResponse: ResonanceStrings.a11y.resonatorPanel.gridCheckboxLabelStringProperty,
-      voicingHintResponse: ResonanceStrings.a11y.resonatorPanel.gridCheckboxDescriptionStringProperty,
+      voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxLabelStringProperty,
+      voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
     });
 
     // Announce visibility changes via voicing
@@ -729,9 +729,9 @@ export class OscillatorControlPanel extends Panel {
         boxWidth: ResonanceConstants.RULER_CHECKBOX_BOX_WIDTH,
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
-        accessibleName: ResonanceStrings.a11y.resonatorPanel.traceCheckboxLabelStringProperty,
-        voicingNameResponse: ResonanceStrings.a11y.resonatorPanel.traceCheckboxLabelStringProperty,
-        voicingHintResponse: ResonanceStrings.a11y.resonatorPanel.traceCheckboxDescriptionStringProperty,
+        accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxLabelStringProperty,
+        voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxLabelStringProperty,
+        voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
       },
     );
 

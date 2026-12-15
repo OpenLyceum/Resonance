@@ -89,8 +89,8 @@ export class OscillatorDriverControlNode extends Node {
       // Accessibility: make the driver control box accessible as a group
       tagName: "div",
       labelTagName: "h3",
-      labelContent: ResonanceStrings.a11y.driverControl.labelStringProperty,
-      descriptionContent: ResonanceStrings.a11y.driverControl.descriptionStringProperty,
+      labelContent: ResonanceStrings.a11y.controls.driverControl.labelStringProperty,
+      descriptionContent: ResonanceStrings.a11y.controls.driverControl.descriptionStringProperty,
     });
 
     // Grey driver box
@@ -122,7 +122,7 @@ export class OscillatorDriverControlNode extends Node {
       thumbFill: ResonanceColors.toggleThumbProperty,
       scale: TOGGLE_SWITCH_SCALE,
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.driverControl.powerToggleLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.driverControl.powerToggleLabelStringProperty,
     });
     const powerToggleBox = new VBox({
       children: [powerSymbol, powerToggleSwitch],
@@ -186,7 +186,7 @@ export class OscillatorDriverControlNode extends Node {
         model.toggleSweep();
       },
       iconStroke: ResonanceColors.driverTextProperty,
-      accessibleName: ResonanceStrings.a11y.driverControl.sweepButtonLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.driverControl.sweepButtonLabelStringProperty,
     });
 
     // Container for all controls in a row

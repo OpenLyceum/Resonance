@@ -77,6 +77,6 @@ export class StringManager {
    * See the shared OpenLyceum ACCESSIBILITY.md convention.
    */
   public getA11yStrings() {
-    return stringProperties.resonance.a11y;
+    return stringProperties.a11y;
   }
 }

@@ -493,7 +493,7 @@ export class BaseOscillatorScreenView extends ScreenView {
     // Make focusable for keyboard navigation
     rulerNode.tagName = "div";
     rulerNode.focusable = true;
-    rulerNode.accessibleName = ResonanceStrings.a11y.rulerAccessibleNameStringProperty;
+    rulerNode.accessibleName = ResonanceStrings.a11y.controls.rulerAccessibleNameStringProperty;
 
     return rulerNode;
   }

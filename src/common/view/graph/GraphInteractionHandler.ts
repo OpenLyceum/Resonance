@@ -498,7 +498,9 @@ export class GraphInteractionHandler {
       },
     });
 
-    // Add mouse drag support for Y-axis panning
+    // Add mouse drag support for Y-axis panning.
+    // pointer-only: keyboard users pan both axes with arrow keys on the focusable chart area
+    // (RichDragListener in setupPanControls).
     let mouseDragStartY: number | null = null;
     let mouseDragInitialYRange: Range | null = null;
 
@@ -688,7 +690,9 @@ export class GraphInteractionHandler {
       },
     });
 
-    // Add mouse drag support for X-axis panning
+    // Add mouse drag support for X-axis panning.
+    // pointer-only: keyboard users pan both axes with arrow keys on the focusable chart area
+    // (RichDragListener in setupPanControls).
     let mouseDragStartX: number | null = null;
     let mouseDragInitialXRange: Range | null = null;
 
@@ -770,6 +774,8 @@ export class GraphInteractionHandler {
     let dragStartPosition: Vector2 | null = null;
     let dragStartPointerPoint: Vector2 | null = null;
 
+    // pointer-only: moving the graph window is layout chrome; it does not change the data.
+    // Keyboard users read the same graph in place and pan it from the focused chart area.
     const dragListener = new DragListener({
       start: (event) => {
         // Record the starting position of the graph and pointer
@@ -839,6 +845,8 @@ export class GraphInteractionHandler {
     } | null = null;
     let dragStartPointerPoint: Vector2 | null = null;
 
+    // pointer-only: resizing the graph window is layout chrome. Keyboard users pan the
+    // focused chart area with arrow keys instead.
     const dragListener = new DragListener({
       start: (event) => {
         dragStartGraphBounds = {

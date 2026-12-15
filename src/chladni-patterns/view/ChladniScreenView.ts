@@ -292,7 +292,7 @@ export class ChladniScreenView extends ScreenView {
    * Uses utteranceQueue to announce state changes for accessibility.
    */
   private setupAccessibilityAlerts(): void {
-    const a11y = ResonanceStrings.chladni.a11y;
+    const a11y = ResonanceStrings.a11y.chladni;
 
     // Create reusable utterance for resonance alerts
     const resonanceUtterance = new Utterance({
@@ -513,7 +513,7 @@ export class ChladniScreenView extends ScreenView {
       cursor: "nwse-resize",
       tagName: "div",
       focusable: true,
-      accessibleName: ResonanceStrings.chladni.a11y.resizeHandleLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.chladni.resizeHandleLabelStringProperty,
     });
 
     // Track the starting position for the drag
@@ -604,7 +604,7 @@ export class ChladniScreenView extends ScreenView {
       radioButtonOptions: {
         radius: ResonanceConstants.SPEED_RADIO_BUTTON_RADIUS,
       },
-      accessibleName: ResonanceStrings.chladni.a11y.speedControlLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.chladni.speedControlLabelStringProperty,
     });
 
     const playPauseStepButtonGroup = new PlayPauseStepButtonGroup(this.model.isPlayingProperty, {

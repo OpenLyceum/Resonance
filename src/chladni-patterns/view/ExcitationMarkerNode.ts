@@ -105,13 +105,13 @@ export class ExcitationMarkerNode extends VoicingNode {
     // --- Accessibility (PDOM) Setup ---
     this.tagName = "div";
     this.focusable = true;
-    this.accessibleName = ResonanceStrings.chladni.a11y.excitationMarkerLabelStringProperty;
-    this.descriptionContent = ResonanceStrings.chladni.a11y.excitationMarkerDescriptionStringProperty;
+    this.accessibleName = ResonanceStrings.a11y.chladni.excitationMarkerLabelStringProperty;
+    this.descriptionContent = ResonanceStrings.a11y.chladni.excitationMarkerDescriptionStringProperty;
 
     // --- Voicing Setup ---
     // Spoken when the marker receives focus
-    this.voicingNameResponse = ResonanceStrings.chladni.a11y.excitationMarkerLabelStringProperty;
-    this.voicingHintResponse = ResonanceStrings.chladni.a11y.excitationMarkerVoicingHintStringProperty;
+    this.voicingNameResponse = ResonanceStrings.a11y.chladni.excitationMarkerLabelStringProperty;
+    this.voicingHintResponse = ResonanceStrings.a11y.chladni.excitationMarkerVoicingHintStringProperty;
   }
 
   /**

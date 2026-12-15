@@ -53,7 +53,7 @@ export class GrainSection extends VBox {
       yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
       cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
       // Accessibility
-      accessibleName: ResonanceStrings.chladni.a11y.controlPanel.grainsLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.chladni.controls.grainsLabelStringProperty,
     });
 
     // --- Actual Grain Count Display ---
@@ -87,7 +87,7 @@ export class GrainSection extends VBox {
       textFill: replenishTextFillProperty,
       enabledProperty: replenishEnabledProperty,
       // Accessibility
-      accessibleName: ResonanceStrings.chladni.a11y.controlPanel.replenishButtonLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.chladni.controls.replenishButtonLabelStringProperty,
     });
 
     const grainCountRow = new HBox({
@@ -134,7 +134,7 @@ export class GrainSection extends VBox {
         radius: 8,
       },
       // Accessibility
-      accessibleName: ResonanceStrings.chladni.a11y.controlPanel.boundaryModeLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.chladni.controls.boundaryModeLabelStringProperty,
     });
 
     const boundaryModeBox = new HBox({

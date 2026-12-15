@@ -67,8 +67,8 @@ export const ResonanceStrings = {
   // Chladni screen strings
   chladni: strings.resonance.chladni,
 
-  // Accessibility strings for oscillator screen
-  a11y: strings.resonance.a11y,
+  // Accessibility strings for all screens
+  a11y: StringManager.getInstance().getA11yStrings(),
 
   // Keyboard help strings
   keyboardHelp: strings.resonance.keyboardHelp,

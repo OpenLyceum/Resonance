@@ -82,7 +82,7 @@ const rulerVisibleProperty = new BooleanProperty(false);
 const gridVisibleProperty = new BooleanProperty(true);
 const traceEnabledProperty = new BooleanProperty(false);
 const panelStrings = ResonanceStrings.controls;
-const panelA11y = ResonanceStrings.a11y.resonatorPanel;
+const panelA11y = ResonanceStrings.a11y.controls.resonatorPanel;
 
 /** Sim-lifetime string, accessible-name, view and model Properties the panel links to. */
 const panelLinkedProperties = (model: MultipleOscillatorsModel | SingleOscillatorModel): readonly object[] => [

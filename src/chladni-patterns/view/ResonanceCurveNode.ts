@@ -182,10 +182,10 @@ export class ResonanceCurveNode extends Node {
     // --- Accessibility (PDOM) Setup ---
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = ResonanceStrings.chladni.a11y.resonanceCurveLabelStringProperty;
+    this.accessibleName = ResonanceStrings.a11y.chladni.resonanceCurveLabelStringProperty;
 
     // Dynamic description; follows frequency, material, resonance state and the locale
-    const a11yStrings = ResonanceStrings.chladni.a11y;
+    const a11yStrings = ResonanceStrings.a11y.chladni;
     const descriptionProperty = new DerivedProperty(
       [
         model.frequencyProperty,

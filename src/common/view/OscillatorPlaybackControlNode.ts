@@ -46,7 +46,7 @@ export class OscillatorPlaybackControlNode extends HBox {
         radius: ResonanceConstants.SPEED_RADIO_BUTTON_RADIUS,
       },
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.playbackControl.speedControlLabelStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.playbackControl.speedControlLabelStringProperty,
     });
 
     // Play/Pause/Step buttons
@@ -72,8 +72,8 @@ export class OscillatorPlaybackControlNode extends HBox {
       // Accessibility
       tagName: "div",
       labelTagName: "h3",
-      labelContent: ResonanceStrings.a11y.playbackControl.labelStringProperty,
-      descriptionContent: ResonanceStrings.a11y.playbackControl.descriptionStringProperty,
+      labelContent: ResonanceStrings.a11y.controls.playbackControl.labelStringProperty,
+      descriptionContent: ResonanceStrings.a11y.controls.playbackControl.descriptionStringProperty,
     });
   }
 }

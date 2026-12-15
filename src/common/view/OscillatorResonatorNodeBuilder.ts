@@ -71,11 +71,11 @@ export const OscillatorResonatorNodeBuilder = {
   ): ParametricSpringNode {
     // Generate accessible label with resonator number
     const springNumber = index + 1;
-    const springLabel = ResonanceStrings.a11y.resonator.springLabelStringProperty.value.replace(
+    const springLabel = ResonanceStrings.a11y.controls.resonator.springLabelStringProperty.value.replace(
       "{{number}}",
       String(springNumber),
     );
-    const springDescription = ResonanceStrings.a11y.resonator.springDescriptionStringProperty.value.replace(
+    const springDescription = ResonanceStrings.a11y.controls.resonator.springDescriptionStringProperty.value.replace(
       /\{\{number\}\}/g,
       String(springNumber),
     );
@@ -271,14 +271,15 @@ export const OscillatorResonatorNodeBuilder = {
     // Make focusable for keyboard navigation (tab key)
     // Generate accessible label and description with resonator number
     const massNumber = index + 1;
-    const accessibleMassLabel = ResonanceStrings.a11y.resonator.massLabelStringProperty.value.replace(
+    const accessibleMassLabel = ResonanceStrings.a11y.controls.resonator.massLabelStringProperty.value.replace(
       "{{number}}",
       String(massNumber),
     );
-    const accessibleMassDescription = ResonanceStrings.a11y.resonator.massDescriptionStringProperty.value.replace(
-      /\{\{number\}\}/g,
-      String(massNumber),
-    );
+    const accessibleMassDescription =
+      ResonanceStrings.a11y.controls.resonator.massDescriptionStringProperty.value.replace(
+        /\{\{number\}\}/g,
+        String(massNumber),
+      );
 
     massNode.tagName = "div";
     massNode.focusable = true;

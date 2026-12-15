@@ -31,10 +31,10 @@ export class ChladniRulerNode extends ChladniOverlayNode {
     // PDOM accessibility
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = ResonanceStrings.chladni.a11y.rulerLabelStringProperty;
+    this.accessibleName = ResonanceStrings.a11y.chladni.rulerLabelStringProperty;
 
     // Describe the plate dimensions (tracks locale and plate resizes)
-    this.setPlateDescription(ResonanceStrings.chladni.a11y.rulerDescriptionStringProperty);
+    this.setPlateDescription(ResonanceStrings.a11y.chladni.rulerDescriptionStringProperty);
   }
 
   /**

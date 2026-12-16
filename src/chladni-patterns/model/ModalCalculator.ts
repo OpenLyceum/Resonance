@@ -18,6 +18,7 @@
 
 import type { TReadOnlyProperty } from "scenerystack/axon";
 import type { Vector2 } from "scenerystack/dot";
+import { defined } from "../../common/model/defined.js";
 import {
   DAMPING_COEFFICIENT,
   MAX_MODE,
@@ -253,13 +254,13 @@ export class ModalCalculator {
     // updateModeCache fills all four arrays through modeCount before this per-particle loop.
     for (let i = 0; i < modeCount; i++) {
       // Field term: cos(mπx/a)cos(nπy/b) - only position-dependent computation
-      const fieldX = Math.cos(mPiOverA[i]! * physX);
-      const fieldY = Math.cos(nPiOverB[i]! * physY);
+      const fieldX = Math.cos(defined(mPiOverA[i]) * physX);
+      const fieldY = Math.cos(defined(nPiOverB[i]) * physY);
       const fieldTerm = fieldX * fieldY;
 
       // Accumulate with pre-computed coefficients
-      sumReal += fieldTerm * realCoeffs[i]!;
-      sumImag -= fieldTerm * imagCoeffs[i]!;
+      sumReal += fieldTerm * defined(realCoeffs[i]);
+      sumImag -= fieldTerm * defined(imagCoeffs[i]);
     }
 
     // Return magnitude of complex sum with cached normalization

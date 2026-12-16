@@ -11,6 +11,7 @@
  * Final update: y_new = y + (k1 + 2*k2 + 2*k3 + k4) * dt/6
  */
 
+import { defined } from "./defined.js";
 import { type ODEModel, ODESolver, type SubStepCallback } from "./ODESolver.js";
 
 export class RungeKuttaSolver extends ODESolver {
@@ -92,25 +93,27 @@ export class RungeKuttaSolver extends ODESolver {
 
     // k2 = f(t + dt/2, y + k1*dt/2)
     for (let i = 0; i < n; i++) {
-      this.tempState[i] = state[i]! + this.k1[i]! * halfDt;
+      this.tempState[i] = defined(state[i]) + defined(this.k1[i]) * halfDt;
     }
     this.k2.set(model.getDerivatives(halfDt, Array.from(this.tempState)));
 
     // k3 = f(t + dt/2, y + k2*dt/2)
     for (let i = 0; i < n; i++) {
-      this.tempState[i] = state[i]! + this.k2[i]! * halfDt;
+      this.tempState[i] = defined(state[i]) + defined(this.k2[i]) * halfDt;
     }
     this.k3.set(model.getDerivatives(halfDt, Array.from(this.tempState)));
 
     // k4 = f(t + dt, y + k3*dt)
     for (let i = 0; i < n; i++) {
-      this.tempState[i] = state[i]! + this.k3[i]! * dt;
+      this.tempState[i] = defined(state[i]) + defined(this.k3[i]) * dt;
     }
     this.k4.set(model.getDerivatives(dt, Array.from(this.tempState)));
 
     // Update: y_new = y + (k1 + 2*k2 + 2*k3 + k4) * dt/6
     for (let i = 0; i < n; i++) {
-      this.newState[i] = state[i]! + (this.k1[i]! + 2 * this.k2[i]! + 2 * this.k3[i]! + this.k4[i]!) * sixthDt;
+      this.newState[i] =
+        defined(state[i]) +
+        (defined(this.k1[i]) + 2 * defined(this.k2[i]) + 2 * defined(this.k3[i]) + defined(this.k4[i])) * sixthDt;
     }
 
     model.setState(Array.from(this.newState));

@@ -50,9 +50,6 @@ via `StringManager.getA11yStrings()`.
 
 ## Compliance carve-outs
 
-- **Biome `style.noNonNullAssertion`** is disabled only for `AdaptiveRK45Solver.ts`, `RungeKuttaSolver.ts`,
-  and `ModalCalculator.ts`. Their numeric loops index stage arrays bounded by the state dimension or
-  coefficient arrays bounded by the cached mode count.
 - `memory-leak:WebGLParticleRenderer` — Sprites WebGL path needs a real WebGL context unavailable in vitest/happy-dom.
 
 ## Testing

@@ -227,20 +227,6 @@
           }
         }
       }
-    },
-    {
-      "includes": [
-        "src/common/model/AdaptiveRK45Solver.ts",
-        "src/common/model/RungeKuttaSolver.ts",
-        "src/chladni-patterns/model/ModalCalculator.ts"
-      ],
-      "linter": {
-        "rules": {
-          "style": {
-            "noNonNullAssertion": "off"
-          }
-        }
-      }
     }
   ],
   "vcs": {

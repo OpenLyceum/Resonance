@@ -7,6 +7,7 @@
  * difference to estimate the local truncation error.
  */
 
+import { defined } from "./defined.js";
 import { type ODEModel, ODESolver, type SubStepCallback } from "./ODESolver.js";
 
 export class AdaptiveRK45Solver extends ODESolver {
@@ -93,40 +94,40 @@ export class AdaptiveRK45Solver extends ODESolver {
       if (stage === 0) {
         // k1 uses the current state
         for (let i = 0; i < n; i++) {
-          tempState[i] = state[i]!;
+          tempState[i] = defined(state[i]);
         }
       } else {
         // Other stages use weighted sums
         for (let i = 0; i < n; i++) {
-          let sum = state[i]!;
+          let sum = defined(state[i]);
           for (let j = 0; j < stage; j++) {
-            sum += this.b[stage]![j]! * k[j]![i]! * dt;
+            sum += defined(defined(this.b[stage])[j]) * defined(defined(k[j])[i]) * dt;
           }
           tempState[i] = sum;
         }
       }
 
       // Evaluate derivatives
-      const derivatives: number[] = model.getDerivatives(this.a[stage]! * dt, tempState);
+      const derivatives: number[] = model.getDerivatives(defined(this.a[stage]) * dt, tempState);
       for (let i = 0; i < n; i++) {
-        k[stage]![i] = derivatives[i]!;
+        defined(k[stage])[i] = defined(derivatives[i]);
       }
     }
 
     // Compute 5th order solution
     const y5: number[] = Array.from({ length: n }, (_, i) => {
-      let sum = state[i]!;
+      let sum = defined(state[i]);
       for (let j = 0; j < 7; j++) {
-        sum += this.c5[j]! * k[j]![i]! * dt;
+        sum += defined(this.c5[j]) * defined(defined(k[j])[i]) * dt;
       }
       return sum;
     });
 
     // Compute 4th order solution
     const y4: number[] = Array.from({ length: n }, (_, i) => {
-      let sum = state[i]!;
+      let sum = defined(state[i]);
       for (let j = 0; j < 7; j++) {
-        sum += this.c4[j]! * k[j]![i]! * dt;
+        sum += defined(this.c4[j]) * defined(defined(k[j])[i]) * dt;
       }
       return sum;
     });
@@ -134,7 +135,7 @@ export class AdaptiveRK45Solver extends ODESolver {
     // Calculate error
     let maxError = 0;
     for (let i = 0; i < n; i++) {
-      const error = Math.abs(y5[i]! - y4[i]!);
+      const error = Math.abs(defined(y5[i]) - defined(y4[i]));
       maxError = Math.max(maxError, error);
     }
 
@@ -169,18 +170,19 @@ export class AdaptiveRK45Solver extends ODESolver {
     // Simple RK4 step
     const k1: number[] = model.getDerivatives(0, state);
 
-    const temp2: number[] = Array.from({ length: n }, (_, i) => state[i]! + k1[i]! * dt * 0.5);
+    const temp2: number[] = Array.from({ length: n }, (_, i) => defined(state[i]) + defined(k1[i]) * dt * 0.5);
     const k2: number[] = model.getDerivatives(dt * 0.5, temp2);
 
-    const temp3: number[] = Array.from({ length: n }, (_, i) => state[i]! + k2[i]! * dt * 0.5);
+    const temp3: number[] = Array.from({ length: n }, (_, i) => defined(state[i]) + defined(k2[i]) * dt * 0.5);
     const k3: number[] = model.getDerivatives(dt * 0.5, temp3);
 
-    const temp4: number[] = Array.from({ length: n }, (_, i) => state[i]! + k3[i]! * dt);
+    const temp4: number[] = Array.from({ length: n }, (_, i) => defined(state[i]) + defined(k3[i]) * dt);
     const k4: number[] = model.getDerivatives(dt, temp4);
 
     const newState: number[] = Array.from(
       { length: n },
-      (_, i) => state[i]! + ((k1[i]! + 2 * k2[i]! + 2 * k3[i]! + k4[i]!) * dt) / 6,
+      (_, i) =>
+        defined(state[i]) + ((defined(k1[i]) + 2 * defined(k2[i]) + 2 * defined(k3[i]) + defined(k4[i])) * dt) / 6,
     );
 
     model.setState(newState);

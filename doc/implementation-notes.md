@@ -21,7 +21,7 @@ main.ts
   └─ src/chladni-patterns/        ChladniScreen, ChladniModel, ChladniScreenView (independent stack)
 
 src/common/model/
-  ├─ BaseModel.ts                 time control, dt capping, solver strategy
+  ├─ BaseModel.ts                 composes TimeModel; dt capping, solver strategy
   ├─ ResonanceModel.ts            single driven damped oscillator (state + boundary checks + derived analytics)
   ├─ BaseOscillatorScreenModel.ts 1–10 ResonanceModel instances, sweep, shared driver params
   ├─ RungeKuttaSolver.ts, AdaptiveRK45Solver.ts, AnalyticalSolver.ts
@@ -84,7 +84,9 @@ Data flows Model → View through AXON `Property` objects. Model +y is up; views
 | Adaptive RK45 | `adaptiveRK45` | optional |
 | Analytical | `analytical` | closed-form check |
 
-`BaseModel` caps frame dt at 100 ms and sub-steps large deltas. Sub-step callbacks (decimation 4)
+`BaseModel` composes the template-owned `src/common/TimeModel.ts` as `timer` (play/pause, Normal
+1× and Slow 0.1×, elapsed time); `ChladniModel` composes one too and hands its
+`isPlayingProperty` to `PlaybackStateMachine`. `BaseModel` caps frame dt at 100 ms and sub-steps large deltas. Sub-step callbacks (decimation 4)
 feed smooth phase-space graphs on the Phase Analysis screen.
 
 ## Common components

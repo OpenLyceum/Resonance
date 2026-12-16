@@ -32,7 +32,7 @@ describe("ResonanceModel", () => {
         expect(point.time).toBeGreaterThan(previousTime);
         previousTime = point.time;
       }
-      expect(previousTime).toBeCloseTo(model.timeProperty.value, 12);
+      expect(previousTime).toBeCloseTo(model.timer.timeProperty.value, 12);
     }
   });
 
@@ -444,11 +444,11 @@ describe("ResonanceModel", () => {
 
     it("should reset time to zero", () => {
       model.step(1.0, true);
-      expect(model.timeProperty.value).toBeGreaterThan(0);
+      expect(model.timer.timeProperty.value).toBeGreaterThan(0);
 
       model.reset();
 
-      expect(model.timeProperty.value).toBe(0);
+      expect(model.timer.timeProperty.value).toBe(0);
     });
   });
 

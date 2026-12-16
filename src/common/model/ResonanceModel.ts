@@ -211,13 +211,13 @@ export class ResonanceModel extends BaseModel {
 
     // RMS displacement = √(∫x²dt / t)
     this.rmsDisplacementProperty = new DerivedProperty(
-      [this.sumSquaredDisplacementProperty, this.timeProperty],
+      [this.sumSquaredDisplacementProperty, this.timer.timeProperty],
       (sumX2: number, t: number) => (t > 1e-10 ? Math.sqrt(sumX2 / t) : 0),
     );
 
     // RMS velocity = √(∫v²dt / t)
     this.rmsVelocityProperty = new DerivedProperty(
-      [this.sumSquaredVelocityProperty, this.timeProperty],
+      [this.sumSquaredVelocityProperty, this.timer.timeProperty],
       (sumV2: number, t: number) => (t > 1e-10 ? Math.sqrt(sumV2 / t) : 0),
     );
 
@@ -1052,7 +1052,7 @@ export class ResonanceModel extends BaseModel {
       (-k * position - this.dampingProperty.value * velocity - m * this.gravityProperty.value + appliedForce) / m;
 
     this.subStepDataBuffer.push({
-      time: this.timeProperty.value + elapsedTime,
+      time: this.timer.timeProperty.value + elapsedTime,
       position,
       velocity,
       acceleration,

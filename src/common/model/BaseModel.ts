@@ -1,7 +1,7 @@
 /**
  * Abstract base class for physics models with time management and ODE integration
  * Provides infrastructure for:
- * - Time management (play/pause, speed control)
+ * - Time management through the composed template TimeModel (`timer`)
  * - ODE solver management
  * - Stepping logic with frame-rate independence
  *
@@ -12,14 +12,14 @@
  * - reset(): Restore initial conditions
  */
 
-import { BooleanProperty, NumberProperty, type Property, StringUnionProperty } from "scenerystack/axon";
+import type { Property } from "scenerystack/axon";
+import { TimeSpeed } from "scenerystack/scenery-phet";
+import { TimeModel } from "../TimeModel.js";
 import { AdaptiveRK45Solver } from "./AdaptiveRK45Solver.js";
 import { AnalyticalSolver } from "./AnalyticalSolver.js";
 import type { ODEModel, ODESolver, SubStepCallback } from "./ODESolver.js";
 import { RungeKuttaSolver } from "./RungeKuttaSolver.js";
 import { SolverType } from "./SolverType.js";
-
-export type TimeSpeed = "slow" | "normal" | "fast";
 
 /**
  * Data point collected at each sub-step for high-resolution graph plotting.
@@ -33,10 +33,14 @@ export type SubStepDataPoint = {
 };
 
 export abstract class BaseModel implements ODEModel {
-  // Time management
-  public readonly timeProperty: NumberProperty;
-  public readonly isPlayingProperty: BooleanProperty;
-  public readonly timeSpeedProperty: StringUnionProperty<TimeSpeed>;
+  /** Play/pause, Normal (1×) and Slow (0.1×) speeds, and elapsed simulation time. */
+  public readonly timer = new TimeModel({
+    initiallyPlaying: true,
+    timeSpeedMultipliers: new Map([
+      [TimeSpeed.NORMAL, 1],
+      [TimeSpeed.SLOW, 0.1],
+    ]),
+  });
 
   // ODE solver
   protected solver: ODESolver;
@@ -45,21 +49,7 @@ export abstract class BaseModel implements ODEModel {
   // Sub-step callback for data collection (bound once for performance)
   private readonly boundSubStepCallback: SubStepCallback;
 
-  // Time speed multipliers
-  private readonly timeSpeedMultipliers: Record<TimeSpeed, number> = {
-    slow: 0.1,
-    normal: 1.0,
-    fast: 2.0,
-  };
-
   protected constructor(solverTypeProperty: Property<SolverType>) {
-    // Initialize time management properties
-    this.timeProperty = new NumberProperty(0);
-    this.isPlayingProperty = new BooleanProperty(true);
-    this.timeSpeedProperty = new StringUnionProperty<TimeSpeed>("normal", {
-      validValues: ["slow", "normal", "fast"],
-    });
-
     // Initialize solver
     this.solverTypeProperty = solverTypeProperty;
     this.solver = this.createSolver(solverTypeProperty.value);
@@ -102,7 +92,7 @@ export abstract class BaseModel implements ODEModel {
    */
   public step(dt: number, forceStep: boolean = false): void {
     // Only step if playing or forced
-    if (!(this.isPlayingProperty.value || forceStep)) {
+    if (!(this.timer.isPlayingProperty.value || forceStep)) {
       return;
     }
 
@@ -112,7 +102,7 @@ export abstract class BaseModel implements ODEModel {
     // Apply time speed multiplier (only when playing automatically)
     let adjustedDt = cappedDt;
     if (!forceStep) {
-      const speedMultiplier = this.timeSpeedMultipliers[this.timeSpeedProperty.value];
+      const speedMultiplier = this.timer.speedMultiplier;
       adjustedDt = cappedDt * speedMultiplier;
     }
 
@@ -120,7 +110,7 @@ export abstract class BaseModel implements ODEModel {
     this.advanceState(adjustedDt);
 
     // Update time
-    this.timeProperty.value += adjustedDt;
+    this.timer.advance(adjustedDt);
   }
 
   /** Advance state while allowing subclasses to constrain user-controlled motion. */
@@ -150,9 +140,7 @@ export abstract class BaseModel implements ODEModel {
    * Should be called by subclass reset() methods
    */
   protected resetCommon(): void {
-    this.timeProperty.reset();
-    this.isPlayingProperty.reset();
-    this.timeSpeedProperty.reset();
+    this.timer.reset();
   }
 
   /**

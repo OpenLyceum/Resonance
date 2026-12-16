@@ -1,3 +1,4 @@
+import { TimeSpeed } from "scenerystack/scenery-phet";
 import { describe, expect, it } from "vitest";
 import { BaseOscillatorScreenModel } from "../../../src/common/model/BaseOscillatorScreenModel.js";
 import { ResonatorConfigMode } from "../../../src/common/model/ResonatorConfigMode.js";
@@ -32,11 +33,11 @@ describe("shared oscillator driver", () => {
     expect(second.drivingPhaseProperty.value).toBeCloseTo(reference.drivingPhaseProperty.value, 12);
     reference.isDraggingProperty.value = false;
     screen.resonatorCountProperty.value = 1;
-    reference.isPlayingProperty.value = false;
+    reference.timer.isPlayingProperty.value = false;
     screen.step(0.016, true);
     expect(second.drivingPhaseProperty.value).toBeCloseTo(reference.drivingPhaseProperty.value, 12);
     screen.resonatorCountProperty.value = 3;
-    reference.isPlayingProperty.value = true;
+    reference.timer.isPlayingProperty.value = true;
     screen.step(0.02);
     for (const model of screen.resonatorModels) {
       expect(model.drivingPhaseProperty.value).toBeCloseTo(reference.drivingPhaseProperty.value, 12);
@@ -47,7 +48,7 @@ describe("shared oscillator driver", () => {
     const screen = new BaseOscillatorScreenModel(new ResonancePreferencesModel());
     try {
       screen.startSweep();
-      screen.resonanceModel.timeSpeedProperty.value = "slow";
+      screen.resonanceModel.timer.timeSpeedProperty.value = TimeSpeed.SLOW;
       expect(screen.isPlayingProperty.value).toBe(true);
       expect(screen.resonanceModel.drivingEnabledProperty.value).toBe(true);
       screen.isPlayingProperty.value = false;
@@ -82,7 +83,7 @@ describe("BaseOscillatorScreenModel reset", () => {
       expect(model.selectedResonatorIndexProperty.value).toBe(0);
       expect(model.getMass(0)).toBe(initialMass);
       expect(model.getSpringConstant(0)).toBe(initialSpringConstant);
-      expect(model.resonanceModel.timeProperty.value).toBe(0);
+      expect(model.resonanceModel.timer.timeProperty.value).toBe(0);
 
       model.resonatorCountProperty.value = 3;
       for (let i = 0; i < 3; i++) {

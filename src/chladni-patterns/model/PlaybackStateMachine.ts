@@ -12,7 +12,7 @@
  * - paused_sweeping: Animation paused but sweep will resume when playing
  */
 
-import { BooleanProperty, DerivedProperty, StringUnionProperty, type TReadOnlyProperty } from "scenerystack/axon";
+import { type BooleanProperty, DerivedProperty, StringUnionProperty, type TReadOnlyProperty } from "scenerystack/axon";
 
 /**
  * Valid playback state values.
@@ -51,14 +51,17 @@ export class PlaybackStateMachine {
    */
   public readonly isAnimatingProperty: TReadOnlyProperty<boolean>;
 
-  public constructor() {
+  /**
+   * @param isPlayingProperty - the screen clock's play/pause Property (owned by the caller's TimeModel)
+   */
+  public constructor(isPlayingProperty: BooleanProperty) {
     // Initialize state to idle using StringUnionProperty with validation
     this.stateProperty = new StringUnionProperty<PlaybackState>("idle", {
       validValues: PlaybackStateValues,
     });
 
-    // Create isPlayingProperty that stays in sync with state
-    this.isPlayingProperty = new BooleanProperty(false);
+    // The clock's isPlayingProperty stays in sync with state
+    this.isPlayingProperty = isPlayingProperty;
 
     // Derive sweep active from state
     this.isSweepActiveProperty = new DerivedProperty(

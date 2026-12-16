@@ -10,7 +10,7 @@
 
 import type { Bounds2 } from "scenerystack/dot";
 import { HBox, Text } from "scenerystack/scenery";
-import { PlayPauseStepButtonGroup } from "scenerystack/scenery-phet";
+import { PlayPauseStepButtonGroup, TimeSpeed } from "scenerystack/scenery-phet";
 import { AquaRadioButtonGroup } from "scenerystack/sun";
 import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
 import ResonanceColors from "../../ResonanceColors.js";
@@ -22,7 +22,7 @@ export class OscillatorPlaybackControlNode extends HBox {
     // Speed radio buttons
     const speedButtons = [
       {
-        value: "slow",
+        value: TimeSpeed.SLOW,
         createNode: () =>
           new Text(ResonanceStrings.controls.slowStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
@@ -30,7 +30,7 @@ export class OscillatorPlaybackControlNode extends HBox {
           }),
       },
       {
-        value: "normal",
+        value: TimeSpeed.NORMAL,
         createNode: () =>
           new Text(ResonanceStrings.controls.normalStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
@@ -39,7 +39,7 @@ export class OscillatorPlaybackControlNode extends HBox {
       },
     ];
 
-    const speedControl = new AquaRadioButtonGroup(model.resonanceModel.timeSpeedProperty, speedButtons, {
+    const speedControl = new AquaRadioButtonGroup(model.resonanceModel.timer.timeSpeedProperty, speedButtons, {
       orientation: "horizontal",
       spacing: ResonanceConstants.SPEED_CONTROL_SPACING,
       radioButtonOptions: {
@@ -51,7 +51,7 @@ export class OscillatorPlaybackControlNode extends HBox {
     });
 
     // Play/Pause/Step buttons
-    const playPauseStepButtonGroup = new PlayPauseStepButtonGroup(model.resonanceModel.isPlayingProperty, {
+    const playPauseStepButtonGroup = new PlayPauseStepButtonGroup(model.resonanceModel.timer.isPlayingProperty, {
       includeStepBackwardButton: true,
       stepForwardButtonOptions: {
         listener: () => {

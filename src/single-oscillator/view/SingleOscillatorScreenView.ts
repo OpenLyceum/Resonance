@@ -58,7 +58,7 @@ export class SingleOscillatorScreenView extends BaseOscillatorScreenView {
     const plottableProperties: PlottableProperty[] = [
       {
         name: ResonanceStrings.controls.timeStringProperty,
-        property: resonanceModel.timeProperty,
+        property: resonanceModel.timer.timeProperty,
         unit: "s",
         subStepAccessor: (point) => point.time,
       },

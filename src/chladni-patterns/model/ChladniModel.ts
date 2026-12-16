@@ -26,7 +26,9 @@
 
 import { Multilink, NumberProperty, Property, StringUnionProperty } from "scenerystack/axon";
 import { Range, Vector2 } from "scenerystack/dot";
+import { TimeSpeed } from "scenerystack/scenery-phet";
 import { FrequencySweepController } from "../../common/model/FrequencySweepController.js";
+import { TimeModel } from "../../common/TimeModel.js";
 import type { BoundaryMode, GrainCountOption } from "./ChladniConstants.js";
 import {
   DEFAULT_BOUNDARY_MODE,
@@ -52,17 +54,6 @@ export { GRAIN_COUNT_OPTIONS } from "./ChladniConstants.js";
 /**
  * Valid time speed values for the Chladni simulation.
  */
-const ChladniTimeSpeedValues = ["slow", "normal"] as const;
-export type ChladniTimeSpeed = (typeof ChladniTimeSpeedValues)[number];
-
-/**
- * Time speed multipliers matching the oscillator screens.
- */
-const TIME_SPEED_MULTIPLIERS: Record<ChladniTimeSpeed, number> = {
-  slow: 0.1,
-  normal: 1.0,
-};
-
 export class ChladniModel {
   // Material selection
   public readonly materialProperty: Property<MaterialType>;
@@ -73,8 +64,13 @@ export class ChladniModel {
   // Full frequency range
   public readonly frequencyRange: Range;
 
-  // Time speed control (slow = 0.1x, normal = 1.0x)
-  public readonly timeSpeedProperty: StringUnionProperty<ChladniTimeSpeed>;
+  /** Play/pause and the Normal (1×) and Slow (0.1×) speeds, matching the oscillator screens. */
+  public readonly timer = new TimeModel({
+    timeSpeedMultipliers: new Map([
+      [TimeSpeed.NORMAL, 1],
+      [TimeSpeed.SLOW, 0.1],
+    ]),
+  });
 
   // Excitation position (centered model coordinates)
   // This is where the plate is driven (e.g., by a speaker or vibrator)
@@ -163,11 +159,6 @@ export class ChladniModel {
       range: this.frequencyRange,
     });
 
-    // Initialize time speed
-    this.timeSpeedProperty = new StringUnionProperty<ChladniTimeSpeed>("normal", {
-      validValues: ChladniTimeSpeedValues,
-    });
-
     // Initialize excitation position at center of plate
     this.excitationPositionProperty = new Property<Vector2>(new Vector2(DEFAULT_EXCITATION_X, DEFAULT_EXCITATION_Y));
 
@@ -185,7 +176,7 @@ export class ChladniModel {
     this.plateGeometry = new PlateGeometry();
 
     // Create playback state machine
-    this.playbackStateMachine = new PlaybackStateMachine();
+    this.playbackStateMachine = new PlaybackStateMachine(this.timer.isPlayingProperty);
 
     // Create frequency sweep controller
     this.sweepController = new FrequencySweepController({
@@ -211,8 +202,8 @@ export class ChladniModel {
     });
 
     // Update sweep speed when time speed changes
-    this.timeSpeedProperty.lazyLink((speed: ChladniTimeSpeed) => {
-      this.sweepController.setSpeedFactor(TIME_SPEED_MULTIPLIERS[speed]);
+    this.timer.timeSpeedProperty.lazyLink(() => {
+      this.sweepController.setSpeedFactor(this.timer.speedMultiplier);
     });
 
     // Create modal calculator
@@ -315,8 +306,7 @@ export class ChladniModel {
     // The animation runs independently and notifies completion via sweepCompletedEmitter.
 
     // Scale dt by time speed multiplier
-    const speed: ChladniTimeSpeed = this.timeSpeedProperty.value;
-    const adjustedDt = dt * TIME_SPEED_MULTIPLIERS[speed];
+    const adjustedDt = dt * this.timer.speedMultiplier;
 
     // Delegate particle stepping to particle manager
     this.particleManager.step(adjustedDt, (x, y) => this.psi(x, y), forceStep);
@@ -358,7 +348,7 @@ export class ChladniModel {
     this.excitationPositionProperty.reset();
     this.grainCountProperty.reset();
     this.boundaryModeProperty.reset();
-    this.timeSpeedProperty.reset();
+    this.timer.timeSpeedProperty.reset();
 
     // Reset extracted modules
     this.plateGeometry.reset();

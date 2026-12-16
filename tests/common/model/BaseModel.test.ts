@@ -5,10 +5,11 @@
  */
 
 import { Property } from "scenerystack/axon";
+import { TimeSpeed } from "scenerystack/scenery-phet";
 import { beforeEach, describe, expect, it } from "vitest";
 import { AdaptiveRK45Solver } from "../../../src/common/model/AdaptiveRK45Solver.js";
 import { AnalyticalSolver } from "../../../src/common/model/AnalyticalSolver.js";
-import { BaseModel, type TimeSpeed } from "../../../src/common/model/BaseModel.js";
+import { BaseModel } from "../../../src/common/model/BaseModel.js";
 import { RungeKuttaSolver } from "../../../src/common/model/RungeKuttaSolver.js";
 import { SolverType } from "../../../src/common/model/SolverType.js";
 
@@ -69,97 +70,85 @@ describe("BaseModel", () => {
   describe("time management", () => {
     describe("play/pause control", () => {
       it("should default to playing", () => {
-        expect(model.isPlayingProperty.value).toBe(true);
+        expect(model.timer.isPlayingProperty.value).toBe(true);
       });
 
       it("should step when playing", () => {
         model.position = 1;
         model.velocity = 0;
-        model.isPlayingProperty.value = true;
+        model.timer.isPlayingProperty.value = true;
 
-        const initialTime = model.timeProperty.value;
+        const initialTime = model.timer.timeProperty.value;
         model.step(0.1);
 
-        expect(model.timeProperty.value).toBeGreaterThan(initialTime);
+        expect(model.timer.timeProperty.value).toBeGreaterThan(initialTime);
       });
 
       it("should not step when paused", () => {
         model.position = 1;
         model.velocity = 0;
-        model.isPlayingProperty.value = false;
+        model.timer.isPlayingProperty.value = false;
 
         const initialPosition = model.position;
-        const initialTime = model.timeProperty.value;
+        const initialTime = model.timer.timeProperty.value;
 
         model.step(0.1);
 
         expect(model.position).toBe(initialPosition);
-        expect(model.timeProperty.value).toBe(initialTime);
+        expect(model.timer.timeProperty.value).toBe(initialTime);
       });
 
       it("should step when paused if forceStep is true", () => {
         model.position = 1;
         model.velocity = 0;
-        model.isPlayingProperty.value = false;
+        model.timer.isPlayingProperty.value = false;
 
-        const initialTime = model.timeProperty.value;
+        const initialTime = model.timer.timeProperty.value;
         model.step(0.1, true);
 
-        expect(model.timeProperty.value).toBeGreaterThan(initialTime);
+        expect(model.timer.timeProperty.value).toBeGreaterThan(initialTime);
       });
     });
 
     describe("time speed multipliers", () => {
       it("should default to normal speed", () => {
-        expect(model.timeSpeedProperty.value).toBe("normal");
+        expect(model.timer.timeSpeedProperty.value).toBe(TimeSpeed.NORMAL);
       });
 
       it("should step at normal speed with multiplier 1.0", () => {
         model.position = 1;
         model.velocity = 0;
-        model.timeSpeedProperty.value = "normal";
+        model.timer.timeSpeedProperty.value = TimeSpeed.NORMAL;
 
-        const initialTime = model.timeProperty.value;
+        const initialTime = model.timer.timeProperty.value;
         model.step(0.1);
 
         // Normal speed: dt * 1.0 = 0.1
-        expect(model.timeProperty.value).toBeCloseTo(initialTime + 0.1, 5);
+        expect(model.timer.timeProperty.value).toBeCloseTo(initialTime + 0.1, 5);
       });
 
       it("should step at slow speed with multiplier 0.1", () => {
         model.position = 1;
         model.velocity = 0;
-        model.timeSpeedProperty.value = "slow";
+        model.timer.timeSpeedProperty.value = TimeSpeed.SLOW;
 
-        const initialTime = model.timeProperty.value;
+        const initialTime = model.timer.timeProperty.value;
         model.step(0.1);
 
         // Slow speed: dt * 0.1 = 0.01
-        expect(model.timeProperty.value).toBeCloseTo(initialTime + 0.01, 5);
-      });
-
-      it("should step at fast speed with multiplier 2.0", () => {
-        model.position = 1;
-        model.velocity = 0;
-        model.timeSpeedProperty.value = "fast";
-
-        const initialTime = model.timeProperty.value;
-        model.step(0.1);
-
-        // Fast speed: dt * 2.0 = 0.2
-        expect(model.timeProperty.value).toBeCloseTo(initialTime + 0.2, 5);
+        expect(model.timer.timeProperty.value).toBeCloseTo(initialTime + 0.01, 5);
       });
 
       it("should ignore time speed multiplier when forceStep is true", () => {
         model.position = 1;
         model.velocity = 0;
-        model.timeSpeedProperty.value = "slow";
+        model.timer.timeSpeedProperty.value = TimeSpeed.SLOW;
 
-        const initialTime = model.timeProperty.value;
+        const initialTime = model.timer.timeProperty.value;
         model.step(0.1, true);
 
         // Force step should use dt directly without multiplier
-        expect(model.timeProperty.value).toBeCloseTo(initialTime + 0.1, 5);
+        expect(model.timer.timeProperty.value).toBeCloseTo(initialTime + 0.1, 5);
       });
     });
 
@@ -167,24 +156,24 @@ describe("BaseModel", () => {
       it("should cap large dt values at 100ms", () => {
         model.position = 1;
         model.velocity = 0;
-        model.timeSpeedProperty.value = "normal";
+        model.timer.timeSpeedProperty.value = TimeSpeed.NORMAL;
 
-        const initialTime = model.timeProperty.value;
+        const initialTime = model.timer.timeProperty.value;
         model.step(0.5); // 500ms - should be capped to 100ms
 
         // Capped at 0.1s
-        expect(model.timeProperty.value).toBeCloseTo(initialTime + 0.1, 5);
+        expect(model.timer.timeProperty.value).toBeCloseTo(initialTime + 0.1, 5);
       });
 
       it("should not cap small dt values", () => {
         model.position = 1;
         model.velocity = 0;
-        model.timeSpeedProperty.value = "normal";
+        model.timer.timeSpeedProperty.value = TimeSpeed.NORMAL;
 
-        const initialTime = model.timeProperty.value;
+        const initialTime = model.timer.timeProperty.value;
         model.step(0.05);
 
-        expect(model.timeProperty.value).toBeCloseTo(initialTime + 0.05, 5);
+        expect(model.timer.timeProperty.value).toBeCloseTo(initialTime + 0.05, 5);
       });
     });
   });
@@ -245,27 +234,27 @@ describe("BaseModel", () => {
   describe("reset functionality", () => {
     it("should reset time to zero", () => {
       model.step(0.5, true);
-      expect(model.timeProperty.value).toBeGreaterThan(0);
+      expect(model.timer.timeProperty.value).toBeGreaterThan(0);
 
       model.reset();
 
-      expect(model.timeProperty.value).toBe(0);
+      expect(model.timer.timeProperty.value).toBe(0);
     });
 
     it("should reset isPlaying to default", () => {
-      model.isPlayingProperty.value = false;
+      model.timer.isPlayingProperty.value = false;
 
       model.reset();
 
-      expect(model.isPlayingProperty.value).toBe(true);
+      expect(model.timer.isPlayingProperty.value).toBe(true);
     });
 
     it("should reset timeSpeed to default", () => {
-      model.timeSpeedProperty.value = "fast";
+      model.timer.timeSpeedProperty.value = TimeSpeed.SLOW;
 
       model.reset();
 
-      expect(model.timeSpeedProperty.value).toBe("normal");
+      expect(model.timer.timeSpeedProperty.value).toBe(TimeSpeed.NORMAL);
     });
 
     it("should reset model state", () => {
@@ -334,33 +323,31 @@ describe("BaseModel", () => {
       model.position = 1;
       model.velocity = 0;
 
-      expect(model.timeProperty.value).toBe(0);
+      expect(model.timer.timeProperty.value).toBe(0);
 
       model.step(0.1, true);
 
-      expect(model.timeProperty.value).toBeCloseTo(0.1, 5);
+      expect(model.timer.timeProperty.value).toBeCloseTo(0.1, 5);
     });
   });
 
   describe("all TimeSpeed values", () => {
-    const speeds: TimeSpeed[] = ["slow", "normal", "fast"];
-    const multipliers: Record<TimeSpeed, number> = {
-      slow: 0.1,
-      normal: 1.0,
-      fast: 2.0,
-    };
+    const cases: [TimeSpeed, number][] = [
+      [TimeSpeed.SLOW, 0.1],
+      [TimeSpeed.NORMAL, 1.0],
+    ];
 
-    it.each(speeds)("should apply correct multiplier for %s speed", (speed) => {
+    it.each(cases)("should apply correct multiplier for %s speed", (speed, multiplier) => {
       model.position = 1;
       model.velocity = 0;
-      model.timeSpeedProperty.value = speed;
+      model.timer.timeSpeedProperty.value = speed;
 
-      const initialTime = model.timeProperty.value;
+      const initialTime = model.timer.timeProperty.value;
       const dt = 0.08; // Small enough to not be capped
       model.step(dt);
 
-      const expectedTime = initialTime + dt * multipliers[speed];
-      expect(model.timeProperty.value).toBeCloseTo(expectedTime, 5);
+      const expectedTime = initialTime + dt * multiplier;
+      expect(model.timer.timeProperty.value).toBeCloseTo(expectedTime, 5);
     });
   });
 });

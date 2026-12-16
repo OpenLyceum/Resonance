@@ -50,7 +50,6 @@ via `StringManager.getA11yStrings()`.
 
 ## Compliance carve-outs
 
-- **Domain clock:** `BaseModel` / Chladni playback state machines own play/pause and stepping instead of composing fleet-standard `TimeModel`.
 - **Biome `style.noNonNullAssertion`** is disabled only for `AdaptiveRK45Solver.ts`, `RungeKuttaSolver.ts`,
   and `ModalCalculator.ts`. Their numeric loops index stage arrays bounded by the state dimension or
   coefficient arrays bounded by the cached mode count.

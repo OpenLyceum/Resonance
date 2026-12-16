@@ -20,7 +20,6 @@ import { NumberProperty, Property } from "scenerystack/axon";
 import type { ResonancePreferencesModel } from "../../preferences/ResonancePreferencesModel.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import { CircularUpdateGuard } from "../util/index.js";
-import type { TimeSpeed } from "./BaseModel.js";
 import { FrequencySweepController } from "./FrequencySweepController.js";
 import { ResonanceModel } from "./ResonanceModel.js";
 import { ResonatorConfigMode, type ResonatorConfigModeType } from "./ResonatorConfigMode.js";
@@ -72,7 +71,7 @@ export class BaseOscillatorScreenModel {
    * Delegates to the reference resonance model.
    */
   public get isPlayingProperty() {
-    return this.resonanceModel.isPlayingProperty;
+    return this.resonanceModel.timer.isPlayingProperty;
   }
 
   public constructor(preferencesModel: ResonancePreferencesModel, options?: BaseOscillatorScreenModelOptions) {
@@ -96,11 +95,11 @@ export class BaseOscillatorScreenModel {
     // When sweep completes, turn off driving (power off) and stop playback
     this.sweepController.sweepCompletedEmitter.addListener(() => {
       this.resonanceModel.drivingEnabledProperty.value = false;
-      this.resonanceModel.isPlayingProperty.value = false;
+      this.resonanceModel.timer.isPlayingProperty.value = false;
     });
 
     // Pause/resume sweep animation based on playback state
-    this.resonanceModel.isPlayingProperty.lazyLink((isPlaying: boolean) => {
+    this.resonanceModel.timer.isPlayingProperty.lazyLink((isPlaying: boolean) => {
       if (this.sweepController.isSweeping) {
         if (isPlaying) {
           this.sweepController.resumeSweep();
@@ -111,14 +110,8 @@ export class BaseOscillatorScreenModel {
     });
 
     // Update sweep speed factor when time speed changes
-    const timeSpeedMultipliers: Record<string, number> = {
-      slow: 0.1,
-      normal: 1.0,
-      fast: 2.0,
-    };
-    this.resonanceModel.timeSpeedProperty.lazyLink((speed: string) => {
-      const factor = timeSpeedMultipliers[speed] ?? 1.0;
-      this.sweepController.setSpeedFactor(factor);
+    this.resonanceModel.timer.timeSpeedProperty.lazyLink(() => {
+      this.sweepController.setSpeedFactor(this.resonanceModel.timer.speedMultiplier);
     });
 
     // Pre-create all resonator models
@@ -208,11 +201,11 @@ export class BaseOscillatorScreenModel {
       });
 
       // Sync time management
-      ref.isPlayingProperty.link((playing: boolean) => {
-        model.isPlayingProperty.value = playing;
+      ref.timer.isPlayingProperty.link((playing: boolean) => {
+        model.timer.isPlayingProperty.value = playing;
       });
-      ref.timeSpeedProperty.link((speed: TimeSpeed) => {
-        model.timeSpeedProperty.value = speed;
+      ref.timer.timeSpeedProperty.link((speed) => {
+        model.timer.timeSpeedProperty.value = speed;
       });
     }
   }
@@ -345,7 +338,7 @@ export class BaseOscillatorScreenModel {
    */
   public startSweep(): void {
     this.resonanceModel.drivingEnabledProperty.value = true;
-    this.resonanceModel.isPlayingProperty.value = true;
+    this.resonanceModel.timer.isPlayingProperty.value = true;
     this.sweepController.startSweep();
   }
 

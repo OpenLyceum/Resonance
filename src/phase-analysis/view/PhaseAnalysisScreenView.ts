@@ -34,7 +34,7 @@ export class PhaseAnalysisScreenView extends BaseOscillatorScreenView {
       // Time
       {
         name: ResonanceStrings.controls.timeStringProperty,
-        property: resonanceModel.timeProperty,
+        property: resonanceModel.timer.timeProperty,
         unit: "s",
         subStepAccessor: (point) => point.time,
       },

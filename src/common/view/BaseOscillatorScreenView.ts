@@ -163,7 +163,7 @@ export class BaseOscillatorScreenView extends ScreenView {
       gridTopModel: gridTopModel,
       gridBottomModel: gridBottomModel,
       gridCenterX: this.driverNode.centerX,
-      timeSpeedProperty: model.resonanceModel.timeSpeedProperty,
+      timer: model.resonanceModel.timer,
     });
     this.traceNode.visible = false;
     simulationArea.addChild(this.traceNode);

@@ -12,30 +12,18 @@
  * line don't extend outside the visible area.
  */
 
-import type { TReadOnlyProperty } from "scenerystack/axon";
 import type { Bounds2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Circle, Node, Path } from "scenerystack/scenery";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
-import type { TimeSpeed } from "../model/BaseModel.js";
 import type { TraceDataModel } from "../model/TraceDataModel.js";
+import type { TimeModel } from "../TimeModel.js";
 import { OscillatorGridNode } from "./OscillatorGridNode.js";
 
 // Pen dot radius in view coordinates
 const PEN_DOT_RADIUS = 5;
-
-// Time speed multipliers matching BaseModel
-const TIME_SPEED_SLOW = 0.1;
-const TIME_SPEED_NORMAL = 1.0;
-const TIME_SPEED_FAST = 2.0;
-
-const TIME_SPEED_MULTIPLIERS: Record<TimeSpeed, number> = {
-  slow: TIME_SPEED_SLOW,
-  normal: TIME_SPEED_NORMAL,
-  fast: TIME_SPEED_FAST,
-};
 
 export interface OscillatorTraceNodeOptions {
   /** The x-position of the pen (where the trace is written), in view coordinates */
@@ -52,8 +40,8 @@ export interface OscillatorTraceNodeOptions {
   majorSpacing?: number;
   /** Minor divisions per major grid spacing */
   minorDivisionsPerMajor?: number;
-  /** Property for the current time speed (slow/normal/fast) */
-  timeSpeedProperty?: TReadOnlyProperty<TimeSpeed>;
+  /** Clock whose speed multiplier scales the scroll rate */
+  timer?: TimeModel;
 }
 
 export class OscillatorTraceNode extends Node {
@@ -71,8 +59,8 @@ export class OscillatorTraceNode extends Node {
   private readonly gridLeft: number;
   private readonly gridRight: number;
 
-  /** Property for time speed (to sync trace scroll with simulation speed) */
-  private readonly timeSpeedProperty: TReadOnlyProperty<TimeSpeed> | null;
+  /** Clock (to sync trace scroll with simulation speed) */
+  private readonly timer: TimeModel | null;
 
   /** Cumulative scroll offset in view pixels (never wraps, used for point positioning) */
   private scrollOffset = 0;
@@ -127,8 +115,8 @@ export class OscillatorTraceNode extends Node {
     this.scrollingGridContainer = new Node({ children: [this.gridNode] });
     this.addChild(this.scrollingGridContainer);
 
-    // Store time speed property for scroll speed adjustment
-    this.timeSpeedProperty = options.timeSpeedProperty ?? null;
+    // Store the clock for scroll speed adjustment
+    this.timer = options.timer ?? null;
 
     // Trace line path
     this.tracePath = new Path(null, {
@@ -157,7 +145,7 @@ export class OscillatorTraceNode extends Node {
     }
 
     // Apply time speed multiplier to sync scroll with simulation speed
-    const speedMultiplier = this.timeSpeedProperty ? TIME_SPEED_MULTIPLIERS[this.timeSpeedProperty.value] : 1.0;
+    const speedMultiplier = this.timer?.speedMultiplier ?? 1.0;
 
     // Update cumulative scroll offset (never wraps, used for point positioning)
     const scrollDelta = ResonanceConstants.TRACE_SCROLL_SPEED * dt * speedMultiplier;

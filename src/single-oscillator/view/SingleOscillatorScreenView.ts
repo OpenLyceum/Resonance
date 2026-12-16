@@ -13,11 +13,13 @@ import {
 } from "../../common/view/BaseOscillatorScreenView.js";
 import type { ConfigurableGraph } from "../../common/view/graph/ConfigurableGraph.js";
 import type { PlottableProperty } from "../../common/view/graph/PlottableProperty.js";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { SingleOscillatorModel } from "../model/SingleOscillatorModel.js";
 import { OscillatorVectorControlPanel } from "./OscillatorVectorControlPanel.js";
 import { OscillatorVectorNode } from "./OscillatorVectorNode.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 
 export type SingleOscillatorScreenViewOptions = BaseOscillatorScreenViewOptions;
 
@@ -57,37 +59,37 @@ export class SingleOscillatorScreenView extends BaseOscillatorScreenView {
 
     const plottableProperties: PlottableProperty[] = [
       {
-        name: ResonanceStrings.controls.timeStringProperty,
+        name: resonanceStrings.controls.timeStringProperty,
         property: resonanceModel.timer.timeProperty,
         unit: "s",
         subStepAccessor: (point) => point.time,
       },
       {
-        name: ResonanceStrings.controls.positionStringProperty,
+        name: resonanceStrings.controls.positionStringProperty,
         property: resonanceModel.positionProperty,
         unit: "m",
         subStepAccessor: (point) => point.position,
       },
       {
-        name: ResonanceStrings.controls.velocityStringProperty,
+        name: resonanceStrings.controls.velocityStringProperty,
         property: resonanceModel.velocityProperty,
         unit: "m/s",
         subStepAccessor: (point) => point.velocity,
       },
       {
-        name: ResonanceStrings.controls.accelerationStringProperty,
+        name: resonanceStrings.controls.accelerationStringProperty,
         property: resonanceModel.accelerationProperty,
         unit: "m/s\u00B2",
         subStepAccessor: (point) => point.acceleration,
       },
       {
-        name: ResonanceStrings.controls.appliedForceStringProperty,
+        name: resonanceStrings.controls.appliedForceStringProperty,
         property: resonanceModel.appliedForceProperty,
         unit: "N",
         subStepAccessor: (point) => point.appliedForce,
       },
       {
-        name: ResonanceStrings.controls.frequencyStringProperty,
+        name: resonanceStrings.controls.frequencyStringProperty,
         property: resonanceModel.drivingFrequencyProperty,
         unit: "Hz",
       },

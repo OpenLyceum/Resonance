@@ -23,10 +23,12 @@ import {
   type ReadOnlyProperty,
   type TReadOnlyProperty,
 } from "scenerystack/axon";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import { BaseModel, type SubStepDataPoint } from "./BaseModel.js";
 import { assertResonanceState, type ResonanceState } from "./ResonanceState.js";
 import type { SolverType } from "./SolverType.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 
 export class ResonanceModel extends BaseModel {
   // State variables
@@ -1109,7 +1111,7 @@ export type ResonancePreset = {
  * Get the localized name for a preset
  */
 export function getPresetName(preset: ResonancePreset): ReadOnlyProperty<string> {
-  return ResonanceStrings.presets[`${preset.nameKey}StringProperty`];
+  return resonanceStrings.presets[`${preset.nameKey}StringProperty`];
 }
 
 /**

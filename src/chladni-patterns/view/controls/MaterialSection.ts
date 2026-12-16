@@ -7,17 +7,20 @@
 import { type Node, Text, VBox } from "scenerystack/scenery";
 import type { ComboBoxItem } from "scenerystack/sun";
 import { ComboBox } from "scenerystack/sun";
-import { ResonanceStrings } from "../../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../../i18n/StringManager.js";
 import ResonanceColors from "../../../ResonanceColors.js";
 import ResonanceConstants from "../../../ResonanceConstants.js";
 import type { ChladniModel } from "../../model/ChladniModel.js";
 import { MATERIALS, type MaterialType } from "../../model/Material.js";
 import { getMaterialStringProperty } from "../MaterialStrings.js";
 
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const a11yStrings = StringManager.getInstance().getA11yStrings();
+
 export class MaterialSection extends VBox {
   public constructor(model: ChladniModel, comboBoxListParent: Node) {
     // Create label
-    const materialLabel = new Text(ResonanceStrings.chladni.materialStringProperty, {
+    const materialLabel = new Text(resonanceStrings.chladni.materialStringProperty, {
       font: ResonanceConstants.LABEL_FONT,
       fill: ResonanceColors.textProperty,
     });
@@ -38,8 +41,8 @@ export class MaterialSection extends VBox {
       yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
       cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.chladni.controls.materialLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.chladni.controls.materialDescriptionStringProperty,
+      accessibleName: a11yStrings.chladni.controls.materialLabelStringProperty,
+      accessibleHelpText: a11yStrings.chladni.controls.materialDescriptionStringProperty,
     });
 
     super({

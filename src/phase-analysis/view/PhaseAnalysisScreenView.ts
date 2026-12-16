@@ -11,8 +11,10 @@ import {
 } from "../../common/view/BaseOscillatorScreenView.js";
 import type { ConfigurableGraph } from "../../common/view/graph/ConfigurableGraph.js";
 import type { PlottableProperty } from "../../common/view/graph/PlottableProperty.js";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import type { PhaseAnalysisModel } from "../model/PhaseAnalysisModel.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 
 export type PhaseAnalysisScreenViewOptions = BaseOscillatorScreenViewOptions;
 
@@ -33,119 +35,119 @@ export class PhaseAnalysisScreenView extends BaseOscillatorScreenView {
     const plottableProperties: PlottableProperty[] = [
       // Time
       {
-        name: ResonanceStrings.controls.timeStringProperty,
+        name: resonanceStrings.controls.timeStringProperty,
         property: resonanceModel.timer.timeProperty,
         unit: "s",
         subStepAccessor: (point) => point.time,
       },
       // Kinematics
       {
-        name: ResonanceStrings.controls.positionStringProperty,
+        name: resonanceStrings.controls.positionStringProperty,
         property: resonanceModel.positionProperty,
         unit: "m",
         subStepAccessor: (point) => point.position,
       },
       {
-        name: ResonanceStrings.controls.velocityStringProperty,
+        name: resonanceStrings.controls.velocityStringProperty,
         property: resonanceModel.velocityProperty,
         unit: "m/s",
         subStepAccessor: (point) => point.velocity,
       },
       {
-        name: ResonanceStrings.controls.accelerationStringProperty,
+        name: resonanceStrings.controls.accelerationStringProperty,
         property: resonanceModel.accelerationProperty,
         unit: "m/s\u00B2",
         subStepAccessor: (point) => point.acceleration,
       },
       {
-        name: ResonanceStrings.controls.rmsDisplacementStringProperty,
+        name: resonanceStrings.controls.rmsDisplacementStringProperty,
         property: resonanceModel.rmsDisplacementProperty,
         unit: "m",
       },
       {
-        name: ResonanceStrings.controls.rmsVelocityStringProperty,
+        name: resonanceStrings.controls.rmsVelocityStringProperty,
         property: resonanceModel.rmsVelocityProperty,
         unit: "m/s",
       },
       // Forces
       {
-        name: ResonanceStrings.controls.appliedForceStringProperty,
+        name: resonanceStrings.controls.appliedForceStringProperty,
         property: resonanceModel.appliedForceProperty,
         unit: "N",
         subStepAccessor: (point) => point.appliedForce,
       },
       {
-        name: ResonanceStrings.controls.springForceStringProperty,
+        name: resonanceStrings.controls.springForceStringProperty,
         property: resonanceModel.springForceProperty,
         unit: "N",
       },
       {
-        name: ResonanceStrings.controls.dampingForceStringProperty,
+        name: resonanceStrings.controls.dampingForceStringProperty,
         property: resonanceModel.dampingForceProperty,
         unit: "N",
       },
       {
-        name: ResonanceStrings.controls.netForceStringProperty,
+        name: resonanceStrings.controls.netForceStringProperty,
         property: resonanceModel.netForceProperty,
         unit: "N",
       },
       // Energy
       {
-        name: ResonanceStrings.controls.kineticEnergyStringProperty,
+        name: resonanceStrings.controls.kineticEnergyStringProperty,
         property: resonanceModel.kineticEnergyProperty,
         unit: "J",
       },
       {
-        name: ResonanceStrings.controls.springPotentialEnergyStringProperty,
+        name: resonanceStrings.controls.springPotentialEnergyStringProperty,
         property: resonanceModel.springPotentialEnergyProperty,
         unit: "J",
       },
       {
-        name: ResonanceStrings.controls.gravitationalPotentialEnergyStringProperty,
+        name: resonanceStrings.controls.gravitationalPotentialEnergyStringProperty,
         property: resonanceModel.gravitationalPotentialEnergyProperty,
         unit: "J",
       },
       {
-        name: ResonanceStrings.controls.totalPotentialEnergyStringProperty,
+        name: resonanceStrings.controls.totalPotentialEnergyStringProperty,
         property: resonanceModel.potentialEnergyProperty,
         unit: "J",
       },
       {
-        name: ResonanceStrings.controls.totalEnergyStringProperty,
+        name: resonanceStrings.controls.totalEnergyStringProperty,
         property: resonanceModel.totalEnergyProperty,
         unit: "J",
       },
       {
-        name: ResonanceStrings.controls.driverEnergyStringProperty,
+        name: resonanceStrings.controls.driverEnergyStringProperty,
         property: resonanceModel.driverEnergyProperty,
         unit: "J",
       },
       {
-        name: ResonanceStrings.controls.thermalEnergyStringProperty,
+        name: resonanceStrings.controls.thermalEnergyStringProperty,
         property: resonanceModel.thermalEnergyProperty,
         unit: "J",
       },
       // Driver and dimensionless ratios
       {
-        name: ResonanceStrings.controls.driverPositionStringProperty,
+        name: resonanceStrings.controls.driverPositionStringProperty,
         property: resonanceModel.driverPositionProperty,
         unit: "m",
       },
       {
-        name: ResonanceStrings.controls.frequencyRatioStringProperty,
+        name: resonanceStrings.controls.frequencyRatioStringProperty,
         property: resonanceModel.frequencyRatioProperty,
       },
       {
-        name: ResonanceStrings.controls.amplitudeRatioStringProperty,
+        name: resonanceStrings.controls.amplitudeRatioStringProperty,
         property: resonanceModel.amplitudeRatioProperty,
       },
       {
-        name: ResonanceStrings.controls.frequencyStringProperty,
+        name: resonanceStrings.controls.frequencyStringProperty,
         property: resonanceModel.drivingFrequencyProperty,
         unit: "Hz",
       },
       {
-        name: ResonanceStrings.controls.phaseStringProperty,
+        name: resonanceStrings.controls.phaseStringProperty,
         property: resonanceModel.displacementPhaseProperty,
         unit: "rad",
       },

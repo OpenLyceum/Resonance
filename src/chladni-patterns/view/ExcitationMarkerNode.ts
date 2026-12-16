@@ -10,9 +10,11 @@ import { DerivedProperty, Property } from "scenerystack/axon";
 import { Bounds2, Matrix3, Transform3, Vector2 } from "scenerystack/dot";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Circle, Node, RichDragListener, Voicing } from "scenerystack/scenery";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import type { ChladniModel } from "../model/ChladniModel.js";
+
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 // Excitation marker properties
 const EXCITATION_MARKER_RADIUS = 12;
@@ -105,13 +107,13 @@ export class ExcitationMarkerNode extends VoicingNode {
     // --- Accessibility (PDOM) Setup ---
     this.tagName = "div";
     this.focusable = true;
-    this.accessibleName = ResonanceStrings.a11y.chladni.excitationMarkerLabelStringProperty;
-    this.descriptionContent = ResonanceStrings.a11y.chladni.excitationMarkerDescriptionStringProperty;
+    this.accessibleName = a11yStrings.chladni.excitationMarkerLabelStringProperty;
+    this.descriptionContent = a11yStrings.chladni.excitationMarkerDescriptionStringProperty;
 
     // --- Voicing Setup ---
     // Spoken when the marker receives focus
-    this.voicingNameResponse = ResonanceStrings.a11y.chladni.excitationMarkerLabelStringProperty;
-    this.voicingHintResponse = ResonanceStrings.a11y.chladni.excitationMarkerVoicingHintStringProperty;
+    this.voicingNameResponse = a11yStrings.chladni.excitationMarkerLabelStringProperty;
+    this.voicingHintResponse = a11yStrings.chladni.excitationMarkerVoicingHintStringProperty;
   }
 
   /**

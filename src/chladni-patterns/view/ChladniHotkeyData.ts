@@ -7,7 +7,9 @@
  */
 
 import { HotkeyData } from "scenerystack/scenery";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 
 const REPO_NAME = "resonance";
 
@@ -17,7 +19,7 @@ export const ChladniHotkeyData = {
     keys: ["space"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: ResonanceStrings.keyboardHelp.playPauseStringProperty,
+    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.playPauseStringProperty,
   }),
 
   /** Left/Right step the frequency by 10 Hz, Up/Down by 100 Hz. */
@@ -25,7 +27,7 @@ export const ChladniHotkeyData = {
     keys: ["arrowLeft", "arrowRight", "arrowUp", "arrowDown"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: ResonanceStrings.keyboardHelp.adjustFrequencyStringProperty,
+    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.adjustFrequencyStringProperty,
   }),
 
   /** Shift+Left/Right step the frequency by 100 Hz, Shift+Up/Down by 500 Hz. */
@@ -33,7 +35,7 @@ export const ChladniHotkeyData = {
     keys: ["shift+arrowLeft", "shift+arrowRight", "shift+arrowUp", "shift+arrowDown"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: ResonanceStrings.keyboardHelp.largeFrequencyStepsStringProperty,
+    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.largeFrequencyStepsStringProperty,
   }),
 
   /** R resets the screen. */
@@ -41,7 +43,7 @@ export const ChladniHotkeyData = {
     keys: ["r"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: ResonanceStrings.keyboardHelp.resetSimulationStringProperty,
+    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.resetSimulationStringProperty,
   }),
 
   /** Escape stops a running frequency sweep. */
@@ -49,6 +51,6 @@ export const ChladniHotkeyData = {
     keys: ["escape"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: ResonanceStrings.keyboardHelp.stopFrequencySweepStringProperty,
+    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.stopFrequencySweepStringProperty,
   }),
 } as const;

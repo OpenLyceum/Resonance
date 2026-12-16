@@ -12,8 +12,10 @@ import { Shape } from "scenerystack/kite";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Line, Node, Path, Text } from "scenerystack/scenery";
 import { ArrowNode, PhetFont } from "scenerystack/scenery-phet";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 
 // Default grid options
 const DEFAULT_MAJOR_SPACING = 0.05; // 5 cm between major grid lines (meters)
@@ -203,7 +205,7 @@ export class OscillatorGridNode extends Node {
     // Label showing the distance (convert meters to cm)
     const distanceCm = this.majorSpacing * 100;
     const label = new Text(
-      new PatternStringProperty(ResonanceStrings.units.cmPatternStringProperty, { value: distanceCm }),
+      new PatternStringProperty(resonanceStrings.units.cmPatternStringProperty, { value: distanceCm }),
       {
         font: new PhetFont({ size: 12 }),
         fill: ResonanceColors.textProperty,

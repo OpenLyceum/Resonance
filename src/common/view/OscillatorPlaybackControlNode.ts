@@ -12,10 +12,13 @@ import type { Bounds2 } from "scenerystack/dot";
 import { HBox, Text } from "scenerystack/scenery";
 import { PlayPauseStepButtonGroup, TimeSpeed } from "scenerystack/scenery-phet";
 import { AquaRadioButtonGroup } from "scenerystack/sun";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 export class OscillatorPlaybackControlNode extends HBox {
   public constructor(model: BaseOscillatorScreenModel, layoutBounds: Bounds2) {
@@ -24,7 +27,7 @@ export class OscillatorPlaybackControlNode extends HBox {
       {
         value: TimeSpeed.SLOW,
         createNode: () =>
-          new Text(ResonanceStrings.controls.slowStringProperty, {
+          new Text(resonanceStrings.controls.slowStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
             fill: ResonanceColors.textProperty,
           }),
@@ -32,7 +35,7 @@ export class OscillatorPlaybackControlNode extends HBox {
       {
         value: TimeSpeed.NORMAL,
         createNode: () =>
-          new Text(ResonanceStrings.controls.normalStringProperty, {
+          new Text(resonanceStrings.controls.normalStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
             fill: ResonanceColors.textProperty,
           }),
@@ -46,8 +49,8 @@ export class OscillatorPlaybackControlNode extends HBox {
         radius: ResonanceConstants.SPEED_RADIO_BUTTON_RADIUS,
       },
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.controls.playbackControl.speedControlLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.playbackControl.speedControlDescriptionStringProperty,
+      accessibleName: a11yStrings.controls.playbackControl.speedControlLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.playbackControl.speedControlDescriptionStringProperty,
     });
 
     // Play/Pause/Step buttons
@@ -73,8 +76,8 @@ export class OscillatorPlaybackControlNode extends HBox {
       // Accessibility
       tagName: "div",
       labelTagName: "h3",
-      labelContent: ResonanceStrings.a11y.controls.playbackControl.labelStringProperty,
-      descriptionContent: ResonanceStrings.a11y.controls.playbackControl.descriptionStringProperty,
+      labelContent: a11yStrings.controls.playbackControl.labelStringProperty,
+      descriptionContent: a11yStrings.controls.playbackControl.descriptionStringProperty,
     });
   }
 }

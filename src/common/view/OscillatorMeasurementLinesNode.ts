@@ -12,9 +12,11 @@
 import { PatternStringProperty } from "scenerystack/axon";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Line, Node, Rectangle, RichDragListener } from "scenerystack/scenery";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import { type MeasurementLineModel, MeasurementLinesModel } from "../model/MeasurementLineModel.js";
+
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 // --- Named constants (hoisted magic numbers) ---
 
@@ -62,7 +64,7 @@ class MeasurementLineNode extends Node {
     // Make focusable for keyboard navigation
     this.tagName = "div";
     this.focusable = true;
-    this.accessibleName = new PatternStringProperty(ResonanceStrings.a11y.measurementLinePatternStringProperty, {
+    this.accessibleName = new PatternStringProperty(a11yStrings.measurementLinePatternStringProperty, {
       number: lineNumber,
     });
 

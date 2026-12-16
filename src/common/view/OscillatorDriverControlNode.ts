@@ -13,13 +13,16 @@ import { Range } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import { HBox, Node, Path, Rectangle, type TColor, VBox } from "scenerystack/scenery";
 import { ToggleSwitch } from "scenerystack/sun";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
 import { CircularUpdateGuard } from "../util/index.js";
 import { NumberControlFactory } from "./NumberControlFactory.js";
 import { SweepButton } from "./SweepButton.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 // Power symbol geometry
 const POWER_SYMBOL_RADIUS = 9;
@@ -89,8 +92,8 @@ export class OscillatorDriverControlNode extends Node {
       // Accessibility: make the driver control box accessible as a group
       tagName: "div",
       labelTagName: "h3",
-      labelContent: ResonanceStrings.a11y.controls.driverControl.labelStringProperty,
-      descriptionContent: ResonanceStrings.a11y.controls.driverControl.descriptionStringProperty,
+      labelContent: a11yStrings.controls.driverControl.labelStringProperty,
+      descriptionContent: a11yStrings.controls.driverControl.descriptionStringProperty,
     });
 
     // Grey driver box
@@ -122,10 +125,10 @@ export class OscillatorDriverControlNode extends Node {
       thumbFill: ResonanceColors.toggleThumbProperty,
       scale: TOGGLE_SWITCH_SCALE,
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.controls.driverControl.powerToggleLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.driverControl.powerToggleDescriptionStringProperty,
-      accessibleContextResponseLeftValue: ResonanceStrings.a11y.alerts.driverOffStringProperty,
-      accessibleContextResponseRightValue: ResonanceStrings.a11y.alerts.driverOnStringProperty,
+      accessibleName: a11yStrings.controls.driverControl.powerToggleLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.driverControl.powerToggleDescriptionStringProperty,
+      accessibleContextResponseLeftValue: a11yStrings.alerts.driverOffStringProperty,
+      accessibleContextResponseRightValue: a11yStrings.alerts.driverOnStringProperty,
     });
     const powerToggleBox = new VBox({
       children: [powerSymbol, powerToggleSwitch],
@@ -134,14 +137,14 @@ export class OscillatorDriverControlNode extends Node {
 
     // Frequency Control
     const frequencyControl = NumberControlFactory.createScaled({
-      titleProperty: ResonanceStrings.controls.frequencyStringProperty,
-      accessibleName: ResonanceStrings.a11y.controls.driverControl.frequencySliderLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.driverControl.frequencySliderDescriptionStringProperty,
+      titleProperty: resonanceStrings.controls.frequencyStringProperty,
+      accessibleName: a11yStrings.controls.driverControl.frequencySliderLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.driverControl.frequencySliderDescriptionStringProperty,
       numberProperty: model.resonanceModel.drivingFrequencyProperty,
       range: ResonanceConstants.FREQUENCY_RANGE,
       delta: 0.01,
       decimalPlaces: 2,
-      valuePattern: ResonanceStrings.units.hertzPatternStringProperty,
+      valuePattern: resonanceStrings.units.hertzPatternStringProperty,
       trackFill: ResonanceColors.frequencyTrackProperty,
       minorTickSpacing: 0.5,
     });
@@ -175,14 +178,14 @@ export class OscillatorDriverControlNode extends Node {
     );
 
     const amplitudeControl = NumberControlFactory.createScaled({
-      titleProperty: ResonanceStrings.controls.amplitudeStringProperty,
-      accessibleName: ResonanceStrings.a11y.controls.driverControl.amplitudeSliderLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.driverControl.amplitudeSliderDescriptionStringProperty,
+      titleProperty: resonanceStrings.controls.amplitudeStringProperty,
+      accessibleName: a11yStrings.controls.driverControl.amplitudeSliderLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.driverControl.amplitudeSliderDescriptionStringProperty,
       numberProperty: amplitudeCmProperty,
       range: amplitudeRangeCm,
       delta: 0.01,
       decimalPlaces: 2,
-      valuePattern: ResonanceStrings.units.cmPatternStringProperty,
+      valuePattern: resonanceStrings.units.cmPatternStringProperty,
       trackFill: ResonanceColors.amplitudeTrackProperty,
       minorTickSpacing: 0.2,
     });
@@ -193,8 +196,8 @@ export class OscillatorDriverControlNode extends Node {
         model.toggleSweep();
       },
       iconStroke: ResonanceColors.driverTextProperty,
-      accessibleName: ResonanceStrings.a11y.controls.driverControl.sweepButtonLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.driverControl.sweepButtonDescriptionStringProperty,
+      accessibleName: a11yStrings.controls.driverControl.sweepButtonLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.driverControl.sweepButtonDescriptionStringProperty,
     });
 
     // Container for all controls in a row

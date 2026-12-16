@@ -13,12 +13,14 @@ import { type Bounds2, Vector2, Vector2Property } from "scenerystack/dot";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Color, LinearGradient, Node, type Path, Rectangle, RichDragListener, Text } from "scenerystack/scenery";
 import { ParametricSpringNode, PhetFont } from "scenerystack/scenery-phet";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
 import type { ResonanceModel } from "../model/ResonanceModel.js";
 import { CircularUpdateGuard } from "../util/index.js";
+
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 // Named constants for magic numbers
 const MASS_BOX_CORNER_RADIUS = 3;
@@ -71,11 +73,11 @@ export const OscillatorResonatorNodeBuilder = {
   ): ParametricSpringNode {
     // Generate accessible label with resonator number
     const springNumber = index + 1;
-    const springLabel = ResonanceStrings.a11y.controls.resonator.springLabelStringProperty.value.replace(
+    const springLabel = a11yStrings.controls.resonator.springLabelStringProperty.value.replace(
       "{{number}}",
       String(springNumber),
     );
-    const springDescription = ResonanceStrings.a11y.controls.resonator.springDescriptionStringProperty.value.replace(
+    const springDescription = a11yStrings.controls.resonator.springDescriptionStringProperty.value.replace(
       /\{\{number\}\}/g,
       String(springNumber),
     );
@@ -272,15 +274,14 @@ export const OscillatorResonatorNodeBuilder = {
     // Make focusable for keyboard navigation (tab key)
     // Generate accessible label and description with resonator number
     const massNumber = index + 1;
-    const accessibleMassLabel = ResonanceStrings.a11y.controls.resonator.massLabelStringProperty.value.replace(
+    const accessibleMassLabel = a11yStrings.controls.resonator.massLabelStringProperty.value.replace(
       "{{number}}",
       String(massNumber),
     );
-    const accessibleMassDescription =
-      ResonanceStrings.a11y.controls.resonator.massDescriptionStringProperty.value.replace(
-        /\{\{number\}\}/g,
-        String(massNumber),
-      );
+    const accessibleMassDescription = a11yStrings.controls.resonator.massDescriptionStringProperty.value.replace(
+      /\{\{number\}\}/g,
+      String(massNumber),
+    );
 
     massNode.tagName = "div";
     massNode.focusable = true;

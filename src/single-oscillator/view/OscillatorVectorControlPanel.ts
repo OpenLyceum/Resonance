@@ -10,9 +10,11 @@ import { BooleanProperty } from "scenerystack/axon";
 import { HBox, Text, VBox } from "scenerystack/scenery";
 import { ArrowNode } from "scenerystack/scenery-phet";
 import { Checkbox, Panel } from "scenerystack/sun";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 
 // Arrow icon dimensions for the checkboxes
 const ICON_ARROW_LENGTH = 20;
@@ -46,7 +48,7 @@ export class OscillatorVectorControlPanel extends Panel {
 
     const velocityLabel = new HBox({
       children: [
-        new Text(ResonanceStrings.controls.velocityStringProperty, {
+        new Text(resonanceStrings.controls.velocityStringProperty, {
           font: ResonanceConstants.CONTROL_FONT,
           fill: ResonanceColors.textProperty,
         }),
@@ -59,7 +61,7 @@ export class OscillatorVectorControlPanel extends Panel {
       boxWidth: CHECKBOX_BOX_WIDTH,
       checkboxColor: ResonanceColors.textProperty,
       checkboxColorBackground: ResonanceColors.panelFillProperty,
-      accessibleName: ResonanceStrings.controls.velocityStringProperty,
+      accessibleName: resonanceStrings.controls.velocityStringProperty,
     });
 
     // Create acceleration checkbox with yellow arrow icon
@@ -73,7 +75,7 @@ export class OscillatorVectorControlPanel extends Panel {
 
     const accelerationLabel = new HBox({
       children: [
-        new Text(ResonanceStrings.controls.accelerationStringProperty, {
+        new Text(resonanceStrings.controls.accelerationStringProperty, {
           font: ResonanceConstants.CONTROL_FONT,
           fill: ResonanceColors.textProperty,
         }),
@@ -86,7 +88,7 @@ export class OscillatorVectorControlPanel extends Panel {
       boxWidth: CHECKBOX_BOX_WIDTH,
       checkboxColor: ResonanceColors.textProperty,
       checkboxColorBackground: ResonanceColors.panelFillProperty,
-      accessibleName: ResonanceStrings.controls.accelerationStringProperty,
+      accessibleName: resonanceStrings.controls.accelerationStringProperty,
     });
 
     // Create applied force checkbox with orange arrow icon
@@ -100,7 +102,7 @@ export class OscillatorVectorControlPanel extends Panel {
 
     const appliedForceLabel = new HBox({
       children: [
-        new Text(ResonanceStrings.controls.appliedForceStringProperty, {
+        new Text(resonanceStrings.controls.appliedForceStringProperty, {
           font: ResonanceConstants.CONTROL_FONT,
           fill: ResonanceColors.textProperty,
         }),
@@ -113,7 +115,7 @@ export class OscillatorVectorControlPanel extends Panel {
       boxWidth: CHECKBOX_BOX_WIDTH,
       checkboxColor: ResonanceColors.textProperty,
       checkboxColorBackground: ResonanceColors.panelFillProperty,
-      accessibleName: ResonanceStrings.controls.appliedForceStringProperty,
+      accessibleName: resonanceStrings.controls.appliedForceStringProperty,
     });
 
     // Arrange checkboxes vertically

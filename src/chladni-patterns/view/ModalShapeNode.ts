@@ -17,7 +17,9 @@ import { Bounds2, roundSymmetric } from "scenerystack/dot";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { StringUtils } from "scenerystack/phetcommon";
 import { CanvasNode, type CanvasNodeOptions } from "scenerystack/scenery";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
+
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 /**
  * Represents a mode selection (m, n) for the Chladni plate.
@@ -79,12 +81,12 @@ export class ModalShapeNode extends CanvasNode {
     // PDOM accessibility
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = ResonanceStrings.a11y.chladni.modalShapeLabelStringProperty;
-    this.ariaLabel = ResonanceStrings.a11y.chladni.modalShapeLabelStringProperty;
+    this.accessibleName = a11yStrings.chladni.modalShapeLabelStringProperty;
+    this.ariaLabel = a11yStrings.chladni.modalShapeLabelStringProperty;
 
     // Dynamic description that updates with mode selection
     const descriptionProperty = new DerivedProperty(
-      [selectedModeProperty, ResonanceStrings.a11y.chladni.modalShapeDescriptionStringProperty],
+      [selectedModeProperty, a11yStrings.chladni.modalShapeDescriptionStringProperty],
       (mode, pattern) => StringUtils.fillIn(pattern, { m: mode.m, n: mode.n }),
     );
     this.descriptionContent = descriptionProperty;

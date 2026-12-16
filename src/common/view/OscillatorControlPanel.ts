@@ -33,7 +33,7 @@ import {
 import { GridIcon, type NumberControl } from "scenerystack/scenery-phet";
 import type { ComboBoxItem } from "scenerystack/sun";
 import { Checkbox, ComboBox, NumberSpinner, Panel, type PanelOptions, ToggleSwitch } from "scenerystack/sun";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
@@ -43,6 +43,9 @@ import type { ResonatorConfigModeType } from "../model/ResonatorConfigMode.js";
 import { ResonatorConfigMode } from "../model/ResonatorConfigMode.js";
 import { ListenerTracker } from "../util/index.js";
 import { NumberControlFactory } from "./NumberControlFactory.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 type OscillatorControlPanelSelfOptions = {
   /**
@@ -123,8 +126,8 @@ export class OscillatorControlPanel extends Panel {
         top: layoutBounds.minY + ResonanceConstants.CONTROL_PANEL_TOP_MARGIN,
         tagName: "div",
         labelTagName: "h2",
-        labelContent: ResonanceStrings.a11y.controls.resonatorPanel.labelStringProperty,
-        descriptionContent: ResonanceStrings.a11y.controls.resonatorPanel.descriptionStringProperty,
+        labelContent: a11yStrings.controls.resonatorPanel.labelStringProperty,
+        descriptionContent: a11yStrings.controls.resonatorPanel.descriptionStringProperty,
       },
       providedOptions,
     );
@@ -351,13 +354,13 @@ export class OscillatorControlPanel extends Panel {
     const presetComboBoxListParent = new Node();
 
     const presetComboBox = new ComboBox(presetProperty, comboBoxItems, presetComboBoxListParent, {
-      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.presetLabelStringProperty,
+      accessibleName: a11yStrings.controls.resonatorPanel.presetLabelStringProperty,
       xMargin: ResonanceConstants.COMBO_BOX_X_MARGIN,
       yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
       cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
     });
 
-    const presetLabel = new Text(ResonanceStrings.controls.resonatorConfigStringProperty, {
+    const presetLabel = new Text(resonanceStrings.controls.resonatorConfigStringProperty, {
       font: ResonanceConstants.LABEL_FONT,
       fill: ResonanceColors.textProperty,
     });
@@ -387,9 +390,9 @@ export class OscillatorControlPanel extends Panel {
    */
   private static createResonatorCountControl(model: BaseOscillatorScreenModel): NumberControl {
     return NumberControlFactory.create({
-      titleProperty: ResonanceStrings.controls.resonatorsStringProperty,
-      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.resonatorCountLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.resonatorCountDescriptionStringProperty,
+      titleProperty: resonanceStrings.controls.resonatorsStringProperty,
+      accessibleName: a11yStrings.controls.resonatorPanel.resonatorCountLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.resonatorPanel.resonatorCountDescriptionStringProperty,
       numberProperty: model.resonatorCountProperty,
       range: ResonanceConstants.RESONATOR_COUNT_RANGE,
       delta: 1,
@@ -421,7 +424,7 @@ export class OscillatorControlPanel extends Panel {
     configBox: VBox;
     comboBoxListParent: Node;
   } {
-    const configLabel = new Text(ResonanceStrings.controls.resonatorConfigStringProperty, {
+    const configLabel = new Text(resonanceStrings.controls.resonatorConfigStringProperty, {
       font: ResonanceConstants.LABEL_FONT,
       fill: ResonanceColors.textProperty,
     });
@@ -430,35 +433,35 @@ export class OscillatorControlPanel extends Panel {
       {
         value: ResonatorConfigMode.SAME_SPRING_CONSTANT,
         createNode: () =>
-          new Text(ResonanceStrings.controls.sameSpringConstantStringProperty, {
+          new Text(resonanceStrings.controls.sameSpringConstantStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
           }),
       },
       {
         value: ResonatorConfigMode.SAME_MASS,
         createNode: () =>
-          new Text(ResonanceStrings.controls.sameMassStringProperty, {
+          new Text(resonanceStrings.controls.sameMassStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
           }),
       },
       {
         value: ResonatorConfigMode.MIXED,
         createNode: () =>
-          new Text(ResonanceStrings.controls.mixedStringProperty, {
+          new Text(resonanceStrings.controls.mixedStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
           }),
       },
       {
         value: ResonatorConfigMode.SAME_FREQUENCY,
         createNode: () =>
-          new Text(ResonanceStrings.controls.sameFrequencyStringProperty, {
+          new Text(resonanceStrings.controls.sameFrequencyStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
           }),
       },
       {
         value: ResonatorConfigMode.CUSTOM,
         createNode: () =>
-          new Text(ResonanceStrings.controls.customStringProperty, {
+          new Text(resonanceStrings.controls.customStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
           }),
       },
@@ -467,8 +470,8 @@ export class OscillatorControlPanel extends Panel {
     const comboBoxListParent = new Node();
 
     const configComboBox = new ComboBox(model.resonatorConfigProperty, comboBoxItems, comboBoxListParent, {
-      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.configLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.configDescriptionStringProperty,
+      accessibleName: a11yStrings.controls.resonatorPanel.configLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.resonatorPanel.configDescriptionStringProperty,
       xMargin: ResonanceConstants.COMBO_BOX_X_MARGIN,
       yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
       cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
@@ -511,14 +514,14 @@ export class OscillatorControlPanel extends Panel {
       arrowsPosition: "bothRight",
       arrowsScale: 0.8,
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
+      accessibleName: a11yStrings.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
       // Voicing support
-      voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
-      voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
+      voicingNameResponse: a11yStrings.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
+      voicingHintResponse: a11yStrings.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
     });
 
-    const resonatorLabel = new Text(ResonanceStrings.controls.resonatorStringProperty, {
+    const resonatorLabel = new Text(resonanceStrings.controls.resonatorStringProperty, {
       font: ResonanceConstants.TITLE_FONT,
       fill: ResonanceColors.textProperty,
     });
@@ -544,25 +547,25 @@ export class OscillatorControlPanel extends Panel {
     const displaySpringConstantProperty = new NumberProperty(model.resonanceModel.springConstantProperty.value);
 
     const massControl = NumberControlFactory.create({
-      titleProperty: ResonanceStrings.controls.massSimpleStringProperty,
-      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.massControlLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.massControlDescriptionStringProperty,
+      titleProperty: resonanceStrings.controls.massSimpleStringProperty,
+      accessibleName: a11yStrings.controls.resonatorPanel.massControlLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.resonatorPanel.massControlDescriptionStringProperty,
       numberProperty: displayMassProperty,
       range: ResonanceConstants.MASS_RANGE,
       delta: 0.01,
       decimalPlaces: 2,
-      valuePattern: ResonanceStrings.units.kgPatternStringProperty,
+      valuePattern: resonanceStrings.units.kgPatternStringProperty,
     });
 
     const springConstantControl = NumberControlFactory.create({
-      titleProperty: ResonanceStrings.controls.springConstantSimpleStringProperty,
-      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.springConstantControlLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.springConstantControlDescriptionStringProperty,
+      titleProperty: resonanceStrings.controls.springConstantSimpleStringProperty,
+      accessibleName: a11yStrings.controls.resonatorPanel.springConstantControlLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.resonatorPanel.springConstantControlDescriptionStringProperty,
       numberProperty: displaySpringConstantProperty,
       range: ResonanceConstants.SPRING_CONSTANT_RANGE,
       delta: 1,
       decimalPlaces: 0,
-      valuePattern: ResonanceStrings.units.newtonPerMeterPatternStringProperty,
+      valuePattern: resonanceStrings.units.newtonPerMeterPatternStringProperty,
     });
 
     return {
@@ -587,11 +590,11 @@ export class OscillatorControlPanel extends Panel {
 
     // Initialize with first resonator's frequency
     const freq = model.getResonatorModel(0).naturalFrequencyHzProperty.value;
-    const valueWithUnit = ResonanceStrings.units.hertzPatternStringProperty.value.replace(
+    const valueWithUnit = resonanceStrings.units.hertzPatternStringProperty.value.replace(
       "{{value}}",
       toFixed(freq, 3),
     );
-    naturalFrequencyText.string = `${ResonanceStrings.controls.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
+    naturalFrequencyText.string = `${resonanceStrings.controls.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
 
     const naturalFrequencyBox = new AlignBox(naturalFrequencyText, {
       alignBounds: new Bounds2(0, 0, ResonanceConstants.SEPARATOR_WIDTH, 0),
@@ -605,14 +608,14 @@ export class OscillatorControlPanel extends Panel {
    */
   private static createDampingControl(model: BaseOscillatorScreenModel): NumberControl {
     return NumberControlFactory.create({
-      titleProperty: ResonanceStrings.controls.dampingStringProperty,
-      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.dampingControlLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.dampingControlDescriptionStringProperty,
+      titleProperty: resonanceStrings.controls.dampingStringProperty,
+      accessibleName: a11yStrings.controls.resonatorPanel.dampingControlLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.resonatorPanel.dampingControlDescriptionStringProperty,
       numberProperty: model.resonanceModel.dampingProperty,
       range: ResonanceConstants.DAMPING_RANGE,
       delta: 0.1,
       decimalPlaces: 1,
-      valuePattern: ResonanceStrings.units.dampingUnitsPatternStringProperty,
+      valuePattern: resonanceStrings.units.dampingUnitsPatternStringProperty,
     });
   }
 
@@ -625,23 +628,23 @@ export class OscillatorControlPanel extends Panel {
       trackFillRight: ResonanceColors.gravityToggleOnProperty,
       scale: 0.7,
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
-      accessibleContextResponseLeftValue: ResonanceStrings.a11y.alerts.gravityOffStringProperty,
-      accessibleContextResponseRightValue: ResonanceStrings.a11y.alerts.gravityOnStringProperty,
+      accessibleName: a11yStrings.controls.resonatorPanel.gravityToggleLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
+      accessibleContextResponseLeftValue: a11yStrings.alerts.gravityOffStringProperty,
+      accessibleContextResponseRightValue: a11yStrings.alerts.gravityOnStringProperty,
       // Voicing support - announce name on focus
-      voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleLabelStringProperty,
-      voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
+      voicingNameResponse: a11yStrings.controls.resonatorPanel.gravityToggleLabelStringProperty,
+      voicingHintResponse: a11yStrings.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
     });
 
     // Announce state changes via voicing
-    const alerts = ResonanceStrings.a11y.alerts;
+    const alerts = a11yStrings.alerts;
     gravityEnabledProperty.lazyLink((enabled: boolean) => {
       const announcement = enabled ? alerts.gravityOnStringProperty.value : alerts.gravityOffStringProperty.value;
       voicingUtteranceQueue.addToBack(announcement);
     });
 
-    const gravityLabel = new Text(ResonanceStrings.controls.gravityStringProperty, {
+    const gravityLabel = new Text(resonanceStrings.controls.gravityStringProperty, {
       font: ResonanceConstants.LABEL_FONT,
       fill: ResonanceColors.textProperty,
     });
@@ -661,7 +664,7 @@ export class OscillatorControlPanel extends Panel {
   ): Checkbox {
     const checkbox = new Checkbox(
       rulerVisibleProperty,
-      new Text(ResonanceStrings.controls.rulerStringProperty, {
+      new Text(resonanceStrings.controls.rulerStringProperty, {
         font: ResonanceConstants.CONTROL_FONT,
         fill: ResonanceColors.textProperty,
       }),
@@ -670,19 +673,19 @@ export class OscillatorControlPanel extends Panel {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
-        accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
-        accessibleContextResponseChecked: ResonanceStrings.a11y.alerts.rulerShownStringProperty,
-        accessibleContextResponseUnchecked: ResonanceStrings.a11y.alerts.rulerHiddenStringProperty,
+        accessibleName: a11yStrings.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
+        accessibleHelpText: a11yStrings.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
+        accessibleContextResponseChecked: a11yStrings.alerts.rulerShownStringProperty,
+        accessibleContextResponseUnchecked: a11yStrings.alerts.rulerHiddenStringProperty,
         // Voicing support
-        voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
-        voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
+        voicingNameResponse: a11yStrings.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
+        voicingHintResponse: a11yStrings.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
       },
     );
 
     // Announce visibility changes via voicing
     listenerTracker.lazyLink(rulerVisibleProperty, (visible: boolean) => {
-      const alerts = ResonanceStrings.a11y.alerts;
+      const alerts = a11yStrings.alerts;
       const announcement = visible ? alerts.rulerShownStringProperty.value : alerts.rulerHiddenStringProperty.value;
       voicingUtteranceQueue.addToBack(announcement);
     });
@@ -709,18 +712,18 @@ export class OscillatorControlPanel extends Panel {
       checkboxColor: ResonanceColors.textProperty,
       checkboxColorBackground: ResonanceColors.panelFillProperty,
       // Accessibility
-      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
-      accessibleContextResponseChecked: ResonanceStrings.a11y.alerts.gridShownStringProperty,
-      accessibleContextResponseUnchecked: ResonanceStrings.a11y.alerts.gridHiddenStringProperty,
+      accessibleName: a11yStrings.controls.resonatorPanel.gridCheckboxLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
+      accessibleContextResponseChecked: a11yStrings.alerts.gridShownStringProperty,
+      accessibleContextResponseUnchecked: a11yStrings.alerts.gridHiddenStringProperty,
       // Voicing support
-      voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxLabelStringProperty,
-      voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
+      voicingNameResponse: a11yStrings.controls.resonatorPanel.gridCheckboxLabelStringProperty,
+      voicingHintResponse: a11yStrings.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
     });
 
     // Announce visibility changes via voicing
     listenerTracker.lazyLink(gridVisibleProperty, (visible: boolean) => {
-      const gridAlerts = ResonanceStrings.a11y.alerts;
+      const gridAlerts = a11yStrings.alerts;
       const announcement = visible
         ? gridAlerts.gridShownStringProperty.value
         : gridAlerts.gridHiddenStringProperty.value;
@@ -742,7 +745,7 @@ export class OscillatorControlPanel extends Panel {
   ): Checkbox {
     const checkbox = new Checkbox(
       traceEnabledProperty,
-      new Text(ResonanceStrings.controls.traceStringProperty, {
+      new Text(resonanceStrings.controls.traceStringProperty, {
         font: ResonanceConstants.CONTROL_FONT,
         fill: ResonanceColors.textProperty,
       }),
@@ -750,12 +753,12 @@ export class OscillatorControlPanel extends Panel {
         boxWidth: ResonanceConstants.RULER_CHECKBOX_BOX_WIDTH,
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
-        accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxLabelStringProperty,
-        accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
-        accessibleContextResponseChecked: ResonanceStrings.a11y.alerts.traceStartedStringProperty,
-        accessibleContextResponseUnchecked: ResonanceStrings.a11y.alerts.traceStoppedStringProperty,
-        voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxLabelStringProperty,
-        voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
+        accessibleName: a11yStrings.controls.resonatorPanel.traceCheckboxLabelStringProperty,
+        accessibleHelpText: a11yStrings.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
+        accessibleContextResponseChecked: a11yStrings.alerts.traceStartedStringProperty,
+        accessibleContextResponseUnchecked: a11yStrings.alerts.traceStoppedStringProperty,
+        voicingNameResponse: a11yStrings.controls.resonatorPanel.traceCheckboxLabelStringProperty,
+        voicingHintResponse: a11yStrings.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
       },
     );
 
@@ -771,7 +774,7 @@ export class OscillatorControlPanel extends Panel {
 
     // Announce trace state changes via voicing
     listenerTracker.lazyLink(traceEnabledProperty, (enabled: boolean) => {
-      const traceAlerts = ResonanceStrings.a11y.alerts;
+      const traceAlerts = a11yStrings.alerts;
       const announcement = enabled
         ? traceAlerts.traceStartedStringProperty.value
         : traceAlerts.traceStoppedStringProperty.value;
@@ -882,11 +885,11 @@ export class OscillatorControlPanel extends Panel {
     const updateNaturalFrequency = () => {
       const index = this.model.selectedResonatorIndexProperty.value;
       const freq = this.model.getResonatorModel(index).naturalFrequencyHzProperty.value;
-      const valueWithUnit = ResonanceStrings.units.hertzPatternStringProperty.value.replace(
+      const valueWithUnit = resonanceStrings.units.hertzPatternStringProperty.value.replace(
         "{{value}}",
         toFixed(freq, 3),
       );
-      this.naturalFrequencyText.string = `${ResonanceStrings.controls.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
+      this.naturalFrequencyText.string = `${resonanceStrings.controls.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
     };
 
     this.listenerTracker.link(this.model.selectedResonatorIndexProperty, updateNaturalFrequency);
@@ -895,8 +898,8 @@ export class OscillatorControlPanel extends Panel {
     }
 
     // Also update when locale changes (string properties update)
-    this.listenerTracker.link(ResonanceStrings.units.hertzPatternStringProperty, updateNaturalFrequency);
-    this.listenerTracker.link(ResonanceStrings.controls.frequencyEqualsStringProperty, updateNaturalFrequency);
+    this.listenerTracker.link(resonanceStrings.units.hertzPatternStringProperty, updateNaturalFrequency);
+    this.listenerTracker.link(resonanceStrings.controls.frequencyEqualsStringProperty, updateNaturalFrequency);
   }
 
   public reset(): void {

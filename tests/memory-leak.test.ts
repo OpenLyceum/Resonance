@@ -16,7 +16,7 @@ import { ListenerTracker } from "../src/common/util/ListenerTracker.js";
 import { ConfigurableGraph } from "../src/common/view/graph/ConfigurableGraph.js";
 import type { PlottableProperty } from "../src/common/view/graph/PlottableProperty.js";
 import { OscillatorControlPanel } from "../src/common/view/OscillatorControlPanel.js";
-import { ResonanceStrings } from "../src/i18n/ResonanceStrings.js";
+import { StringManager } from "../src/i18n/StringManager.js";
 import { MultipleOscillatorsModel } from "../src/multiple-oscillators/model/MultipleOscillatorsModel.js";
 import { RendererType } from "../src/preferences/RendererType.js";
 import { ResonancePreferencesModel } from "../src/preferences/ResonancePreferencesModel.js";
@@ -24,6 +24,9 @@ import ResonanceColors from "../src/ResonanceColors.js";
 import { SingleOscillatorModel } from "../src/single-oscillator/model/SingleOscillatorModel.js";
 import { OscillatorVectorNode } from "../src/single-oscillator/view/OscillatorVectorNode.js";
 import { describeDisposalLeaks, expectNoListenerGrowth, forceGC } from "./helpers/memoryLeak.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 function createAndDispose(): WeakRef<object> {
   const property = new NumberProperty(0);
@@ -81,8 +84,8 @@ const panelLayoutBounds = new Bounds2(0, 0, 1024, 618);
 const rulerVisibleProperty = new BooleanProperty(false);
 const gridVisibleProperty = new BooleanProperty(true);
 const traceEnabledProperty = new BooleanProperty(false);
-const panelStrings = ResonanceStrings.controls;
-const panelA11y = ResonanceStrings.a11y.controls.resonatorPanel;
+const panelStrings = resonanceStrings.controls;
+const panelA11y = a11yStrings.controls.resonatorPanel;
 
 /** Sim-lifetime string, accessible-name, view and model Properties the panel links to. */
 const panelLinkedProperties = (model: MultipleOscillatorsModel | SingleOscillatorModel): readonly object[] => [
@@ -95,7 +98,7 @@ const panelLinkedProperties = (model: MultipleOscillatorsModel | SingleOscillato
   panelStrings.rulerStringProperty,
   panelStrings.traceStringProperty,
   panelStrings.frequencyEqualsStringProperty,
-  ResonanceStrings.units.hertzPatternStringProperty,
+  resonanceStrings.units.hertzPatternStringProperty,
   panelA11y.labelStringProperty,
   panelA11y.resonatorSelectorLabelStringProperty,
   panelA11y.gravityToggleLabelStringProperty,
@@ -199,9 +202,9 @@ describe("ConfigurableGraph", () => {
     await expectNoListenerGrowth(
       [
         ResonanceColors.controlPanelFillProperty,
-        ResonanceStrings.controls.graphTitleOpenStringProperty,
-        ResonanceStrings.controls.graphVsStringProperty,
-        ResonanceStrings.controls.graphTitleCloseStringProperty,
+        resonanceStrings.controls.graphTitleOpenStringProperty,
+        resonanceStrings.controls.graphVsStringProperty,
+        resonanceStrings.controls.graphTitleCloseStringProperty,
       ],
       () => {
         const graph = new ConfigurableGraph(plottables, first, second, 300, 200, listParent);

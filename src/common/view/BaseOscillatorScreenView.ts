@@ -25,7 +25,7 @@ import { type ParametricSpringNode, ResetAllButton, RulerNode } from "scenerysta
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { Checkbox } from "scenerystack/sun";
 import { Utterance } from "scenerystack/utterance-queue";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
@@ -41,6 +41,9 @@ import { OscillatorPlaybackControlNode } from "./OscillatorPlaybackControlNode.j
 import { OscillatorResonatorNodeBuilder } from "./OscillatorResonatorNodeBuilder.js";
 import { OscillatorScreenSummaryContent } from "./OscillatorScreenSummaryContent.js";
 import { OscillatorTraceNode } from "./OscillatorTraceNode.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 // ===== Layout and grid constants =====
 const GRID_MAJOR_SPACING = 0.05; // 5 cm between major grid lines (model meters)
@@ -308,7 +311,7 @@ export class BaseOscillatorScreenView extends ScreenView {
    * Set up screen reader alerts for important state changes.
    */
   protected setupAccessibilityAlerts(): void {
-    const alerts = ResonanceStrings.a11y.alerts;
+    const alerts = a11yStrings.alerts;
     const playingUtterance = new Utterance({ priority: Utterance.LOW_PRIORITY });
     const gravityUtterance = new Utterance({ priority: Utterance.LOW_PRIORITY });
     const resonatorCountUtterance = new Utterance({ priority: Utterance.LOW_PRIORITY });
@@ -425,7 +428,7 @@ export class BaseOscillatorScreenView extends ScreenView {
       ResonanceConstants.RULER_THICKNESS_VIEW,
       majorTickWidth,
       rulerLabels,
-      ResonanceStrings.units.cmStringProperty.value,
+      resonanceStrings.units.cmStringProperty.value,
       {
         minorTicksPerMajorTick: ResonanceConstants.RULER_MINOR_TICKS_PER_MAJOR,
         insetsWidth: ResonanceConstants.RULER_INSETS_WIDTH,
@@ -480,7 +483,7 @@ export class BaseOscillatorScreenView extends ScreenView {
     // Make focusable for keyboard navigation
     rulerNode.tagName = "div";
     rulerNode.focusable = true;
-    rulerNode.accessibleName = ResonanceStrings.a11y.controls.rulerAccessibleNameStringProperty;
+    rulerNode.accessibleName = a11yStrings.controls.rulerAccessibleNameStringProperty;
 
     return rulerNode;
   }
@@ -748,7 +751,7 @@ export class BaseOscillatorScreenView extends ScreenView {
       graph.getGraphVisibleProperty().value = true;
     }
 
-    const checkboxLabel = new Text(ResonanceStrings.controls.graphStringProperty, {
+    const checkboxLabel = new Text(resonanceStrings.controls.graphStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       fill: ResonanceColors.textProperty,
     });

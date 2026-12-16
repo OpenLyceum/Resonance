@@ -9,23 +9,26 @@ import { DerivedProperty } from "scenerystack/axon";
 import { VBox } from "scenerystack/scenery";
 import { NumberControlFactory } from "../../../common/view/NumberControlFactory.js";
 import { SweepButton } from "../../../common/view/SweepButton.js";
-import { ResonanceStrings } from "../../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../../i18n/StringManager.js";
 import ResonanceColors from "../../../ResonanceColors.js";
 import ResonanceConstants from "../../../ResonanceConstants.js";
 import type { ChladniModel } from "../../model/ChladniModel.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 export class FrequencySection extends VBox {
   public constructor(model: ChladniModel) {
     // Create frequency slider
     const frequencyControl = NumberControlFactory.create({
-      titleProperty: ResonanceStrings.chladni.frequencyStringProperty,
-      accessibleName: ResonanceStrings.a11y.chladni.controls.frequencyLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.chladni.controls.frequencyDescriptionStringProperty,
+      titleProperty: resonanceStrings.chladni.frequencyStringProperty,
+      accessibleName: a11yStrings.chladni.controls.frequencyLabelStringProperty,
+      accessibleHelpText: a11yStrings.chladni.controls.frequencyDescriptionStringProperty,
       numberProperty: model.frequencyProperty,
       range: model.frequencyRange,
       delta: 1,
       decimalPlaces: 0,
-      valuePattern: ResonanceStrings.units.hertzPatternStringProperty,
+      valuePattern: resonanceStrings.units.hertzPatternStringProperty,
       trackFill: ResonanceColors.frequencyTrackProperty,
       trackWidth: 150,
     });
@@ -42,8 +45,8 @@ export class FrequencySection extends VBox {
       toggleSweep: () => {
         model.toggleSweep();
       },
-      accessibleName: ResonanceStrings.a11y.chladni.controls.sweepButtonLabelStringProperty,
-      accessibleHelpText: ResonanceStrings.a11y.chladni.controls.sweepButtonDescriptionStringProperty,
+      accessibleName: a11yStrings.chladni.controls.sweepButtonLabelStringProperty,
+      accessibleHelpText: a11yStrings.chladni.controls.sweepButtonDescriptionStringProperty,
     });
 
     super({

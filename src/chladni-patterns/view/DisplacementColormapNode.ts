@@ -13,8 +13,10 @@
 import { Bounds2, roundSymmetric } from "scenerystack/dot";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { CanvasNode, type CanvasNodeOptions } from "scenerystack/scenery";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import { ChladniOverlayNode } from "./ChladniOverlayNode.js";
+
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 /**
  * Type for the displacement function
@@ -207,9 +209,9 @@ export class DisplacementColormapNode extends ChladniOverlayNode {
     // PDOM accessibility
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = ResonanceStrings.a11y.chladni.displacementColormapLabelStringProperty;
-    this.ariaLabel = ResonanceStrings.a11y.chladni.displacementColormapLabelStringProperty;
-    this.descriptionContent = ResonanceStrings.a11y.chladni.displacementColormapDescriptionStringProperty;
+    this.accessibleName = a11yStrings.chladni.displacementColormapLabelStringProperty;
+    this.ariaLabel = a11yStrings.chladni.displacementColormapLabelStringProperty;
+    this.descriptionContent = a11yStrings.chladni.displacementColormapDescriptionStringProperty;
   }
 
   /**

@@ -20,16 +20,18 @@ import {
   TwoColumnKeyboardHelpContent,
 } from "scenerystack/scenery-phet";
 import { COLUMN_SPACING, SECTION_SPACING } from "../../common/view/ResonanceKeyboardHelpContent.js";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceNamespace from "../../ResonanceNamespace.js";
 import { ChladniHotkeyData } from "./ChladniHotkeyData.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 
 /**
  * Screen-level shortcuts: play/pause, frequency stepping, reset, stop sweep.
  */
 class ChladniShortcutsKeyboardHelpSection extends KeyboardHelpSection {
   public constructor() {
-    super(ResonanceStrings.keyboardHelp.simulationControlsStringProperty, [
+    super(resonanceStrings.keyboardHelp.simulationControlsStringProperty, [
       KeyboardHelpSectionRow.fromHotkeyData(ChladniHotkeyData.PLAY_PAUSE),
 
       // The arrow bindings list eight strokes; summarize them with compact icons.

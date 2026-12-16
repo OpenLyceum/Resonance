@@ -44,11 +44,6 @@ const stringProperties = LocalizedString.getNestedStringProperties({
   es: stringsEs,
 });
 
-// Re-exported for use in ResonanceStrings.ts
-export function getStringProperties() {
-  return stringProperties;
-}
-
 export class StringManager {
   private static instance: StringManager | null = null;
 

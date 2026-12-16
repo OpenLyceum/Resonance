@@ -8,9 +8,12 @@
 import { Property } from "scenerystack/axon";
 import { Text, VBox } from "scenerystack/scenery";
 import { Checkbox } from "scenerystack/sun";
-import { ResonanceStrings } from "../../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../../i18n/StringManager.js";
 import ResonanceColors from "../../../ResonanceColors.js";
 import ResonanceConstants from "../../../ResonanceConstants.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 export class DisplayOptionsSection extends VBox {
   /**
@@ -43,7 +46,7 @@ export class DisplayOptionsSection extends VBox {
     // --- Show Resonance Curve Checkbox ---
     const showResonanceCurveCheckbox = new Checkbox(
       showResonanceCurveProperty,
-      new Text(ResonanceStrings.chladni.resonanceCurveStringProperty, {
+      new Text(resonanceStrings.chladni.resonanceCurveStringProperty, {
         font: ResonanceConstants.CONTROL_FONT,
         fill: ResonanceColors.textProperty,
       }),
@@ -52,15 +55,15 @@ export class DisplayOptionsSection extends VBox {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.a11y.chladni.controls.showResonanceCurveLabelStringProperty,
-        accessibleHelpText: ResonanceStrings.a11y.chladni.controls.showResonanceCurveDescriptionStringProperty,
+        accessibleName: a11yStrings.chladni.controls.showResonanceCurveLabelStringProperty,
+        accessibleHelpText: a11yStrings.chladni.controls.showResonanceCurveDescriptionStringProperty,
       },
     );
 
     // --- Show Ruler Checkbox ---
     const showRulerCheckbox = new Checkbox(
       showRulerProperty,
-      new Text(ResonanceStrings.chladni.rulerStringProperty, {
+      new Text(resonanceStrings.chladni.rulerStringProperty, {
         font: ResonanceConstants.CONTROL_FONT,
         fill: ResonanceColors.textProperty,
       }),
@@ -69,15 +72,15 @@ export class DisplayOptionsSection extends VBox {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.a11y.chladni.controls.showRulerLabelStringProperty,
-        accessibleHelpText: ResonanceStrings.a11y.chladni.controls.showRulerDescriptionStringProperty,
+        accessibleName: a11yStrings.chladni.controls.showRulerLabelStringProperty,
+        accessibleHelpText: a11yStrings.chladni.controls.showRulerDescriptionStringProperty,
       },
     );
 
     // --- Show Grid Checkbox ---
     const showGridCheckbox = new Checkbox(
       showGridProperty,
-      new Text(ResonanceStrings.chladni.gridStringProperty, {
+      new Text(resonanceStrings.chladni.gridStringProperty, {
         font: ResonanceConstants.CONTROL_FONT,
         fill: ResonanceColors.textProperty,
       }),
@@ -86,15 +89,15 @@ export class DisplayOptionsSection extends VBox {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.a11y.chladni.controls.showGridLabelStringProperty,
-        accessibleHelpText: ResonanceStrings.a11y.chladni.controls.showGridDescriptionStringProperty,
+        accessibleName: a11yStrings.chladni.controls.showGridLabelStringProperty,
+        accessibleHelpText: a11yStrings.chladni.controls.showGridDescriptionStringProperty,
       },
     );
 
     // --- Show Displacement Colormap Checkbox ---
     const showColormapCheckbox = new Checkbox(
       showColormapProperty,
-      new Text(ResonanceStrings.chladni.colormapStringProperty, {
+      new Text(resonanceStrings.chladni.colormapStringProperty, {
         font: ResonanceConstants.CONTROL_FONT,
         fill: ResonanceColors.textProperty,
       }),
@@ -103,8 +106,8 @@ export class DisplayOptionsSection extends VBox {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
-        accessibleName: ResonanceStrings.a11y.chladni.controls.showColormapLabelStringProperty,
-        accessibleHelpText: ResonanceStrings.a11y.chladni.controls.showColormapDescriptionStringProperty,
+        accessibleName: a11yStrings.chladni.controls.showColormapLabelStringProperty,
+        accessibleHelpText: a11yStrings.chladni.controls.showColormapDescriptionStringProperty,
       },
     );
 

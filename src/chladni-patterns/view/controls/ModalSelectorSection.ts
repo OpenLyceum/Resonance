@@ -9,11 +9,13 @@ import { NumberProperty, Property } from "scenerystack/axon";
 import { Range } from "scenerystack/dot";
 import { HBox, Text, VBox } from "scenerystack/scenery";
 import { Checkbox, NumberSpinner } from "scenerystack/sun";
-import { ResonanceStrings } from "../../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../../i18n/StringManager.js";
 import ResonanceColors from "../../../ResonanceColors.js";
 import ResonanceConstants from "../../../ResonanceConstants.js";
 import { MAX_MODE } from "../../model/ChladniConstants.js";
 import type { ModeSelection } from "../ModalShapeNode.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 
 /**
  * Range for mode numbers (0 to MAX_MODE, but we start at 1 for user-friendly display)
@@ -55,7 +57,7 @@ export class ModalSelectorSection extends VBox {
     // --- Show Modal Shape Checkbox ---
     const showModalShapeCheckbox = new Checkbox(
       showModalShapeProperty,
-      new Text(ResonanceStrings.chladni.modalShapeStringProperty, {
+      new Text(resonanceStrings.chladni.modalShapeStringProperty, {
         font: ResonanceConstants.CONTROL_FONT,
         fill: ResonanceColors.textProperty,
       }),
@@ -67,13 +69,13 @@ export class ModalSelectorSection extends VBox {
     );
 
     // --- Mode m Spinner ---
-    const mLabel = new Text(ResonanceStrings.chladni.modeMStringProperty, {
+    const mLabel = new Text(resonanceStrings.chladni.modeMStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       fill: ResonanceColors.textProperty,
     });
 
     const mSpinner = new NumberSpinner(mProperty, new Property(MODE_RANGE), {
-      accessibleName: ResonanceStrings.chladni.modeMStringProperty,
+      accessibleName: resonanceStrings.chladni.modeMStringProperty,
       arrowsPosition: "bothRight",
       arrowsScale: 0.7,
       numberDisplayOptions: {
@@ -95,13 +97,13 @@ export class ModalSelectorSection extends VBox {
     });
 
     // --- Mode n Spinner ---
-    const nLabel = new Text(ResonanceStrings.chladni.modeNStringProperty, {
+    const nLabel = new Text(resonanceStrings.chladni.modeNStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       fill: ResonanceColors.textProperty,
     });
 
     const nSpinner = new NumberSpinner(nProperty, new Property(MODE_RANGE), {
-      accessibleName: ResonanceStrings.chladni.modeNStringProperty,
+      accessibleName: resonanceStrings.chladni.modeNStringProperty,
       arrowsPosition: "bothRight",
       arrowsScale: 0.7,
       numberDisplayOptions: {

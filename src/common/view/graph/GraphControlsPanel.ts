@@ -8,10 +8,13 @@ import { DerivedProperty, type Property, type TReadOnlyProperty } from "scenerys
 import { HBox, type Node, Rectangle, Text } from "scenerystack/scenery";
 import { PhetFont } from "scenerystack/scenery-phet";
 import { ComboBox } from "scenerystack/sun";
-import { ResonanceStrings } from "../../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../../i18n/StringManager.js";
 import ResonanceColors from "../../../ResonanceColors.js";
 import ResonanceNamespace from "../../../ResonanceNamespace.js";
 import type { PlottableProperty } from "./PlottableProperty.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 // Font sizes
 const COMBO_BOX_FONT = new PhetFont({ size: 12 });
@@ -83,7 +86,7 @@ export class GraphControlsPanel {
     }));
 
     const xComboBox = new ComboBox(this.xPropertyProperty, xItems, listParent, {
-      accessibleName: ResonanceStrings.a11y.controls.horizontalAxisStringProperty,
+      accessibleName: a11yStrings.controls.horizontalAxisStringProperty,
       cornerRadius: COMBO_BOX_CORNER_RADIUS,
       xMargin: COMBO_BOX_X_MARGIN,
       yMargin: COMBO_BOX_Y_MARGIN,
@@ -105,7 +108,7 @@ export class GraphControlsPanel {
     }));
 
     const yComboBox = new ComboBox(this.yPropertyProperty, yItems, listParent, {
-      accessibleName: ResonanceStrings.a11y.controls.verticalAxisStringProperty,
+      accessibleName: a11yStrings.controls.verticalAxisStringProperty,
       cornerRadius: COMBO_BOX_CORNER_RADIUS,
       xMargin: COMBO_BOX_X_MARGIN,
       yMargin: COMBO_BOX_Y_MARGIN,
@@ -117,13 +120,13 @@ export class GraphControlsPanel {
     });
 
     // Create title in format "(Y vs X)"
-    const leftParen = new Text(ResonanceStrings.controls.graphTitleOpenStringProperty, {
+    const leftParen = new Text(resonanceStrings.controls.graphTitleOpenStringProperty, {
       font: TITLE_FONT,
       fill: ResonanceColors.textProperty,
     });
 
     const paddedVsProperty = new DerivedProperty(
-      [ResonanceStrings.controls.graphVsStringProperty],
+      [resonanceStrings.controls.graphVsStringProperty],
       (vs: string) => ` ${vs} `,
     );
     const vsText = new Text(paddedVsProperty, {
@@ -131,7 +134,7 @@ export class GraphControlsPanel {
       fill: ResonanceColors.textProperty,
     });
 
-    const rightParen = new Text(ResonanceStrings.controls.graphTitleCloseStringProperty, {
+    const rightParen = new Text(resonanceStrings.controls.graphTitleCloseStringProperty, {
       font: TITLE_FONT,
       fill: ResonanceColors.textProperty,
     });

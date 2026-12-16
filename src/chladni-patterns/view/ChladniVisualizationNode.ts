@@ -16,7 +16,7 @@ import { Bounds2, roundSymmetric } from "scenerystack/dot";
 import { optionize } from "scenerystack/phet-core";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Node, type NodeOptions, Rectangle } from "scenerystack/scenery";
-import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import { RendererType } from "../../preferences/RendererType.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import type { BoundaryMode } from "../model/ChladniConstants.js";
@@ -24,6 +24,8 @@ import type { ChladniModel } from "../model/ChladniModel.js";
 import { createChladniTransform } from "./ChladniTransformFactory.js";
 import { createMaterialNameProperty } from "./MaterialStrings.js";
 import { CanvasParticleRenderer, type ParticleRenderer, WebGLParticleRenderer } from "./renderers/index.js";
+
+const a11yStrings = StringManager.getInstance().getA11yStrings();
 
 type ChladniVisualizationNodeSelfOptions = {
   // Size of the visualization area (deprecated, use visualizationWidth/Height)
@@ -160,15 +162,15 @@ export class ChladniVisualizationNode extends Node {
     // Make the visualization accessible to screen readers
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = ResonanceStrings.a11y.chladni.visualizationLabelStringProperty;
-    this.ariaLabel = ResonanceStrings.a11y.chladni.visualizationLabelStringProperty;
+    this.accessibleName = a11yStrings.chladni.visualizationLabelStringProperty;
+    this.ariaLabel = a11yStrings.chladni.visualizationLabelStringProperty;
 
     // Dynamic description; follows the model state and the locale
     this.materialNameProperty = createMaterialNameProperty(model.materialProperty) as TReadOnlyProperty<string> & {
       dispose(): void;
     };
     this.descriptionProperty = new PatternStringProperty(
-      ResonanceStrings.a11y.chladni.visualizationDescriptionStringProperty,
+      a11yStrings.chladni.visualizationDescriptionStringProperty,
       {
         count: model.actualParticleCountProperty,
         material: this.materialNameProperty,

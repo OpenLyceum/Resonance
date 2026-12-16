@@ -7,11 +7,13 @@ import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { Screen, type ScreenOptions } from "scenerystack/sim";
 import { createSingleOscillatorIcon } from "../common/ResonanceScreenIcons.js";
 import { ResonanceKeyboardHelpContent } from "../common/view/ResonanceKeyboardHelpContent.js";
-import { ResonanceStrings } from "../i18n/ResonanceStrings.js";
+import { StringManager } from "../i18n/StringManager.js";
 import type { ResonancePreferencesModel } from "../preferences/ResonancePreferencesModel.js";
 import ResonanceColors from "../ResonanceColors.js";
 import { SingleOscillatorModel } from "./model/SingleOscillatorModel.js";
 import { SingleOscillatorScreenView } from "./view/SingleOscillatorScreenView.js";
+
+const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 
 export class SingleOscillatorScreen extends Screen<SingleOscillatorModel, SingleOscillatorScreenView> {
   public constructor(preferencesModel: ResonancePreferencesModel, options: ScreenOptions) {
@@ -20,7 +22,7 @@ export class SingleOscillatorScreen extends Screen<SingleOscillatorModel, Single
       (model: SingleOscillatorModel) => new SingleOscillatorScreenView(model),
       optionize<ScreenOptions, EmptySelfOptions, ScreenOptions>()(
         {
-          name: ResonanceStrings.screens.singleOscillatorStringProperty,
+          name: resonanceStrings.screens.singleOscillatorStringProperty,
           backgroundColorProperty: ResonanceColors.backgroundProperty,
           createKeyboardHelpNode: () => new ResonanceKeyboardHelpContent({ singleOscillatorMode: true }),
           homeScreenIcon: createSingleOscillatorIcon(),

@@ -41,7 +41,7 @@ import type { ResonancePreset } from "../model/ResonanceModel.js";
 import { getPresetName, ResonancePresets } from "../model/ResonanceModel.js";
 import type { ResonatorConfigModeType } from "../model/ResonatorConfigMode.js";
 import { ResonatorConfigMode } from "../model/ResonatorConfigMode.js";
-import { ListenerTracker } from "../util/index.js";
+import { ListenerTracker } from "../util/ListenerTracker.js";
 import { NumberControlFactory } from "./NumberControlFactory.js";
 
 const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;

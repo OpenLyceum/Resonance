@@ -17,7 +17,7 @@ import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
-import { CircularUpdateGuard } from "../util/index.js";
+import { CircularUpdateGuard } from "../util/CircularUpdateGuard.js";
 import { NumberControlFactory } from "./NumberControlFactory.js";
 import { SweepButton } from "./SweepButton.js";
 

@@ -19,7 +19,7 @@
 import { NumberProperty, Property } from "scenerystack/axon";
 import type { ResonancePreferencesModel } from "../../preferences/ResonancePreferencesModel.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
-import { CircularUpdateGuard } from "../util/index.js";
+import { CircularUpdateGuard } from "../util/CircularUpdateGuard.js";
 import { FrequencySweepController } from "./FrequencySweepController.js";
 import { ResonanceModel } from "./ResonanceModel.js";
 import { ResonatorConfigMode, type ResonatorConfigModeType } from "./ResonatorConfigMode.js";

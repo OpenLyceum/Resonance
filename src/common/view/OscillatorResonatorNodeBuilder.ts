@@ -18,7 +18,7 @@ import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
 import type { ResonanceModel } from "../model/ResonanceModel.js";
-import { CircularUpdateGuard } from "../util/index.js";
+import { CircularUpdateGuard } from "../util/CircularUpdateGuard.js";
 
 const a11yStrings = StringManager.getInstance().getA11yStrings();
 

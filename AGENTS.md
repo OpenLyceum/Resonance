@@ -68,9 +68,9 @@ via `StringManager.getA11yStrings()`.
 | `tests/common/ResonanceConstants.test.ts` | Constant ranges / conversions |
 | `tests/common/ResonanceColors.test.ts` | Color profile registration |
 | `tests/preferences/ResonancePreferencesModel.test.ts` | Preferences model |
-| `tests/i18n/StringManager.test.ts` | String accessors |
-| `tests/i18n/ResonanceStrings.test.ts` | Locale key parity |
+| `tests/i18n/StringManager.test.ts` | String accessors (locale key parity is a compile-time `satisfies` check) |
 | `tests/memory-leak.test.ts` | WeakRef + `forceGC` dispose regression |
+| `tests/browser/webgl-renderer.spec.ts` | Chladni WebGL renderer in Chromium (swap/heap bound) |
 | `tests/fuzz/fuzz.spec.ts` | Playwright fuzz smoke (optional; not default CI) |
 
 Put unit tests only under root `tests/` (never co-locate or use `__tests__/`). Run `npm test`; CI

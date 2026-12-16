@@ -308,7 +308,7 @@ describe("AnalyticalSolver", () => {
       }
 
       const amplitude = (maxPos - minPos) / 2;
-      const expectedAmplitude = model.displacementAmplitudeProperty.value;
+      const expectedAmplitude = model.analysis.displacementAmplitudeProperty.value;
 
       expect(amplitude).toBeCloseTo(expectedAmplitude, 3);
     });

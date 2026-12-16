@@ -229,12 +229,12 @@ describe("ResonanceModel", () => {
       model.drivingEnabledProperty.value = true;
 
       // At resonance, phase should be pi/2
-      expect(model.phaseAngleProperty.value).toBeCloseTo(Math.PI / 2, 2);
+      expect(model.analysis.phaseAngleProperty.value).toBeCloseTo(Math.PI / 2, 2);
     });
 
     it("should be 0 when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.phaseAngleProperty.value).toBe(0);
+      expect(model.analysis.phaseAngleProperty.value).toBe(0);
     });
 
     it("should be positive when driving below natural frequency", () => {
@@ -243,8 +243,8 @@ describe("ResonanceModel", () => {
       model.drivingEnabledProperty.value = true;
 
       // Below resonance, phase is positive (between 0 and pi/2)
-      expect(model.phaseAngleProperty.value).toBeGreaterThan(0);
-      expect(model.phaseAngleProperty.value).toBeLessThan(Math.PI / 2);
+      expect(model.analysis.phaseAngleProperty.value).toBeGreaterThan(0);
+      expect(model.analysis.phaseAngleProperty.value).toBeLessThan(Math.PI / 2);
     });
 
     it("should be between pi/2 and pi when driving above natural frequency", () => {
@@ -254,8 +254,8 @@ describe("ResonanceModel", () => {
 
       // Above resonance, phase is between pi/2 and pi (standard physics convention)
       // The displacement lags the driving force by more than 90 degrees
-      expect(model.phaseAngleProperty.value).toBeGreaterThan(Math.PI / 2);
-      expect(model.phaseAngleProperty.value).toBeLessThan(Math.PI);
+      expect(model.analysis.phaseAngleProperty.value).toBeGreaterThan(Math.PI / 2);
+      expect(model.analysis.phaseAngleProperty.value).toBeLessThan(Math.PI);
     });
   });
 
@@ -582,8 +582,8 @@ describe("ResonanceModel", () => {
     it("should be anti-phase to displacement (offset by π)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 1.0;
-      const dispPhase = model.displacementPhaseProperty.value;
-      const springPhase = model.springForcePhaseProperty.value;
+      const dispPhase = model.analysis.displacementPhaseProperty.value;
+      const springPhase = model.analysis.springForcePhaseProperty.value;
       // Should differ by exactly π (mod 2π)
       const diff = Math.abs(springPhase - dispPhase);
       const normalized = Math.abs(diff - Math.PI);
@@ -595,8 +595,8 @@ describe("ResonanceModel", () => {
 
       for (const freq of [0.5, 1.0, 2.0, 4.0]) {
         model.drivingFrequencyProperty.value = freq;
-        expect(model.springForcePhaseProperty.value).toBeGreaterThanOrEqual(-Math.PI);
-        expect(model.springForcePhaseProperty.value).toBeLessThanOrEqual(Math.PI);
+        expect(model.analysis.springForcePhaseProperty.value).toBeGreaterThanOrEqual(-Math.PI);
+        expect(model.analysis.springForcePhaseProperty.value).toBeLessThanOrEqual(Math.PI);
       }
     });
 
@@ -605,7 +605,7 @@ describe("ResonanceModel", () => {
       // Well below resonance: displacement phase ≈ 0, so spring force phase ≈ ±π
       // which means spring force is anti-phase to driver
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 0.1;
-      const phase = model.springForcePhaseProperty.value;
+      const phase = model.analysis.springForcePhaseProperty.value;
       // Displacement phase is small positive → spring force phase ≈ π (or -π)
       expect(Math.abs(phase)).toBeGreaterThan(Math.PI * 0.8);
     });
@@ -614,7 +614,7 @@ describe("ResonanceModel", () => {
       model.drivingEnabledProperty.value = true;
       // Well above resonance: displacement phase ≈ π, so spring force phase ≈ 0
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 5;
-      const phase = model.springForcePhaseProperty.value;
+      const phase = model.analysis.springForcePhaseProperty.value;
       expect(Math.abs(phase)).toBeLessThan(Math.PI * 0.3);
     });
   });
@@ -623,8 +623,8 @@ describe("ResonanceModel", () => {
     it("should be anti-phase to velocity (offset by π)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 1.0;
-      const velPhase = model.velocityPhaseProperty.value;
-      const dampPhase = model.dampingForcePhaseProperty.value;
+      const velPhase = model.analysis.velocityPhaseProperty.value;
+      const dampPhase = model.analysis.dampingForcePhaseProperty.value;
       // Should differ by exactly π (mod 2π)
       let diff = Math.abs(dampPhase - velPhase);
       if (diff > Math.PI) {
@@ -638,8 +638,8 @@ describe("ResonanceModel", () => {
 
       for (const freq of [0.5, 1.0, 2.0, 4.0]) {
         model.drivingFrequencyProperty.value = freq;
-        expect(model.dampingForcePhaseProperty.value).toBeGreaterThanOrEqual(-Math.PI);
-        expect(model.dampingForcePhaseProperty.value).toBeLessThanOrEqual(Math.PI);
+        expect(model.analysis.dampingForcePhaseProperty.value).toBeGreaterThanOrEqual(-Math.PI);
+        expect(model.analysis.dampingForcePhaseProperty.value).toBeLessThanOrEqual(Math.PI);
       }
     });
 
@@ -648,7 +648,7 @@ describe("ResonanceModel", () => {
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
       // At resonance: velocity phase = φ - π/2 = π/2 - π/2 = 0
       // damping force phase = velocity phase + π = π
-      const phase = model.dampingForcePhaseProperty.value;
+      const phase = model.analysis.dampingForcePhaseProperty.value;
       expect(Math.abs(phase)).toBeCloseTo(Math.PI, 2);
     });
   });
@@ -665,31 +665,31 @@ describe("ResonanceModel", () => {
       const k = model.springConstantProperty.value;
       const omega = 2.0 * 2 * Math.PI;
       const expected = m * omega - k / omega;
-      expect(model.mechanicalReactanceProperty.value).toBeCloseTo(expected, 5);
+      expect(model.analysis.mechanicalReactanceProperty.value).toBeCloseTo(expected, 5);
     });
 
     it("should be zero at natural frequency (resonance)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
       // At resonance: mω₀ = k/ω₀ (both equal √(mk)), so X = 0
-      expect(model.mechanicalReactanceProperty.value).toBeCloseTo(0, 3);
+      expect(model.analysis.mechanicalReactanceProperty.value).toBeCloseTo(0, 3);
     });
 
     it("should be negative below resonance (stiffness-dominated)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 0.3;
-      expect(model.mechanicalReactanceProperty.value).toBeLessThan(0);
+      expect(model.analysis.mechanicalReactanceProperty.value).toBeLessThan(0);
     });
 
     it("should be positive above resonance (inertia-dominated)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 3;
-      expect(model.mechanicalReactanceProperty.value).toBeGreaterThan(0);
+      expect(model.analysis.mechanicalReactanceProperty.value).toBeGreaterThan(0);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.mechanicalReactanceProperty.value).toBe(0);
+      expect(model.analysis.mechanicalReactanceProperty.value).toBe(0);
     });
   });
 
@@ -698,26 +698,26 @@ describe("ResonanceModel", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
       const b = model.dampingProperty.value;
-      const X = model.mechanicalReactanceProperty.value;
+      const X = model.analysis.mechanicalReactanceProperty.value;
       const expected = Math.sqrt(b * b + X * X);
-      expect(model.impedanceMagnitudeProperty.value).toBeCloseTo(expected, 5);
+      expect(model.analysis.impedanceMagnitudeProperty.value).toBeCloseTo(expected, 5);
     });
 
     it("should equal damping coefficient at resonance (purely resistive)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
       // At resonance X = 0, so |Z| = b
-      expect(model.impedanceMagnitudeProperty.value).toBeCloseTo(model.dampingProperty.value, 3);
+      expect(model.analysis.impedanceMagnitudeProperty.value).toBeCloseTo(model.dampingProperty.value, 3);
     });
 
     it("should be minimized at resonance", () => {
       model.drivingEnabledProperty.value = true;
 
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
-      const atResonance = model.impedanceMagnitudeProperty.value;
+      const atResonance = model.analysis.impedanceMagnitudeProperty.value;
 
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 3;
-      const offResonance = model.impedanceMagnitudeProperty.value;
+      const offResonance = model.analysis.impedanceMagnitudeProperty.value;
 
       expect(atResonance).toBeLessThan(offResonance);
     });
@@ -726,18 +726,18 @@ describe("ResonanceModel", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingAmplitudeProperty.value = 0.01;
       model.drivingFrequencyProperty.value = 2.0;
-      const F0 = model.forceAmplitudeProperty.value;
+      const F0 = model.analysis.forceAmplitudeProperty.value;
       const omega = 2.0 * 2 * Math.PI;
-      const X0 = model.displacementAmplitudeProperty.value;
+      const X0 = model.analysis.displacementAmplitudeProperty.value;
       // |Z| = F₀ / (ωX₀) = F₀ / V₀
       if (X0 > 1e-15) {
-        expect(model.impedanceMagnitudeProperty.value).toBeCloseTo(F0 / (omega * X0), 5);
+        expect(model.analysis.impedanceMagnitudeProperty.value).toBeCloseTo(F0 / (omega * X0), 5);
       }
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.impedanceMagnitudeProperty.value).toBe(0);
+      expect(model.analysis.impedanceMagnitudeProperty.value).toBe(0);
     });
   });
 
@@ -745,7 +745,7 @@ describe("ResonanceModel", () => {
     it("should equal displacement phase minus π/2", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
-      const phi = model.displacementPhaseProperty.value;
+      const phi = model.analysis.displacementPhaseProperty.value;
       let expected = phi - Math.PI / 2;
       while (expected < -Math.PI) {
         expected += 2 * Math.PI;
@@ -753,33 +753,33 @@ describe("ResonanceModel", () => {
       while (expected > Math.PI) {
         expected -= 2 * Math.PI;
       }
-      expect(model.impedancePhaseProperty.value).toBeCloseTo(expected, 10);
+      expect(model.analysis.impedancePhaseProperty.value).toBeCloseTo(expected, 10);
     });
 
     it("should be zero at resonance (force and velocity in phase)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
       // At resonance: φ = π/2, so ∠Z = π/2 - π/2 = 0
-      expect(model.impedancePhaseProperty.value).toBeCloseTo(0, 2);
+      expect(model.analysis.impedancePhaseProperty.value).toBeCloseTo(0, 2);
     });
 
     it("should be negative below resonance (stiffness-dominated)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 0.3;
       // Below resonance: φ < π/2, so ∠Z = φ - π/2 < 0
-      expect(model.impedancePhaseProperty.value).toBeLessThan(0);
+      expect(model.analysis.impedancePhaseProperty.value).toBeLessThan(0);
     });
 
     it("should be positive above resonance (inertia-dominated)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 3;
       // Above resonance: φ > π/2, so ∠Z = φ - π/2 > 0
-      expect(model.impedancePhaseProperty.value).toBeGreaterThan(0);
+      expect(model.analysis.impedancePhaseProperty.value).toBeGreaterThan(0);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.impedancePhaseProperty.value).toBe(0);
+      expect(model.analysis.impedancePhaseProperty.value).toBe(0);
     });
   });
 
@@ -787,29 +787,29 @@ describe("ResonanceModel", () => {
     it("should calculate sin(φ)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
-      const phi = model.phaseAngleProperty.value;
-      expect(model.powerFactorProperty.value).toBeCloseTo(Math.sin(phi), 10);
+      const phi = model.analysis.phaseAngleProperty.value;
+      expect(model.analysis.powerFactorProperty.value).toBeCloseTo(Math.sin(phi), 10);
     });
 
     it("should be 1 at resonance (maximum power transfer)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
       // At resonance: φ = π/2, sin(π/2) = 1
-      expect(model.powerFactorProperty.value).toBeCloseTo(1, 2);
+      expect(model.analysis.powerFactorProperty.value).toBeCloseTo(1, 2);
     });
 
     it("should approach 0 far below resonance", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 0.01;
       // φ → 0, sin(φ) → 0
-      expect(model.powerFactorProperty.value).toBeLessThan(0.1);
+      expect(model.analysis.powerFactorProperty.value).toBeLessThan(0.1);
     });
 
     it("should approach 0 far above resonance", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 10;
       // φ → π, sin(π) → 0
-      expect(model.powerFactorProperty.value).toBeLessThan(0.1);
+      expect(model.analysis.powerFactorProperty.value).toBeLessThan(0.1);
     });
 
     it("should be in range [0, 1]", () => {
@@ -817,8 +817,8 @@ describe("ResonanceModel", () => {
 
       for (const freq of [0.1, 0.5, 1.0, 2.0, 4.0, 6.0]) {
         model.drivingFrequencyProperty.value = freq;
-        expect(model.powerFactorProperty.value).toBeGreaterThanOrEqual(0);
-        expect(model.powerFactorProperty.value).toBeLessThanOrEqual(1.0001);
+        expect(model.analysis.powerFactorProperty.value).toBeGreaterThanOrEqual(0);
+        expect(model.analysis.powerFactorProperty.value).toBeLessThanOrEqual(1.0001);
       }
     });
 
@@ -827,26 +827,26 @@ describe("ResonanceModel", () => {
       model.drivingAmplitudeProperty.value = 0.01;
       model.drivingFrequencyProperty.value = 2.0;
       const b = model.dampingProperty.value;
-      const Z = model.impedanceMagnitudeProperty.value;
+      const Z = model.analysis.impedanceMagnitudeProperty.value;
       if (Z > 1e-15) {
-        expect(model.powerFactorProperty.value).toBeCloseTo(b / Z, 5);
+        expect(model.analysis.powerFactorProperty.value).toBeCloseTo(b / Z, 5);
       }
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.powerFactorProperty.value).toBe(0);
+      expect(model.analysis.powerFactorProperty.value).toBe(0);
     });
 
     it("should relate to average power: P_avg = 0.5*F0*V0*powerFactor", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingAmplitudeProperty.value = 0.01;
       model.drivingFrequencyProperty.value = 2.0;
-      const F0 = model.forceAmplitudeProperty.value;
-      const V0 = model.velocityAmplitudeProperty.value;
-      const pf = model.powerFactorProperty.value;
+      const F0 = model.analysis.forceAmplitudeProperty.value;
+      const V0 = model.analysis.velocityAmplitudeProperty.value;
+      const pf = model.analysis.powerFactorProperty.value;
       // P_avg = ½F₀V₀·sin(φ) = ½F₀V₀·PF
-      expect(model.steadyStateAveragePowerProperty.value).toBeCloseTo(0.5 * F0 * V0 * pf, 5);
+      expect(model.analysis.steadyStateAveragePowerProperty.value).toBeCloseTo(0.5 * F0 * V0 * pf, 5);
     });
   });
 
@@ -858,7 +858,7 @@ describe("ResonanceModel", () => {
     it("should calculate Q = sqrt(mk)/b for default values", () => {
       // Default: m=2.53, k=100, b=1.0 -> Q = sqrt(253)/1.0 ≈ 15.906
       const expected = Math.sqrt(2.53 * 100) / 1.0;
-      expect(model.qualityFactorProperty.value).toBeCloseTo(expected, 5);
+      expect(model.analysis.qualityFactorProperty.value).toBeCloseTo(expected, 5);
     });
 
     it("should equal 1/(2*zeta)", () => {
@@ -866,8 +866,8 @@ describe("ResonanceModel", () => {
       model.springConstantProperty.value = 100.0;
       model.dampingProperty.value = 2.0;
       // zeta = 2/(2*sqrt(100)) = 0.1, Q = 1/(2*0.1) = 5
-      expect(model.qualityFactorProperty.value).toBeCloseTo(5, 5);
-      expect(model.qualityFactorProperty.value).toBeCloseTo(1 / (2 * model.dampingRatioProperty.value), 5);
+      expect(model.analysis.qualityFactorProperty.value).toBeCloseTo(5, 5);
+      expect(model.analysis.qualityFactorProperty.value).toBeCloseTo(1 / (2 * model.dampingRatioProperty.value), 5);
     });
 
     it("should be 0.5 for critically damped system", () => {
@@ -875,12 +875,12 @@ describe("ResonanceModel", () => {
       model.springConstantProperty.value = 100.0;
       const criticalDamping = 2 * Math.sqrt(1.0 * 100); // = 20
       model.dampingProperty.value = criticalDamping;
-      expect(model.qualityFactorProperty.value).toBeCloseTo(0.5, 5);
+      expect(model.analysis.qualityFactorProperty.value).toBeCloseTo(0.5, 5);
     });
 
     it("should return Infinity for zero damping", () => {
       model.dampingProperty.value = 0;
-      expect(model.qualityFactorProperty.value).toBe(Infinity);
+      expect(model.analysis.qualityFactorProperty.value).toBe(Infinity);
     });
 
     it("should increase with stiffer spring", () => {
@@ -888,10 +888,10 @@ describe("ResonanceModel", () => {
       model.massProperty.value = 1.0;
 
       model.springConstantProperty.value = 50;
-      const Q1 = model.qualityFactorProperty.value;
+      const Q1 = model.analysis.qualityFactorProperty.value;
 
       model.springConstantProperty.value = 200;
-      const Q2 = model.qualityFactorProperty.value;
+      const Q2 = model.analysis.qualityFactorProperty.value;
 
       expect(Q2).toBeGreaterThan(Q1);
     });
@@ -905,32 +905,32 @@ describe("ResonanceModel", () => {
       const omega0 = Math.sqrt(100);
       const zeta = 2 / (2 * Math.sqrt(100)); // = 0.1
       const expected = omega0 * Math.sqrt(1 - zeta * zeta);
-      expect(model.dampedAngularFrequencyProperty.value).toBeCloseTo(expected, 5);
+      expect(model.analysis.dampedAngularFrequencyProperty.value).toBeCloseTo(expected, 5);
     });
 
     it("should be less than natural frequency for underdamped", () => {
       model.dampingProperty.value = 1.0; // underdamped
-      expect(model.dampedAngularFrequencyProperty.value).toBeLessThan(model.naturalFrequencyProperty.value);
-      expect(model.dampedAngularFrequencyProperty.value).toBeGreaterThan(0);
+      expect(model.analysis.dampedAngularFrequencyProperty.value).toBeLessThan(model.naturalFrequencyProperty.value);
+      expect(model.analysis.dampedAngularFrequencyProperty.value).toBeGreaterThan(0);
     });
 
     it("should return 0 for critically damped system", () => {
       model.massProperty.value = 1.0;
       model.springConstantProperty.value = 100.0;
       model.dampingProperty.value = 2 * Math.sqrt(100); // critical damping
-      expect(model.dampedAngularFrequencyProperty.value).toBe(0);
+      expect(model.analysis.dampedAngularFrequencyProperty.value).toBe(0);
     });
 
     it("should return 0 for overdamped system", () => {
       model.massProperty.value = 1.0;
       model.springConstantProperty.value = 100.0;
       model.dampingProperty.value = 50; // heavily overdamped
-      expect(model.dampedAngularFrequencyProperty.value).toBe(0);
+      expect(model.analysis.dampedAngularFrequencyProperty.value).toBe(0);
     });
 
     it("should approach natural frequency for very light damping", () => {
       model.dampingProperty.value = 0.001;
-      expect(model.dampedAngularFrequencyProperty.value).toBeCloseTo(model.naturalFrequencyProperty.value, 2);
+      expect(model.analysis.dampedAngularFrequencyProperty.value).toBeCloseTo(model.naturalFrequencyProperty.value, 2);
     });
   });
 
@@ -939,15 +939,15 @@ describe("ResonanceModel", () => {
       model.massProperty.value = 1.0;
       model.springConstantProperty.value = 100.0;
       model.dampingProperty.value = 2.0;
-      const expected = model.dampedAngularFrequencyProperty.value / (2 * Math.PI);
-      expect(model.dampedFrequencyHzProperty.value).toBeCloseTo(expected, 5);
+      const expected = model.analysis.dampedAngularFrequencyProperty.value / (2 * Math.PI);
+      expect(model.analysis.dampedFrequencyHzProperty.value).toBeCloseTo(expected, 5);
     });
 
     it("should be 0 for overdamped system", () => {
       model.massProperty.value = 1.0;
       model.springConstantProperty.value = 100.0;
       model.dampingProperty.value = 50;
-      expect(model.dampedFrequencyHzProperty.value).toBe(0);
+      expect(model.analysis.dampedFrequencyHzProperty.value).toBe(0);
     });
   });
 
@@ -958,57 +958,57 @@ describe("ResonanceModel", () => {
       model.dampingProperty.value = 2.0; // zeta = 0.1
       const zeta = 0.1;
       const expected = (2 * Math.PI * zeta) / Math.sqrt(1 - zeta * zeta);
-      expect(model.logarithmicDecrementProperty.value).toBeCloseTo(expected, 5);
+      expect(model.analysis.logarithmicDecrementProperty.value).toBeCloseTo(expected, 5);
     });
 
     it("should return Infinity for critically damped system", () => {
       model.massProperty.value = 1.0;
       model.springConstantProperty.value = 100.0;
       model.dampingProperty.value = 2 * Math.sqrt(100);
-      expect(model.logarithmicDecrementProperty.value).toBe(Infinity);
+      expect(model.analysis.logarithmicDecrementProperty.value).toBe(Infinity);
     });
 
     it("should return Infinity for overdamped system", () => {
       model.massProperty.value = 1.0;
       model.springConstantProperty.value = 100.0;
       model.dampingProperty.value = 50;
-      expect(model.logarithmicDecrementProperty.value).toBe(Infinity);
+      expect(model.analysis.logarithmicDecrementProperty.value).toBe(Infinity);
     });
 
     it("should be small for lightly damped system", () => {
       model.dampingProperty.value = 0.01;
-      expect(model.logarithmicDecrementProperty.value).toBeGreaterThan(0);
-      expect(model.logarithmicDecrementProperty.value).toBeLessThan(0.1);
+      expect(model.analysis.logarithmicDecrementProperty.value).toBeGreaterThan(0);
+      expect(model.analysis.logarithmicDecrementProperty.value).toBeLessThan(0.1);
     });
   });
 
   describe("decay time constant", () => {
     it("should calculate tau = 2m/b", () => {
       // Default: m=2.53, b=1.0 -> tau = 2*2.53/1.0 = 5.06 s
-      expect(model.decayTimeConstantProperty.value).toBeCloseTo((2 * 2.53) / 1.0, 5);
+      expect(model.analysis.decayTimeConstantProperty.value).toBeCloseTo((2 * 2.53) / 1.0, 5);
     });
 
     it("should return Infinity for zero damping", () => {
       model.dampingProperty.value = 0;
-      expect(model.decayTimeConstantProperty.value).toBe(Infinity);
+      expect(model.analysis.decayTimeConstantProperty.value).toBe(Infinity);
     });
 
     it("should decrease with higher damping", () => {
       model.dampingProperty.value = 1.0;
-      const tau1 = model.decayTimeConstantProperty.value;
+      const tau1 = model.analysis.decayTimeConstantProperty.value;
 
       model.dampingProperty.value = 3.0;
-      const tau2 = model.decayTimeConstantProperty.value;
+      const tau2 = model.analysis.decayTimeConstantProperty.value;
 
       expect(tau2).toBeLessThan(tau1);
     });
 
     it("should increase with higher mass", () => {
       model.massProperty.value = 1.0;
-      const tau1 = model.decayTimeConstantProperty.value;
+      const tau1 = model.analysis.decayTimeConstantProperty.value;
 
       model.massProperty.value = 3.0;
-      const tau2 = model.decayTimeConstantProperty.value;
+      const tau2 = model.analysis.decayTimeConstantProperty.value;
 
       expect(tau2).toBeGreaterThan(tau1);
     });
@@ -1017,16 +1017,16 @@ describe("ResonanceModel", () => {
   describe("bandwidth", () => {
     it("should calculate Δf = f₀/Q", () => {
       const f0 = model.naturalFrequencyHzProperty.value;
-      const Q = model.qualityFactorProperty.value;
-      expect(model.bandwidthProperty.value).toBeCloseTo(f0 / Q, 5);
+      const Q = model.analysis.qualityFactorProperty.value;
+      expect(model.analysis.bandwidthProperty.value).toBeCloseTo(f0 / Q, 5);
     });
 
     it("should be wider for higher damping", () => {
       model.dampingProperty.value = 0.5;
-      const bw1 = model.bandwidthProperty.value;
+      const bw1 = model.analysis.bandwidthProperty.value;
 
       model.dampingProperty.value = 2.0;
-      const bw2 = model.bandwidthProperty.value;
+      const bw2 = model.analysis.bandwidthProperty.value;
 
       expect(bw2).toBeGreaterThan(bw1);
     });
@@ -1035,7 +1035,7 @@ describe("ResonanceModel", () => {
       // Δf = f₀/Q = (ω₀/2π) / (√(mk)/b) = ω₀b/(2π√(mk)) = b√(k/m)/(2π√(mk))
       // = b/(2πm) for any system
       const expected = model.dampingProperty.value / (2 * Math.PI * model.massProperty.value);
-      expect(model.bandwidthProperty.value).toBeCloseTo(expected, 5);
+      expect(model.analysis.bandwidthProperty.value).toBeCloseTo(expected, 5);
     });
   });
 
@@ -1045,14 +1045,14 @@ describe("ResonanceModel", () => {
       model.drivingFrequencyProperty.value = 2.0;
       const b = model.dampingProperty.value;
       const omega = 2.0 * 2 * Math.PI;
-      const X0 = model.displacementAmplitudeProperty.value;
+      const X0 = model.analysis.displacementAmplitudeProperty.value;
       const expected = 0.5 * b * omega * omega * X0 * X0;
-      expect(model.steadyStateAveragePowerProperty.value).toBeCloseTo(expected, 10);
+      expect(model.analysis.steadyStateAveragePowerProperty.value).toBeCloseTo(expected, 10);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.steadyStateAveragePowerProperty.value).toBe(0);
+      expect(model.analysis.steadyStateAveragePowerProperty.value).toBe(0);
     });
 
     it("should be maximized near resonance", () => {
@@ -1061,11 +1061,11 @@ describe("ResonanceModel", () => {
 
       // At resonance
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
-      const powerAtResonance = model.steadyStateAveragePowerProperty.value;
+      const powerAtResonance = model.analysis.steadyStateAveragePowerProperty.value;
 
       // Off resonance
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 3;
-      const powerOffResonance = model.steadyStateAveragePowerProperty.value;
+      const powerOffResonance = model.analysis.steadyStateAveragePowerProperty.value;
 
       expect(powerAtResonance).toBeGreaterThan(powerOffResonance);
     });
@@ -1078,9 +1078,9 @@ describe("ResonanceModel", () => {
       const m = model.massProperty.value;
       const k = model.springConstantProperty.value;
       const omega = 2.0 * 2 * Math.PI;
-      const X0 = model.displacementAmplitudeProperty.value;
+      const X0 = model.analysis.displacementAmplitudeProperty.value;
       const expected = 0.25 * (m * omega * omega + k) * X0 * X0;
-      expect(model.steadyStateAverageEnergyProperty.value).toBeCloseTo(expected, 10);
+      expect(model.analysis.steadyStateAverageEnergyProperty.value).toBeCloseTo(expected, 10);
     });
 
     it("should equal 0.5*k*X0^2 at resonance (where KE equals PE)", () => {
@@ -1089,21 +1089,21 @@ describe("ResonanceModel", () => {
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
       // At resonance mω² = k, so ¼(mω² + k)X₀² = ¼(2k)X₀² = ½kX₀²
       const k = model.springConstantProperty.value;
-      const X0 = model.displacementAmplitudeProperty.value;
-      expect(model.steadyStateAverageEnergyProperty.value).toBeCloseTo(0.5 * k * X0 * X0, 5);
+      const X0 = model.analysis.displacementAmplitudeProperty.value;
+      expect(model.analysis.steadyStateAverageEnergyProperty.value).toBeCloseTo(0.5 * k * X0 * X0, 5);
     });
 
     it("should equal sum of KE and PE components", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
-      const ke = model.steadyStateKineticEnergyProperty.value;
-      const pe = model.steadyStatePotentialEnergyProperty.value;
-      expect(model.steadyStateAverageEnergyProperty.value).toBeCloseTo(ke + pe, 10);
+      const ke = model.analysis.steadyStateKineticEnergyProperty.value;
+      const pe = model.analysis.steadyStatePotentialEnergyProperty.value;
+      expect(model.analysis.steadyStateAverageEnergyProperty.value).toBeCloseTo(ke + pe, 10);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.steadyStateAverageEnergyProperty.value).toBe(0);
+      expect(model.analysis.steadyStateAverageEnergyProperty.value).toBe(0);
     });
 
     it("should satisfy P_avg = omega * E_avg / Q at resonance", () => {
@@ -1112,10 +1112,10 @@ describe("ResonanceModel", () => {
       model.drivingAmplitudeProperty.value = 0.01;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
 
-      const P = model.steadyStateAveragePowerProperty.value;
-      const E = model.steadyStateAverageEnergyProperty.value;
+      const P = model.analysis.steadyStateAveragePowerProperty.value;
+      const E = model.analysis.steadyStateAverageEnergyProperty.value;
       const omega0 = model.naturalFrequencyProperty.value;
-      const Q = model.qualityFactorProperty.value;
+      const Q = model.analysis.qualityFactorProperty.value;
 
       if (E > 1e-15 && Number.isFinite(Q)) {
         expect(P).toBeCloseTo((omega0 * E) / Q, 5);
@@ -1132,13 +1132,15 @@ describe("ResonanceModel", () => {
       const f0 = model.naturalFrequencyHzProperty.value;
       const zeta = model.dampingRatioProperty.value;
       const expected = f0 * Math.sqrt(1 - 2 * zeta * zeta);
-      expect(model.peakResponseFrequencyProperty.value).toBeCloseTo(expected, 5);
+      expect(model.analysis.peakResponseFrequencyProperty.value).toBeCloseTo(expected, 5);
     });
 
     it("should be less than natural frequency", () => {
       model.drivingEnabledProperty.value = true;
       model.dampingProperty.value = 1.0;
-      expect(model.peakResponseFrequencyProperty.value).toBeLessThanOrEqual(model.naturalFrequencyHzProperty.value);
+      expect(model.analysis.peakResponseFrequencyProperty.value).toBeLessThanOrEqual(
+        model.naturalFrequencyHzProperty.value,
+      );
     });
 
     it("should return 0 when zeta >= 1/sqrt(2)", () => {
@@ -1148,18 +1150,18 @@ describe("ResonanceModel", () => {
       // zeta = 1/sqrt(2) => b = 2*sqrt(mk)/sqrt(2) = sqrt(2)*sqrt(mk)
       const b = Math.sqrt(2) * Math.sqrt(100);
       model.dampingProperty.value = b;
-      expect(model.peakResponseFrequencyProperty.value).toBe(0);
+      expect(model.analysis.peakResponseFrequencyProperty.value).toBe(0);
     });
 
     it("should return 0 when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.peakResponseFrequencyProperty.value).toBe(0);
+      expect(model.analysis.peakResponseFrequencyProperty.value).toBe(0);
     });
 
     it("should approach natural frequency for very light damping", () => {
       model.drivingEnabledProperty.value = true;
       model.dampingProperty.value = 0.001;
-      expect(model.peakResponseFrequencyProperty.value).toBeCloseTo(model.naturalFrequencyHzProperty.value, 2);
+      expect(model.analysis.peakResponseFrequencyProperty.value).toBeCloseTo(model.naturalFrequencyHzProperty.value, 2);
     });
   });
 
@@ -1176,7 +1178,7 @@ describe("ResonanceModel", () => {
       const zeta = 0.1;
       const F0 = k * A;
       const expected = F0 / (2 * k * zeta * Math.sqrt(1 - zeta * zeta));
-      expect(model.peakDisplacementAmplitudeProperty.value).toBeCloseTo(expected, 5);
+      expect(model.analysis.peakDisplacementAmplitudeProperty.value).toBeCloseTo(expected, 5);
     });
 
     it("should be greater than static deflection for underdamped", () => {
@@ -1185,12 +1187,14 @@ describe("ResonanceModel", () => {
       model.drivingAmplitudeProperty.value = 0.01;
 
       // Static deflection = A (driver amplitude)
-      expect(model.peakDisplacementAmplitudeProperty.value).toBeGreaterThan(model.drivingAmplitudeProperty.value);
+      expect(model.analysis.peakDisplacementAmplitudeProperty.value).toBeGreaterThan(
+        model.drivingAmplitudeProperty.value,
+      );
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.peakDisplacementAmplitudeProperty.value).toBe(0);
+      expect(model.analysis.peakDisplacementAmplitudeProperty.value).toBe(0);
     });
 
     it("should increase with lower damping", () => {
@@ -1198,10 +1202,10 @@ describe("ResonanceModel", () => {
       model.drivingAmplitudeProperty.value = 0.01;
 
       model.dampingProperty.value = 2.0;
-      const peak1 = model.peakDisplacementAmplitudeProperty.value;
+      const peak1 = model.analysis.peakDisplacementAmplitudeProperty.value;
 
       model.dampingProperty.value = 0.5;
-      const peak2 = model.peakDisplacementAmplitudeProperty.value;
+      const peak2 = model.analysis.peakDisplacementAmplitudeProperty.value;
 
       expect(peak2).toBeGreaterThan(peak1);
     });
@@ -1211,13 +1215,13 @@ describe("ResonanceModel", () => {
     it("should calculate X0/sqrt(2)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
-      const X0 = model.displacementAmplitudeProperty.value;
-      expect(model.steadyStateRmsDisplacementProperty.value).toBeCloseTo(X0 / Math.SQRT2, 10);
+      const X0 = model.analysis.displacementAmplitudeProperty.value;
+      expect(model.analysis.steadyStateRmsDisplacementProperty.value).toBeCloseTo(X0 / Math.SQRT2, 10);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.steadyStateRmsDisplacementProperty.value).toBe(0);
+      expect(model.analysis.steadyStateRmsDisplacementProperty.value).toBe(0);
     });
   });
 
@@ -1225,13 +1229,13 @@ describe("ResonanceModel", () => {
     it("should calculate omega*X0/sqrt(2)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
-      const V0 = model.velocityAmplitudeProperty.value;
-      expect(model.steadyStateRmsVelocityProperty.value).toBeCloseTo(V0 / Math.SQRT2, 10);
+      const V0 = model.analysis.velocityAmplitudeProperty.value;
+      expect(model.analysis.steadyStateRmsVelocityProperty.value).toBeCloseTo(V0 / Math.SQRT2, 10);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.steadyStateRmsVelocityProperty.value).toBe(0);
+      expect(model.analysis.steadyStateRmsVelocityProperty.value).toBe(0);
     });
   });
 
@@ -1239,21 +1243,21 @@ describe("ResonanceModel", () => {
     it("should calculate omega^2*X0/sqrt(2)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
-      const A0 = model.accelerationAmplitudeProperty.value;
-      expect(model.steadyStateRmsAccelerationProperty.value).toBeCloseTo(A0 / Math.SQRT2, 10);
+      const A0 = model.analysis.accelerationAmplitudeProperty.value;
+      expect(model.analysis.steadyStateRmsAccelerationProperty.value).toBeCloseTo(A0 / Math.SQRT2, 10);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.steadyStateRmsAccelerationProperty.value).toBe(0);
+      expect(model.analysis.steadyStateRmsAccelerationProperty.value).toBe(0);
     });
 
     it("should be consistent with RMS velocity times omega", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 3.0;
       const omega = 3.0 * 2 * Math.PI;
-      const rmsV = model.steadyStateRmsVelocityProperty.value;
-      expect(model.steadyStateRmsAccelerationProperty.value).toBeCloseTo(rmsV * omega, 10);
+      const rmsV = model.analysis.steadyStateRmsVelocityProperty.value;
+      expect(model.analysis.steadyStateRmsAccelerationProperty.value).toBeCloseTo(rmsV * omega, 10);
     });
   });
 
@@ -1263,14 +1267,14 @@ describe("ResonanceModel", () => {
       model.drivingFrequencyProperty.value = 2.0;
       const m = model.massProperty.value;
       const omega = 2.0 * 2 * Math.PI;
-      const X0 = model.displacementAmplitudeProperty.value;
+      const X0 = model.analysis.displacementAmplitudeProperty.value;
       const expected = 0.25 * m * omega * omega * X0 * X0;
-      expect(model.steadyStateKineticEnergyProperty.value).toBeCloseTo(expected, 10);
+      expect(model.analysis.steadyStateKineticEnergyProperty.value).toBeCloseTo(expected, 10);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.steadyStateKineticEnergyProperty.value).toBe(0);
+      expect(model.analysis.steadyStateKineticEnergyProperty.value).toBe(0);
     });
 
     it("should equal PE at resonance", () => {
@@ -1278,8 +1282,8 @@ describe("ResonanceModel", () => {
       model.drivingAmplitudeProperty.value = 0.01;
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
       // At resonance ω = ω₀, mω² = k, so ¼mω²X₀² = ¼kX₀²
-      expect(model.steadyStateKineticEnergyProperty.value).toBeCloseTo(
-        model.steadyStatePotentialEnergyProperty.value,
+      expect(model.analysis.steadyStateKineticEnergyProperty.value).toBeCloseTo(
+        model.analysis.steadyStatePotentialEnergyProperty.value,
         5,
       );
     });
@@ -1290,8 +1294,8 @@ describe("ResonanceModel", () => {
       // Drive well above natural frequency
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 3;
       // Above resonance: mω² > k, so <KE> > <PE>
-      expect(model.steadyStateKineticEnergyProperty.value).toBeGreaterThan(
-        model.steadyStatePotentialEnergyProperty.value,
+      expect(model.analysis.steadyStateKineticEnergyProperty.value).toBeGreaterThan(
+        model.analysis.steadyStatePotentialEnergyProperty.value,
       );
     });
 
@@ -1301,15 +1305,17 @@ describe("ResonanceModel", () => {
       // Drive well below natural frequency
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 0.1;
       // Below resonance: mω² < k, so <KE> < <PE>
-      expect(model.steadyStateKineticEnergyProperty.value).toBeLessThan(model.steadyStatePotentialEnergyProperty.value);
+      expect(model.analysis.steadyStateKineticEnergyProperty.value).toBeLessThan(
+        model.analysis.steadyStatePotentialEnergyProperty.value,
+      );
     });
 
     it("should equal 0.5 * m * rmsV^2", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
       const m = model.massProperty.value;
-      const rmsV = model.steadyStateRmsVelocityProperty.value;
-      expect(model.steadyStateKineticEnergyProperty.value).toBeCloseTo(0.5 * m * rmsV * rmsV, 10);
+      const rmsV = model.analysis.steadyStateRmsVelocityProperty.value;
+      expect(model.analysis.steadyStateKineticEnergyProperty.value).toBeCloseTo(0.5 * m * rmsV * rmsV, 10);
     });
   });
 
@@ -1318,22 +1324,22 @@ describe("ResonanceModel", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
       const k = model.springConstantProperty.value;
-      const X0 = model.displacementAmplitudeProperty.value;
+      const X0 = model.analysis.displacementAmplitudeProperty.value;
       const expected = 0.25 * k * X0 * X0;
-      expect(model.steadyStatePotentialEnergyProperty.value).toBeCloseTo(expected, 10);
+      expect(model.analysis.steadyStatePotentialEnergyProperty.value).toBeCloseTo(expected, 10);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.steadyStatePotentialEnergyProperty.value).toBe(0);
+      expect(model.analysis.steadyStatePotentialEnergyProperty.value).toBe(0);
     });
 
     it("should equal 0.5 * k * rmsX^2", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
       const k = model.springConstantProperty.value;
-      const rmsX = model.steadyStateRmsDisplacementProperty.value;
-      expect(model.steadyStatePotentialEnergyProperty.value).toBeCloseTo(0.5 * k * rmsX * rmsX, 10);
+      const rmsX = model.analysis.steadyStateRmsDisplacementProperty.value;
+      expect(model.analysis.steadyStatePotentialEnergyProperty.value).toBeCloseTo(0.5 * k * rmsX * rmsX, 10);
     });
   });
 
@@ -1342,31 +1348,37 @@ describe("ResonanceModel", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
       model.drivingAmplitudeProperty.value = 0.01;
-      const F0 = model.forceAmplitudeProperty.value;
+      const F0 = model.analysis.forceAmplitudeProperty.value;
       const omega = 2.0 * 2 * Math.PI;
-      const X0 = model.displacementAmplitudeProperty.value;
-      const phi = model.phaseAngleProperty.value;
+      const X0 = model.analysis.displacementAmplitudeProperty.value;
+      const phi = model.analysis.phaseAngleProperty.value;
       const expected = 0.5 * F0 * omega * X0 * Math.sin(phi);
-      expect(model.steadyStateDrivingPowerProperty.value).toBeCloseTo(expected, 10);
+      expect(model.analysis.steadyStateDrivingPowerProperty.value).toBeCloseTo(expected, 10);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.steadyStateDrivingPowerProperty.value).toBe(0);
+      expect(model.analysis.steadyStateDrivingPowerProperty.value).toBe(0);
     });
 
     it("should equal negative of steady-state damping power (energy balance)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingAmplitudeProperty.value = 0.01;
       model.drivingFrequencyProperty.value = 2.0;
-      expect(model.steadyStateDrivingPowerProperty.value).toBeCloseTo(-model.steadyStateDampingPowerProperty.value, 5);
+      expect(model.analysis.steadyStateDrivingPowerProperty.value).toBeCloseTo(
+        -model.analysis.steadyStateDampingPowerProperty.value,
+        5,
+      );
     });
 
     it("should equal steady-state average power (magnitude)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingAmplitudeProperty.value = 0.01;
       model.drivingFrequencyProperty.value = 2.0;
-      expect(model.steadyStateDrivingPowerProperty.value).toBeCloseTo(model.steadyStateAveragePowerProperty.value, 5);
+      expect(model.analysis.steadyStateDrivingPowerProperty.value).toBeCloseTo(
+        model.analysis.steadyStateAveragePowerProperty.value,
+        5,
+      );
     });
 
     it("should be maximized near resonance", () => {
@@ -1374,10 +1386,10 @@ describe("ResonanceModel", () => {
       model.drivingAmplitudeProperty.value = 0.01;
 
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value;
-      const atResonance = model.steadyStateDrivingPowerProperty.value;
+      const atResonance = model.analysis.steadyStateDrivingPowerProperty.value;
 
       model.drivingFrequencyProperty.value = model.naturalFrequencyHzProperty.value * 3;
-      const offResonance = model.steadyStateDrivingPowerProperty.value;
+      const offResonance = model.analysis.steadyStateDrivingPowerProperty.value;
 
       expect(atResonance).toBeGreaterThan(offResonance);
     });
@@ -1389,14 +1401,14 @@ describe("ResonanceModel", () => {
       model.drivingFrequencyProperty.value = 2.0;
       const b = model.dampingProperty.value;
       const omega = 2.0 * 2 * Math.PI;
-      const X0 = model.displacementAmplitudeProperty.value;
+      const X0 = model.analysis.displacementAmplitudeProperty.value;
       const expected = -0.5 * b * omega * omega * X0 * X0;
-      expect(model.steadyStateDampingPowerProperty.value).toBeCloseTo(expected, 10);
+      expect(model.analysis.steadyStateDampingPowerProperty.value).toBeCloseTo(expected, 10);
     });
 
     it("should be zero when driving is disabled", () => {
       model.drivingEnabledProperty.value = false;
-      expect(model.steadyStateDampingPowerProperty.value).toBe(0);
+      expect(model.analysis.steadyStateDampingPowerProperty.value).toBe(0);
     });
 
     it("should always be non-positive", () => {
@@ -1406,7 +1418,7 @@ describe("ResonanceModel", () => {
       // Test at various frequencies
       for (const freq of [0.5, 1.0, 2.0, 4.0]) {
         model.drivingFrequencyProperty.value = freq;
-        expect(model.steadyStateDampingPowerProperty.value).toBeLessThanOrEqual(0);
+        expect(model.analysis.steadyStateDampingPowerProperty.value).toBeLessThanOrEqual(0);
       }
     });
 
@@ -1414,16 +1426,19 @@ describe("ResonanceModel", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingAmplitudeProperty.value = 0.01;
       model.drivingFrequencyProperty.value = 2.0;
-      expect(model.steadyStateDampingPowerProperty.value).toBeCloseTo(-model.steadyStateAveragePowerProperty.value, 10);
+      expect(model.analysis.steadyStateDampingPowerProperty.value).toBeCloseTo(
+        -model.analysis.steadyStateAveragePowerProperty.value,
+        10,
+      );
     });
 
     it("should equal -b * rmsV^2 (in terms of RMS velocity)", () => {
       model.drivingEnabledProperty.value = true;
       model.drivingFrequencyProperty.value = 2.0;
       const b = model.dampingProperty.value;
-      const rmsV = model.steadyStateRmsVelocityProperty.value;
+      const rmsV = model.analysis.steadyStateRmsVelocityProperty.value;
       // <-bv²> = -b<v²> = -b(V_rms)²
-      expect(model.steadyStateDampingPowerProperty.value).toBeCloseTo(-b * rmsV * rmsV, 10);
+      expect(model.analysis.steadyStateDampingPowerProperty.value).toBeCloseTo(-b * rmsV * rmsV, 10);
     });
   });
 });

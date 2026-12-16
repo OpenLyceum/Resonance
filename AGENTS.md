@@ -21,7 +21,7 @@ First three screens share `BaseOscillatorScreenModel` / `BaseOscillatorScreenVie
 
 | Area | Location |
 |---|---|
-| Oscillator physics | `src/common/model/ResonanceModel.ts`, `BaseModel.ts`; `src/ResonanceConstants.ts` |
+| Oscillator physics | `src/common/model/ResonanceModel.ts`, `ResonanceAnalysis.ts` (closed-form response), `BaseModel.ts`; `src/ResonanceConstants.ts` |
 | ODE solvers | `src/common/model/{RungeKutta,AdaptiveRK45,Analytical}Solver.ts`, `ODESolver.ts` |
 | Frequency sweep | `FrequencySweepController.ts`, `SweepButton.ts` |
 | Trace / graph | `OscillatorTraceNode.ts`, `TraceDataModel.ts`, `src/common/view/graph/ConfigurableGraph.ts` |

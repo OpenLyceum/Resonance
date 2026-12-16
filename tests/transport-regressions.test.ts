@@ -20,5 +20,5 @@ it("zero damping gives zero resonance bandwidth", () => {
   const m = new ResonanceModel({ solverTypeProperty: new Property<SolverType>(SolverType.RUNGE_KUTTA_4) });
   m.dampingProperty.value = 0;
 
-  expect(m.bandwidthProperty.value).toBe(0);
+  expect(m.analysis.bandwidthProperty.value).toBe(0);
 });

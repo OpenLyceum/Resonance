@@ -139,7 +139,7 @@ export class PhaseAnalysisScreenView extends BaseOscillatorScreenView {
       },
       {
         name: resonanceStrings.controls.amplitudeRatioStringProperty,
-        property: resonanceModel.amplitudeRatioProperty,
+        property: resonanceModel.analysis.amplitudeRatioProperty,
       },
       {
         name: resonanceStrings.controls.frequencyStringProperty,
@@ -148,7 +148,7 @@ export class PhaseAnalysisScreenView extends BaseOscillatorScreenView {
       },
       {
         name: resonanceStrings.controls.phaseStringProperty,
-        property: resonanceModel.displacementPhaseProperty,
+        property: resonanceModel.analysis.displacementPhaseProperty,
         unit: "rad",
       },
     ];

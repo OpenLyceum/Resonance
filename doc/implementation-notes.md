@@ -22,7 +22,8 @@ main.ts
 
 src/common/model/
   ├─ BaseModel.ts                 composes TimeModel; dt capping, solver strategy
-  ├─ ResonanceModel.ts            single driven damped oscillator (state + boundary checks + derived analytics)
+  ├─ ResonanceModel.ts            single driven damped oscillator (state, forces, energies)
+  ├─ ResonanceAnalysis.ts         closed-form steady state, impedance, Q/bandwidth (`model.analysis`)
   ├─ BaseOscillatorScreenModel.ts 1–10 ResonanceModel instances, sweep, shared driver params
   ├─ RungeKuttaSolver.ts, AdaptiveRK45Solver.ts, AnalyticalSolver.ts
   └─ FrequencySweepController.ts, TraceDataModel.ts, MeasurementLineModel.ts

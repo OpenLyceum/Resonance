@@ -12,6 +12,7 @@ import { ChladniVisualizationNode } from "../src/chladni-patterns/view/ChladniVi
 import { CanvasParticleRenderer } from "../src/chladni-patterns/view/renderers/CanvasParticleRenderer.js";
 import { ResonanceModel } from "../src/common/model/ResonanceModel.js";
 import { SolverType } from "../src/common/model/SolverType.js";
+import { TimeModel } from "../src/common/TimeModel.js";
 import { ListenerTracker } from "../src/common/util/ListenerTracker.js";
 import { ConfigurableGraph } from "../src/common/view/graph/ConfigurableGraph.js";
 import type { PlottableProperty } from "../src/common/view/graph/PlottableProperty.js";
@@ -129,6 +130,7 @@ function createControlPanel(model: MultipleOscillatorsModel | SingleOscillatorMo
 }
 
 describeDisposalLeaks([
+  { name: "TimeModel", create: () => new TimeModel() },
   { name: "ListenerTracker", create: () => new ListenerTracker() },
   {
     name: "CanvasParticleRenderer",
@@ -184,6 +186,7 @@ describe("OscillatorControlPanel", () => {
 
 // ConfigurableGraph.dispose() tears down these owned helpers; they are never constructed alone.
 // memory-leak-covers: GraphControlsPanel (owned by ConfigurableGraph), GraphInteractionHandler
+// memory-leak-covers: GraphListenerSet, ResizeGestureHandler (owned by GraphInteractionHandler)
 describe("ConfigurableGraph", () => {
   it("dispose() releases every sim-lifetime Property it listened to, and never links its data", async () => {
     const timeProperty = new Property(0);

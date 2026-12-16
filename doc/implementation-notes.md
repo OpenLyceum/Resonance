@@ -10,28 +10,32 @@ infrastructure; Chladni is a separate model/view stack.
 
 ```
 src/ResonanceConstants.ts         physics ranges, layout, sweep rate
+src/ResonanceColors.ts            ProfileColorProperty palette
+src/preferences/                  ResonancePreferencesModel (validated localStorage + query params),
+                                  ResonancePreferencesNode, resonanceQueryParameters, RendererType
 
 main.ts
-  ├─ SingleOscillatorScreen      BaseOscillatorScreenModel + BaseOscillatorScreenView
-  ├─ MultipleOscillatorsScreen
-  ├─ PhaseAnalysisScreen         + phase-space / trace graph emphasis
-  └─ ChladniScreen               ChladniModel + ChladniScreenView (independent)
+  ├─ src/single-oscillator/       SingleOscillatorScreen, SingleOscillatorModel, SingleOscillatorScreenView (+ vector controls/overlay)
+  ├─ src/multiple-oscillators/    MultipleOscillatorsScreen, MultipleOscillatorsModel, MultipleOscillatorsScreenView
+  ├─ src/phase-analysis/          PhaseAnalysisScreen, PhaseAnalysisModel, PhaseAnalysisScreenView
+  └─ src/chladni-patterns/        ChladniScreen, ChladniModel, ChladniScreenView (independent stack)
 
 src/common/model/
-  ├─ BaseModel.ts                time control, dt capping, solver strategy
-  ├─ ResonanceModel.ts           single driven damped oscillator (state + derived analytics)
-  ├─ BaseOscillatorScreenModel.ts  1–10 ResonanceModel instances, sweep, shared driver params
+  ├─ BaseModel.ts                 time control, dt capping, solver strategy
+  ├─ ResonanceModel.ts            single driven damped oscillator (state + boundary checks + derived analytics)
+  ├─ BaseOscillatorScreenModel.ts 1–10 ResonanceModel instances, sweep, shared driver params
   ├─ RungeKuttaSolver.ts, AdaptiveRK45Solver.ts, AnalyticalSolver.ts
   └─ FrequencySweepController.ts, TraceDataModel.ts, MeasurementLineModel.ts
 
 src/common/view/
-  ├─ BaseOscillatorScreenView.ts   driver plate, springs, masses, ruler, control panel
-  ├─ OscillatorScreenSummaryContent.ts
-  └─ graph/ConfigurableGraph.ts, PlottableProperty.ts
+  ├─ BaseOscillatorScreenView.ts  driver plate, springs, masses, ruler, control panel
+  ├─ OscillatorControlPanel.ts    presets combo, parameter controls, sweep button (full dispose)
+  ├─ OscillatorScreenSummaryContent.ts, ResonanceKeyboardHelpContent.ts
+  └─ graph/ConfigurableGraph.ts, GraphControlsPanel.ts, GraphInteractionHandler.ts, PlottableProperty.ts
 
 src/chladni-patterns/
-  ├─ model/ChladniModel.ts       coordinates ModalCalculator, ParticleManager, sweep, curve cache
-  └─ view/                       Canvas/WebGL renderers, sonification, control panel
+  ├─ model/ChladniModel.ts        coordinates ModalCalculator, ParticleManager, sweep, curve cache
+  └─ view/                        Canvas/WebGL renderers, ExcitationMarkerNode, sonification, control panel
 ```
 
 Data flows Model → View through AXON `Property` objects. Model +y is up; views subtract through
@@ -57,6 +61,20 @@ Data flows Model → View through AXON `Property` objects. Model +y is up; views
   through `MaterialStrings.ts`.
 - **Constants.** Shared physics/layout values live in root `src/ResonanceConstants.ts`;
   domain-specific plate values live in `src/chladni-patterns/model/ChladniConstants.ts`.
+- **Validated preferences and render state.** `ResonancePreferencesModel.ts` validates values read
+  from `localStorage` against the allowed `SolverType` / `RendererType` / boolean domains before
+  overriding `?solverType`, `?rendererType`, or `?showModalControls` defaults. Chladni renderers
+  require initialized render state, and `ResonanceModel.ts` checks oscillator state vectors at model
+  boundaries.
+- **Chladni interaction details.** `ChladniScreenView.ts` uses `Color.TRANSPARENT` for the plate
+  resize-handle hit area (no hardcoded color carve-out), and `ExcitationMarkerNode.ts` derives its
+  keyboard drag bounds directly from the current plate dimensions.
+- **Disposal and touch safety.** `OscillatorControlPanel.ts` tracks links built by its static
+  helpers through its `ListenerTracker` and disposes all controls and combo-box list parents on
+  `dispose()`. `ConfigurableGraph.ts`, `GraphControlsPanel.ts`, and `GraphInteractionHandler.ts`
+  follow an `attach()`/`dispose()` lifecycle so global color/string links are released;
+  `GraphInteractionHandler.ts` also clamps the pinch-zoom finger distance divisor to at least 1 px
+  so two touching fingers cannot divide by zero.
 
 ## Numerical integration
 
@@ -71,20 +89,31 @@ feed smooth phase-space graphs on the Phase Analysis screen.
 
 ## Common components
 
-- `ResonanceColors.ts` — `ProfileColorProperty` palette (Chladni has one hardcoded near-invisible
-  hit-target fill carve-out in `ChladniScreenView.ts`).
+- `ResonanceColors.ts` — `ProfileColorProperty` palette.
 - `OscillatorControlPanel` — presets combo (`ResonancePresets`), parameter controls, sweep button.
-- `StringManager.getA11yStrings()` — shared oscillator a11y; Chladni has `ChladniScreenSummaryContent`.
+- Accessibility — all a11y strings live under the top-level `a11y` group in
+  `src/i18n/strings_{en,es,fr}.json`, read via `StringManager.getA11yStrings()`. Controls and
+  graphics set explicit `accessibleName` properties; oscillator screens share
+  `OscillatorScreenSummaryContent` and Chladni uses `ChladniScreenSummaryContent`.
 
 ## Testing
 
+Requires Node 26 (`engines.node` and `devEngines.runtime`).
+
 ```bash
-npm test                  # Vitest unit tests (ResonanceModel, BaseModel, …)
-npm run test:fuzz:quick   # Optional pointer + keyboard fuzz, 10s each
+npm test                  # Vitest unit & leak tests (ResonanceModel, BaseModel, memory-leak, …)
+npm run test:coverage     # Vitest with v8 coverage
+npm run test:fuzz         # Playwright pointer + keyboard fuzz (test:fuzz:quick for 10s)
+npm run test:soak         # Headless + browser memory-leak soaks (tests/soak/)
+npm run test:architecture # dependency-cruiser + Biome plugin tests (tests/*.node-test.ts)
+npm run check:architecture && npm run check:unused
 ```
 
-Key invariants tested: f₀ = (1/2π)√(k/m), critical damping b = 2√(mk), solver agreement,
-energy behavior without drive/damping.
+`tests/memory-leak.test.ts` covers `ListenerTracker`, `OscillatorControlPanel`, `ConfigurableGraph`,
+`GraphControlsPanel`, `GraphInteractionHandler`, `ChladniModel`, `ChladniVisualizationNode`,
+`CanvasParticleRenderer`, `OscillatorVectorNode`, and the oscillator screen models. Key physics
+invariants tested: f₀ = (1/2π)√(k/m), critical damping b = 2√(mk), solver agreement, state-vector
+boundary checks, and energy behavior without drive/damping.
 
 ## Multi-screen pattern
 

@@ -68,6 +68,7 @@ export const NumberControlFactory = {
     const trackSize = trackWidth === 120 ? DEFAULT_TRACK_SIZE : new Dimension2(trackWidth, 3);
 
     return new NumberControl(titleProperty, numberProperty, range, {
+      accessibleName: titleProperty,
       delta,
       ...(enabledRangeProperty !== undefined ? { enabledRangeProperty } : {}),
       numberDisplayOptions: {

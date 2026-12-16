@@ -183,6 +183,7 @@ export class ResonanceCurveNode extends Node {
     this.tagName = "div";
     this.ariaRole = "img";
     this.accessibleName = ResonanceStrings.a11y.chladni.resonanceCurveLabelStringProperty;
+    this.ariaLabel = ResonanceStrings.a11y.chladni.resonanceCurveLabelStringProperty;
 
     // Dynamic description; follows frequency, material, resonance state and the locale
     const a11yStrings = ResonanceStrings.a11y.chladni;

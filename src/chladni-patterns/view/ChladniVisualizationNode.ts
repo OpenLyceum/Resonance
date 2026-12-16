@@ -161,6 +161,7 @@ export class ChladniVisualizationNode extends Node {
     this.tagName = "div";
     this.ariaRole = "img";
     this.accessibleName = ResonanceStrings.a11y.chladni.visualizationLabelStringProperty;
+    this.ariaLabel = ResonanceStrings.a11y.chladni.visualizationLabelStringProperty;
 
     // Dynamic description; follows the model state and the locale
     this.materialNameProperty = createMaterialNameProperty(model.materialProperty) as TReadOnlyProperty<string> & {

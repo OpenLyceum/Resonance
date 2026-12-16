@@ -73,6 +73,7 @@ export class ModalSelectorSection extends VBox {
     });
 
     const mSpinner = new NumberSpinner(mProperty, new Property(MODE_RANGE), {
+      accessibleName: ResonanceStrings.chladni.modeMStringProperty,
       arrowsPosition: "bothRight",
       arrowsScale: 0.7,
       numberDisplayOptions: {
@@ -100,6 +101,7 @@ export class ModalSelectorSection extends VBox {
     });
 
     const nSpinner = new NumberSpinner(nProperty, new Property(MODE_RANGE), {
+      accessibleName: ResonanceStrings.chladni.modeNStringProperty,
       arrowsPosition: "bothRight",
       arrowsScale: 0.7,
       numberDisplayOptions: {

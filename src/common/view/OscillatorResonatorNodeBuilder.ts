@@ -105,6 +105,7 @@ export const OscillatorResonatorNodeBuilder = {
       tagName: "div",
       ariaRole: "img",
       accessibleName: springLabel,
+      ariaLabel: springLabel,
       descriptionContent: springDescription,
     });
 

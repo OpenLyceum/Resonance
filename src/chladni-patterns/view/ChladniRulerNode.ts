@@ -32,6 +32,7 @@ export class ChladniRulerNode extends ChladniOverlayNode {
     this.tagName = "div";
     this.ariaRole = "img";
     this.accessibleName = ResonanceStrings.a11y.chladni.rulerLabelStringProperty;
+    this.ariaLabel = ResonanceStrings.a11y.chladni.rulerLabelStringProperty;
 
     // Describe the plate dimensions (tracks locale and plate resizes)
     this.setPlateDescription(ResonanceStrings.a11y.chladni.rulerDescriptionStringProperty);

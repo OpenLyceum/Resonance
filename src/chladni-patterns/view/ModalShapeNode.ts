@@ -80,6 +80,7 @@ export class ModalShapeNode extends CanvasNode {
     this.tagName = "div";
     this.ariaRole = "img";
     this.accessibleName = ResonanceStrings.a11y.chladni.modalShapeLabelStringProperty;
+    this.ariaLabel = ResonanceStrings.a11y.chladni.modalShapeLabelStringProperty;
 
     // Dynamic description that updates with mode selection
     const descriptionProperty = new DerivedProperty(

@@ -133,6 +133,8 @@
   },
   "a11y": {
     "alerts": {
+      "driverOn": "Excitador encendido, la placa oscila.",
+      "driverOff": "Excitador apagado.",
       "simulationPlaying": "Simulación reproduciendo",
       "simulationPaused": "Simulación pausada",
       "gravityOn": "Gravedad activada",
@@ -171,6 +173,7 @@
       "simulationPausedAlert": "Simulación pausada",
       "frequencyChangedAlert": "Frecuencia {{frequency}} Hz",
       "materialChangedAlert": "Material cambiado a {{material}}",
+      "grainsReplenishedAlert": "Granos repuestos sobre la placa.",
       "resonanceCurveLabel": "Gráfico de Curva de Resonancia",
       "modalShapeLabel": "Visualización de Forma Modal",
       "modalShapeDescription": "Muestra el patrón teórico de vibración para el modo ({{m}}, {{n}}). Las regiones azules se mueven hacia abajo, las rojas hacia arriba, y las líneas blancas son líneas nodales donde la placa no se mueve.",

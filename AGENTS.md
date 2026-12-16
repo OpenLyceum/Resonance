@@ -51,6 +51,7 @@ via `StringManager.getA11yStrings()`.
 ## Compliance carve-outs
 
 - `memory-leak:WebGLParticleRenderer` — Sprites WebGL path needs a real WebGL context unavailable in vitest/happy-dom.
+  `tests/browser/webgl-renderer.spec.ts` covers it in Chromium instead (renderer swaps, heap bound).
 
 ## Testing
 

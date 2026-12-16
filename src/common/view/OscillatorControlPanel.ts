@@ -627,6 +627,8 @@ export class OscillatorControlPanel extends Panel {
       // Accessibility
       accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleLabelStringProperty,
       accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
+      accessibleContextResponseLeftValue: ResonanceStrings.a11y.alerts.gravityOffStringProperty,
+      accessibleContextResponseRightValue: ResonanceStrings.a11y.alerts.gravityOnStringProperty,
       // Voicing support - announce name on focus
       voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleLabelStringProperty,
       voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
@@ -670,6 +672,8 @@ export class OscillatorControlPanel extends Panel {
         // Accessibility
         accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
         accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
+        accessibleContextResponseChecked: ResonanceStrings.a11y.alerts.rulerShownStringProperty,
+        accessibleContextResponseUnchecked: ResonanceStrings.a11y.alerts.rulerHiddenStringProperty,
         // Voicing support
         voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
         voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
@@ -707,6 +711,8 @@ export class OscillatorControlPanel extends Panel {
       // Accessibility
       accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxLabelStringProperty,
       accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
+      accessibleContextResponseChecked: ResonanceStrings.a11y.alerts.gridShownStringProperty,
+      accessibleContextResponseUnchecked: ResonanceStrings.a11y.alerts.gridHiddenStringProperty,
       // Voicing support
       voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxLabelStringProperty,
       voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
@@ -746,6 +752,8 @@ export class OscillatorControlPanel extends Panel {
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxLabelStringProperty,
         accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
+        accessibleContextResponseChecked: ResonanceStrings.a11y.alerts.traceStartedStringProperty,
+        accessibleContextResponseUnchecked: ResonanceStrings.a11y.alerts.traceStoppedStringProperty,
         voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxLabelStringProperty,
         voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
       },

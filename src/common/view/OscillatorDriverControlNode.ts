@@ -124,6 +124,8 @@ export class OscillatorDriverControlNode extends Node {
       // Accessibility
       accessibleName: ResonanceStrings.a11y.controls.driverControl.powerToggleLabelStringProperty,
       accessibleHelpText: ResonanceStrings.a11y.controls.driverControl.powerToggleDescriptionStringProperty,
+      accessibleContextResponseLeftValue: ResonanceStrings.a11y.alerts.driverOffStringProperty,
+      accessibleContextResponseRightValue: ResonanceStrings.a11y.alerts.driverOnStringProperty,
     });
     const powerToggleBox = new VBox({
       children: [powerSymbol, powerToggleSwitch],

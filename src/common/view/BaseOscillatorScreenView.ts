@@ -31,7 +31,6 @@ import ResonanceConstants from "../../ResonanceConstants.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
 import { TraceDataModel } from "../model/TraceDataModel.js";
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../ResonanceButtonOptions.js";
-import { utteranceQueue } from "../util/utteranceQueue.js";
 import { ConfigurableGraph } from "./graph/ConfigurableGraph.js";
 import type { PlottableProperty } from "./graph/PlottableProperty.js";
 import { OscillatorControlPanel, type OscillatorControlPanelOptions } from "./OscillatorControlPanel.js";
@@ -310,41 +309,29 @@ export class BaseOscillatorScreenView extends ScreenView {
    */
   protected setupAccessibilityAlerts(): void {
     const alerts = ResonanceStrings.a11y.alerts;
+    const playingUtterance = new Utterance({ priority: Utterance.LOW_PRIORITY });
+    const gravityUtterance = new Utterance({ priority: Utterance.LOW_PRIORITY });
+    const resonatorCountUtterance = new Utterance({ priority: Utterance.LOW_PRIORITY });
 
     // Announce play/pause state changes
     this.model.isPlayingProperty.lazyLink((isPlaying: boolean) => {
-      const alertString = isPlaying
-        ? alerts.simulationPlayingStringProperty.value
-        : alerts.simulationPausedStringProperty.value;
-      utteranceQueue.addToBack(
-        new Utterance({
-          alert: alertString,
-          priority: Utterance.LOW_PRIORITY,
-        }),
-      );
+      playingUtterance.alert = isPlaying
+        ? alerts.simulationPlayingStringProperty
+        : alerts.simulationPausedStringProperty;
+      this.addAccessibleContextResponse(playingUtterance);
     });
 
     // Announce gravity toggle
     this.model.resonanceModel.gravityProperty.lazyLink((gravity: number) => {
-      const alertString = gravity > 0 ? alerts.gravityOnStringProperty.value : alerts.gravityOffStringProperty.value;
-      utteranceQueue.addToBack(
-        new Utterance({
-          alert: alertString,
-          priority: Utterance.LOW_PRIORITY,
-        }),
-      );
+      gravityUtterance.alert = gravity > 0 ? alerts.gravityOnStringProperty : alerts.gravityOffStringProperty;
+      this.addAccessibleContextResponse(gravityUtterance);
     });
 
     // Announce resonator count changes (only for multi-oscillator screens)
     if (!this.model.singleOscillatorMode) {
       this.model.resonatorCountProperty.lazyLink((count: number) => {
-        const alertString = StringUtils.fillIn(alerts.resonatorCountStringProperty, { count: count });
-        utteranceQueue.addToBack(
-          new Utterance({
-            alert: alertString,
-            priority: Utterance.LOW_PRIORITY,
-          }),
-        );
+        resonatorCountUtterance.alert = StringUtils.fillIn(alerts.resonatorCountStringProperty, { count: count });
+        this.addAccessibleContextResponse(resonatorCountUtterance);
       });
     }
   }

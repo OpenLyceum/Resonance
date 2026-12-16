@@ -90,6 +90,7 @@ export class GrainSection extends VBox {
       // Accessibility
       accessibleName: ResonanceStrings.a11y.chladni.controls.replenishButtonLabelStringProperty,
       accessibleHelpText: ResonanceStrings.a11y.chladni.controls.replenishButtonDescriptionStringProperty,
+      accessibleContextResponse: ResonanceStrings.a11y.chladni.grainsReplenishedAlertStringProperty,
     });
 
     const grainCountRow = new HBox({

@@ -133,6 +133,8 @@
   },
   "a11y": {
     "alerts": {
+      "driverOn": "Excitateur activé, la plaque oscille.",
+      "driverOff": "Excitateur désactivé.",
       "simulationPlaying": "Simulation en cours",
       "simulationPaused": "Simulation en pause",
       "gravityOn": "Gravité activée",
@@ -171,6 +173,7 @@
       "simulationPausedAlert": "Simulation en pause",
       "frequencyChangedAlert": "Fréquence {{frequency}} Hz",
       "materialChangedAlert": "Matériau changé en {{material}}",
+      "grainsReplenishedAlert": "Grains renouvelés sur la plaque.",
       "resonanceCurveLabel": "Graphique de la Courbe de Résonance",
       "modalShapeLabel": "Visualisation de la Forme Modale",
       "modalShapeDescription": "Montre le motif théorique de vibration pour le mode ({{m}}, {{n}}). Les régions bleues se déplacent vers le bas, les rouges vers le haut, et les lignes blanches sont des lignes nodales où la plaque ne bouge pas.",

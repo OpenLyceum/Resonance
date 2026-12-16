@@ -133,6 +133,8 @@
   },
   "a11y": {
     "alerts": {
+      "driverOn": "Driver turned on, oscillating the plate.",
+      "driverOff": "Driver turned off.",
       "simulationPlaying": "Simulation playing",
       "simulationPaused": "Simulation paused",
       "gravityOn": "Gravity enabled",
@@ -171,6 +173,7 @@
       "simulationPausedAlert": "Simulation paused",
       "frequencyChangedAlert": "Frequency {{frequency}} Hz",
       "materialChangedAlert": "Material changed to {{material}}",
+      "grainsReplenishedAlert": "Grains replenished on the plate.",
       "resonanceCurveLabel": "Resonance Curve Graph",
       "modalShapeLabel": "Modal Shape Visualization",
       "modalShapeDescription": "Shows the theoretical vibration pattern for mode ({{m}}, {{n}}). Blue regions move down, red regions move up, white lines are nodal lines where the plate doesn't move.",

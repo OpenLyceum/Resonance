@@ -10,39 +10,42 @@
  * - Gravity toggle
  * - Ruler visibility checkbox
  *
+ * The controls themselves are built in OscillatorParameterControls.ts and
+ * OscillatorDisplayControls.ts; this class lays them out and keeps them in sync.
+ *
  * This is a shared control panel used by all oscillator-based screens:
  * - Single Oscillator
  * - Multiple Oscillators
  * - Phase Analysis
  */
 
-import { NumberProperty, Property } from "scenerystack/axon";
-import { Bounds2, Range, toFixed } from "scenerystack/dot";
+import { type NumberProperty, Property } from "scenerystack/axon";
+import { type Bounds2, toFixed } from "scenerystack/dot";
 import { optionize } from "scenerystack/phet-core";
-import {
-  AlignBox,
-  HBox,
-  Line,
-  Node,
-  SceneryConstants,
-  Text,
-  VBox,
-  VStrut,
-  voicingUtteranceQueue,
-} from "scenerystack/scenery";
-import { GridIcon, type NumberControl } from "scenerystack/scenery-phet";
-import type { ComboBoxItem } from "scenerystack/sun";
-import { Checkbox, ComboBox, NumberSpinner, Panel, type PanelOptions, ToggleSwitch } from "scenerystack/sun";
+import { type HBox, Line, type Node, type Text, VBox, VStrut } from "scenerystack/scenery";
+import type { NumberControl } from "scenerystack/scenery-phet";
+import { Panel, type PanelOptions } from "scenerystack/sun";
 import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
-import type { ResonancePreset } from "../model/ResonanceModel.js";
-import { getPresetName, ResonancePresets } from "../model/ResonanceModel.js";
-import type { ResonatorConfigModeType } from "../model/ResonatorConfigMode.js";
 import { ResonatorConfigMode } from "../model/ResonatorConfigMode.js";
 import { ListenerTracker } from "../util/ListenerTracker.js";
-import { NumberControlFactory } from "./NumberControlFactory.js";
+import {
+  createGravityToggle,
+  createGridCheckbox,
+  createRulerCheckbox,
+  createTraceCheckbox,
+} from "./OscillatorDisplayControls.js";
+import {
+  createConfigurationControls,
+  createDampingControl,
+  createMassSpringControls,
+  createNaturalFrequencyReadout,
+  createPresetControls,
+  createResonatorCountControl,
+  createResonatorSelectionControls,
+} from "./OscillatorParameterControls.js";
 
 const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
 const a11yStrings = StringManager.getInstance().getA11yStrings();
@@ -145,13 +148,13 @@ export class OscillatorControlPanel extends Panel {
       presetBox,
       presetComboBoxListParent,
       presetProperty: _presetProperty,
-    } = OscillatorControlPanel.createPresetControls(tempModel, singleOscillatorMode);
+    } = createPresetControls(tempModel, singleOscillatorMode);
 
     const gravityEnabledProperty = OscillatorControlPanel.createGravityProperty(tempModel);
 
-    const resonatorCountControl = OscillatorControlPanel.createResonatorCountControl(tempModel);
+    const resonatorCountControl = createResonatorCountControl(tempModel);
 
-    const { configBox, comboBoxListParent } = OscillatorControlPanel.createConfigurationControls(tempModel);
+    const { configBox, comboBoxListParent } = createConfigurationControls(tempModel);
 
     // Measure configBox size to create matching strut for layout preservation
     // Add to temporary container to force layout calculation
@@ -171,30 +174,22 @@ export class OscillatorControlPanel extends Panel {
     configBox.visible = tempModel.resonatorCountProperty.value > 1;
     configBoxStrut.visible = !configBox.visible;
 
-    const { resonatorSelectionBox } = OscillatorControlPanel.createResonatorSelectionControls(
-      tempModel,
-      listenerTracker,
-    );
+    const { resonatorSelectionBox } = createResonatorSelectionControls(tempModel, listenerTracker);
 
     const { massControl, springConstantControl, displayMassProperty, displaySpringConstantProperty } =
-      OscillatorControlPanel.createMassSpringControls(tempModel);
+      createMassSpringControls(tempModel);
 
-    const { naturalFrequencyText, naturalFrequencyBox } =
-      OscillatorControlPanel.createNaturalFrequencyReadout(tempModel);
+    const { naturalFrequencyText, naturalFrequencyBox } = createNaturalFrequencyReadout(tempModel);
 
-    const dampingControl = OscillatorControlPanel.createDampingControl(tempModel);
+    const dampingControl = createDampingControl(tempModel);
 
-    const gravityBox = OscillatorControlPanel.createGravityToggle(gravityEnabledProperty);
+    const gravityBox = createGravityToggle(gravityEnabledProperty);
 
-    const rulerCheckbox = OscillatorControlPanel.createRulerCheckbox(rulerVisibleProperty, listenerTracker);
+    const rulerCheckbox = createRulerCheckbox(rulerVisibleProperty, listenerTracker);
 
-    const gridCheckbox = OscillatorControlPanel.createGridCheckbox(gridVisibleProperty, listenerTracker);
+    const gridCheckbox = createGridCheckbox(gridVisibleProperty, listenerTracker);
 
-    const traceCheckbox = OscillatorControlPanel.createTraceCheckbox(
-      traceEnabledProperty,
-      gridVisibleProperty,
-      listenerTracker,
-    );
+    const traceCheckbox = createTraceCheckbox(traceEnabledProperty, gridVisibleProperty, listenerTracker);
 
     // --- Create sub-panel for mass/spring/resonator/frequency controls ---
     // Use a light blue color to contrast with the green main panel
@@ -308,480 +303,6 @@ export class OscillatorControlPanel extends Panel {
       model.resonanceModel.gravityProperty.value = enabled ? ResonanceConstants.GRAVITY_ACCELERATION : 0;
     });
     return gravityEnabledProperty;
-  }
-
-  /**
-   * The presets to show in the combo box for single oscillator mode.
-   * Excludes "resonanceDemo" as it's not a physical preset name.
-   */
-  private static readonly DISPLAY_PRESETS: ResonancePreset[] = ResonancePresets.filter(
-    (p) => p.nameKey !== "resonanceDemo",
-  );
-
-  /**
-   * Creates the preset combo box for single oscillator mode.
-   * Allows the user to quickly set mass, spring constant, and damping
-   * to predefined configurations.
-   * @param model - The oscillator screen model
-   * @param singleOscillatorMode - If true, applies preset values to the model
-   */
-  private static createPresetControls(
-    model: BaseOscillatorScreenModel,
-    singleOscillatorMode: boolean,
-  ): {
-    presetBox: VBox;
-    presetComboBoxListParent: Node;
-    presetProperty: Property<ResonancePreset>;
-  } {
-    const displayPresets = OscillatorControlPanel.DISPLAY_PRESETS;
-
-    // Default to "Heavy and Slow"
-    const defaultPreset = displayPresets.find((p) => p.nameKey === "lightAndBouncy") ?? displayPresets[0];
-    if (defaultPreset === undefined) {
-      throw new Error("DISPLAY_PRESETS must be non-empty");
-    }
-
-    const presetProperty = new Property<ResonancePreset>(defaultPreset);
-
-    const comboBoxItems: ComboBoxItem<ResonancePreset>[] = displayPresets.map((preset) => ({
-      value: preset,
-      createNode: () =>
-        new Text(getPresetName(preset), {
-          font: ResonanceConstants.CONTROL_FONT,
-        }),
-    }));
-
-    const presetComboBoxListParent = new Node();
-
-    const presetComboBox = new ComboBox(presetProperty, comboBoxItems, presetComboBoxListParent, {
-      accessibleName: a11yStrings.controls.resonatorPanel.presetLabelStringProperty,
-      xMargin: ResonanceConstants.COMBO_BOX_X_MARGIN,
-      yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
-      cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
-    });
-
-    const presetLabel = new Text(resonanceStrings.controls.resonatorConfigStringProperty, {
-      font: ResonanceConstants.LABEL_FONT,
-      fill: ResonanceColors.textProperty,
-    });
-
-    const presetBox = new VBox({
-      children: [presetLabel, presetComboBox],
-      spacing: ResonanceConstants.COMBO_BOX_SPACING,
-      align: "left",
-    });
-
-    // Apply preset when selection changes (only in single oscillator mode)
-    // In multiple oscillator mode, the configuration mode (SAME_MASS, etc.) controls parameters
-    if (singleOscillatorMode) {
-      presetProperty.link((preset: ResonancePreset) => {
-        const resonator = model.resonanceModel;
-        resonator.massProperty.value = preset.mass;
-        resonator.springConstantProperty.value = preset.springConstant;
-        resonator.dampingProperty.value = preset.damping;
-      });
-    }
-
-    return { presetBox, presetComboBoxListParent, presetProperty };
-  }
-
-  /**
-   * Creates the resonator count slider control.
-   */
-  private static createResonatorCountControl(model: BaseOscillatorScreenModel): NumberControl {
-    return NumberControlFactory.create({
-      titleProperty: resonanceStrings.controls.resonatorsStringProperty,
-      accessibleName: a11yStrings.controls.resonatorPanel.resonatorCountLabelStringProperty,
-      accessibleHelpText: a11yStrings.controls.resonatorPanel.resonatorCountDescriptionStringProperty,
-      numberProperty: model.resonatorCountProperty,
-      range: ResonanceConstants.RESONATOR_COUNT_RANGE,
-      delta: 1,
-      decimalPlaces: 0,
-      minorTickSpacing: 1,
-      majorTicks: [
-        {
-          value: 1,
-          label: new Text("1", {
-            font: ResonanceConstants.TICK_LABEL_FONT,
-            fill: ResonanceColors.textProperty,
-          }),
-        },
-        {
-          value: 10,
-          label: new Text("10", {
-            font: ResonanceConstants.TICK_LABEL_FONT,
-            fill: ResonanceColors.textProperty,
-          }),
-        },
-      ],
-    });
-  }
-
-  /**
-   * Creates the resonator configuration combo box and its container.
-   */
-  private static createConfigurationControls(model: BaseOscillatorScreenModel): {
-    configBox: VBox;
-    comboBoxListParent: Node;
-  } {
-    const configLabel = new Text(resonanceStrings.controls.resonatorConfigStringProperty, {
-      font: ResonanceConstants.LABEL_FONT,
-      fill: ResonanceColors.textProperty,
-    });
-
-    const comboBoxItems: ComboBoxItem<ResonatorConfigModeType>[] = [
-      {
-        value: ResonatorConfigMode.SAME_SPRING_CONSTANT,
-        createNode: () =>
-          new Text(resonanceStrings.controls.sameSpringConstantStringProperty, {
-            font: ResonanceConstants.CONTROL_FONT,
-          }),
-      },
-      {
-        value: ResonatorConfigMode.SAME_MASS,
-        createNode: () =>
-          new Text(resonanceStrings.controls.sameMassStringProperty, {
-            font: ResonanceConstants.CONTROL_FONT,
-          }),
-      },
-      {
-        value: ResonatorConfigMode.MIXED,
-        createNode: () =>
-          new Text(resonanceStrings.controls.mixedStringProperty, {
-            font: ResonanceConstants.CONTROL_FONT,
-          }),
-      },
-      {
-        value: ResonatorConfigMode.SAME_FREQUENCY,
-        createNode: () =>
-          new Text(resonanceStrings.controls.sameFrequencyStringProperty, {
-            font: ResonanceConstants.CONTROL_FONT,
-          }),
-      },
-      {
-        value: ResonatorConfigMode.CUSTOM,
-        createNode: () =>
-          new Text(resonanceStrings.controls.customStringProperty, {
-            font: ResonanceConstants.CONTROL_FONT,
-          }),
-      },
-    ];
-
-    const comboBoxListParent = new Node();
-
-    const configComboBox = new ComboBox(model.resonatorConfigProperty, comboBoxItems, comboBoxListParent, {
-      accessibleName: a11yStrings.controls.resonatorPanel.configLabelStringProperty,
-      accessibleHelpText: a11yStrings.controls.resonatorPanel.configDescriptionStringProperty,
-      xMargin: ResonanceConstants.COMBO_BOX_X_MARGIN,
-      yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
-      cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
-    });
-
-    const configBox = new VBox({
-      children: [configLabel, configComboBox],
-      spacing: ResonanceConstants.COMBO_BOX_SPACING,
-      align: "left",
-    });
-
-    return { configBox, comboBoxListParent };
-  }
-
-  /**
-   * Creates the resonator selection spinner and label.
-   */
-  private static createResonatorSelectionControls(
-    model: BaseOscillatorScreenModel,
-    listenerTracker: ListenerTracker,
-  ): {
-    resonatorSelectionBox: HBox;
-    displayResonatorNumberProperty: NumberProperty;
-  } {
-    const displayResonatorNumberProperty = new NumberProperty(1);
-
-    displayResonatorNumberProperty.link((displayNumber: number) => {
-      model.selectedResonatorIndexProperty.value = displayNumber - 1;
-    });
-    listenerTracker.link(model.selectedResonatorIndexProperty, (index: number) => {
-      displayResonatorNumberProperty.value = index + 1;
-    });
-
-    const spinnerRangeProperty = new Property(new Range(1, model.resonatorCountProperty.value));
-    listenerTracker.link(model.resonatorCountProperty, (count: number) => {
-      spinnerRangeProperty.value = new Range(1, count);
-    });
-
-    const resonatorSpinner = new NumberSpinner(displayResonatorNumberProperty, spinnerRangeProperty, {
-      arrowsPosition: "bothRight",
-      arrowsScale: 0.8,
-      // Accessibility
-      accessibleName: a11yStrings.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
-      accessibleHelpText: a11yStrings.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
-      // Voicing support
-      voicingNameResponse: a11yStrings.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
-      voicingHintResponse: a11yStrings.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
-    });
-
-    const resonatorLabel = new Text(resonanceStrings.controls.resonatorStringProperty, {
-      font: ResonanceConstants.TITLE_FONT,
-      fill: ResonanceColors.textProperty,
-    });
-
-    const resonatorSelectionBox = new HBox({
-      children: [resonatorLabel, resonatorSpinner],
-      spacing: 10,
-    });
-
-    return { resonatorSelectionBox, displayResonatorNumberProperty };
-  }
-
-  /**
-   * Creates the mass and spring constant controls.
-   */
-  private static createMassSpringControls(model: BaseOscillatorScreenModel): {
-    massControl: NumberControl;
-    springConstantControl: NumberControl;
-    displayMassProperty: NumberProperty;
-    displaySpringConstantProperty: NumberProperty;
-  } {
-    const displayMassProperty = new NumberProperty(model.resonanceModel.massProperty.value);
-    const displaySpringConstantProperty = new NumberProperty(model.resonanceModel.springConstantProperty.value);
-
-    const massControl = NumberControlFactory.create({
-      titleProperty: resonanceStrings.controls.massSimpleStringProperty,
-      accessibleName: a11yStrings.controls.resonatorPanel.massControlLabelStringProperty,
-      accessibleHelpText: a11yStrings.controls.resonatorPanel.massControlDescriptionStringProperty,
-      numberProperty: displayMassProperty,
-      range: ResonanceConstants.MASS_RANGE,
-      delta: 0.01,
-      decimalPlaces: 2,
-      valuePattern: resonanceStrings.units.kgPatternStringProperty,
-    });
-
-    const springConstantControl = NumberControlFactory.create({
-      titleProperty: resonanceStrings.controls.springConstantSimpleStringProperty,
-      accessibleName: a11yStrings.controls.resonatorPanel.springConstantControlLabelStringProperty,
-      accessibleHelpText: a11yStrings.controls.resonatorPanel.springConstantControlDescriptionStringProperty,
-      numberProperty: displaySpringConstantProperty,
-      range: ResonanceConstants.SPRING_CONSTANT_RANGE,
-      delta: 1,
-      decimalPlaces: 0,
-      valuePattern: resonanceStrings.units.newtonPerMeterPatternStringProperty,
-    });
-
-    return {
-      massControl,
-      springConstantControl,
-      displayMassProperty,
-      displaySpringConstantProperty,
-    };
-  }
-
-  /**
-   * Creates the natural frequency readout text and container.
-   */
-  private static createNaturalFrequencyReadout(model: BaseOscillatorScreenModel): {
-    naturalFrequencyText: Text;
-    naturalFrequencyBox: AlignBox;
-  } {
-    const naturalFrequencyText = new Text("", {
-      font: ResonanceConstants.CONTROL_FONT,
-      fill: ResonanceColors.textProperty,
-    });
-
-    // Initialize with first resonator's frequency
-    const freq = model.getResonatorModel(0).naturalFrequencyHzProperty.value;
-    const valueWithUnit = resonanceStrings.units.hertzPatternStringProperty.value.replace(
-      "{{value}}",
-      toFixed(freq, 3),
-    );
-    naturalFrequencyText.string = `${resonanceStrings.controls.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
-
-    const naturalFrequencyBox = new AlignBox(naturalFrequencyText, {
-      alignBounds: new Bounds2(0, 0, ResonanceConstants.SEPARATOR_WIDTH, 0),
-    });
-
-    return { naturalFrequencyText, naturalFrequencyBox };
-  }
-
-  /**
-   * Creates the damping slider control.
-   */
-  private static createDampingControl(model: BaseOscillatorScreenModel): NumberControl {
-    return NumberControlFactory.create({
-      titleProperty: resonanceStrings.controls.dampingStringProperty,
-      accessibleName: a11yStrings.controls.resonatorPanel.dampingControlLabelStringProperty,
-      accessibleHelpText: a11yStrings.controls.resonatorPanel.dampingControlDescriptionStringProperty,
-      numberProperty: model.resonanceModel.dampingProperty,
-      range: ResonanceConstants.DAMPING_RANGE,
-      delta: 0.1,
-      decimalPlaces: 1,
-      valuePattern: resonanceStrings.units.dampingUnitsPatternStringProperty,
-    });
-  }
-
-  /**
-   * Creates the gravity toggle switch and label with voicing support.
-   */
-  private static createGravityToggle(gravityEnabledProperty: Property<boolean>): HBox {
-    const gravityToggleSwitch = new ToggleSwitch(gravityEnabledProperty, false, true, {
-      trackFillLeft: ResonanceColors.gravityToggleOffProperty,
-      trackFillRight: ResonanceColors.gravityToggleOnProperty,
-      scale: 0.7,
-      // Accessibility
-      accessibleName: a11yStrings.controls.resonatorPanel.gravityToggleLabelStringProperty,
-      accessibleHelpText: a11yStrings.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
-      accessibleContextResponseLeftValue: a11yStrings.alerts.gravityOffStringProperty,
-      accessibleContextResponseRightValue: a11yStrings.alerts.gravityOnStringProperty,
-      // Voicing support - announce name on focus
-      voicingNameResponse: a11yStrings.controls.resonatorPanel.gravityToggleLabelStringProperty,
-      voicingHintResponse: a11yStrings.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
-    });
-
-    // Announce state changes via voicing
-    const alerts = a11yStrings.alerts;
-    gravityEnabledProperty.lazyLink((enabled: boolean) => {
-      const announcement = enabled ? alerts.gravityOnStringProperty.value : alerts.gravityOffStringProperty.value;
-      voicingUtteranceQueue.addToBack(announcement);
-    });
-
-    const gravityLabel = new Text(resonanceStrings.controls.gravityStringProperty, {
-      font: ResonanceConstants.LABEL_FONT,
-      fill: ResonanceColors.textProperty,
-    });
-
-    return new HBox({
-      children: [gravityLabel, gravityToggleSwitch],
-      spacing: ResonanceConstants.GRAVITY_BOX_SPACING,
-    });
-  }
-
-  /**
-   * Creates the ruler visibility checkbox with voicing support.
-   */
-  private static createRulerCheckbox(
-    rulerVisibleProperty: Property<boolean>,
-    listenerTracker: ListenerTracker,
-  ): Checkbox {
-    const checkbox = new Checkbox(
-      rulerVisibleProperty,
-      new Text(resonanceStrings.controls.rulerStringProperty, {
-        font: ResonanceConstants.CONTROL_FONT,
-        fill: ResonanceColors.textProperty,
-      }),
-      {
-        boxWidth: ResonanceConstants.RULER_CHECKBOX_BOX_WIDTH,
-        checkboxColor: ResonanceColors.textProperty,
-        checkboxColorBackground: ResonanceColors.panelFillProperty,
-        // Accessibility
-        accessibleName: a11yStrings.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
-        accessibleHelpText: a11yStrings.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
-        accessibleContextResponseChecked: a11yStrings.alerts.rulerShownStringProperty,
-        accessibleContextResponseUnchecked: a11yStrings.alerts.rulerHiddenStringProperty,
-        // Voicing support
-        voicingNameResponse: a11yStrings.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
-        voicingHintResponse: a11yStrings.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
-      },
-    );
-
-    // Announce visibility changes via voicing
-    listenerTracker.lazyLink(rulerVisibleProperty, (visible: boolean) => {
-      const alerts = a11yStrings.alerts;
-      const announcement = visible ? alerts.rulerShownStringProperty.value : alerts.rulerHiddenStringProperty.value;
-      voicingUtteranceQueue.addToBack(announcement);
-    });
-
-    return checkbox;
-  }
-
-  /**
-   * Creates the grid visibility checkbox with a grid icon and voicing support.
-   */
-  private static createGridCheckbox(
-    gridVisibleProperty: Property<boolean>,
-    listenerTracker: ListenerTracker,
-  ): Checkbox {
-    // Use GridIcon instead of text - color adapts to color profile
-    const gridIcon = new GridIcon({
-      size: 24,
-      numberOfRows: 4,
-      stroke: ResonanceColors.gridIconProperty,
-    });
-
-    const checkbox = new Checkbox(gridVisibleProperty, gridIcon, {
-      boxWidth: ResonanceConstants.RULER_CHECKBOX_BOX_WIDTH,
-      checkboxColor: ResonanceColors.textProperty,
-      checkboxColorBackground: ResonanceColors.panelFillProperty,
-      // Accessibility
-      accessibleName: a11yStrings.controls.resonatorPanel.gridCheckboxLabelStringProperty,
-      accessibleHelpText: a11yStrings.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
-      accessibleContextResponseChecked: a11yStrings.alerts.gridShownStringProperty,
-      accessibleContextResponseUnchecked: a11yStrings.alerts.gridHiddenStringProperty,
-      // Voicing support
-      voicingNameResponse: a11yStrings.controls.resonatorPanel.gridCheckboxLabelStringProperty,
-      voicingHintResponse: a11yStrings.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
-    });
-
-    // Announce visibility changes via voicing
-    listenerTracker.lazyLink(gridVisibleProperty, (visible: boolean) => {
-      const gridAlerts = a11yStrings.alerts;
-      const announcement = visible
-        ? gridAlerts.gridShownStringProperty.value
-        : gridAlerts.gridHiddenStringProperty.value;
-      voicingUtteranceQueue.addToBack(announcement);
-    });
-
-    return checkbox;
-  }
-
-  /**
-   * Creates the trace mode checkbox.
-   * Trace is only available when the grid is visible.
-   * When the grid is hidden, trace is automatically disabled and the checkbox is disabled.
-   */
-  private static createTraceCheckbox(
-    traceEnabledProperty: Property<boolean>,
-    gridVisibleProperty: Property<boolean>,
-    listenerTracker: ListenerTracker,
-  ): Checkbox {
-    const checkbox = new Checkbox(
-      traceEnabledProperty,
-      new Text(resonanceStrings.controls.traceStringProperty, {
-        font: ResonanceConstants.CONTROL_FONT,
-        fill: ResonanceColors.textProperty,
-      }),
-      {
-        boxWidth: ResonanceConstants.RULER_CHECKBOX_BOX_WIDTH,
-        checkboxColor: ResonanceColors.textProperty,
-        checkboxColorBackground: ResonanceColors.panelFillProperty,
-        accessibleName: a11yStrings.controls.resonatorPanel.traceCheckboxLabelStringProperty,
-        accessibleHelpText: a11yStrings.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
-        accessibleContextResponseChecked: a11yStrings.alerts.traceStartedStringProperty,
-        accessibleContextResponseUnchecked: a11yStrings.alerts.traceStoppedStringProperty,
-        voicingNameResponse: a11yStrings.controls.resonatorPanel.traceCheckboxLabelStringProperty,
-        voicingHintResponse: a11yStrings.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
-      },
-    );
-
-    // Disable the trace checkbox when grid is not visible.
-    // When grid becomes hidden, also turn off trace.
-    listenerTracker.link(gridVisibleProperty, (gridVisible: boolean) => {
-      checkbox.enabled = gridVisible;
-      checkbox.opacity = gridVisible ? 1 : SceneryConstants.DISABLED_OPACITY;
-      if (!gridVisible) {
-        traceEnabledProperty.value = false;
-      }
-    });
-
-    // Announce trace state changes via voicing
-    listenerTracker.lazyLink(traceEnabledProperty, (enabled: boolean) => {
-      const traceAlerts = a11yStrings.alerts;
-      const announcement = enabled
-        ? traceAlerts.traceStartedStringProperty.value
-        : traceAlerts.traceStoppedStringProperty.value;
-      voicingUtteranceQueue.addToBack(announcement);
-    });
-
-    return checkbox;
   }
 
   /**

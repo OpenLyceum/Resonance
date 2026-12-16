@@ -53,6 +53,7 @@ export class DisplayOptionsSection extends VBox {
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
         accessibleName: ResonanceStrings.a11y.chladni.controls.showResonanceCurveLabelStringProperty,
+        accessibleHelpText: ResonanceStrings.a11y.chladni.controls.showResonanceCurveDescriptionStringProperty,
       },
     );
 
@@ -69,6 +70,7 @@ export class DisplayOptionsSection extends VBox {
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
         accessibleName: ResonanceStrings.a11y.chladni.controls.showRulerLabelStringProperty,
+        accessibleHelpText: ResonanceStrings.a11y.chladni.controls.showRulerDescriptionStringProperty,
       },
     );
 
@@ -85,6 +87,7 @@ export class DisplayOptionsSection extends VBox {
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
         accessibleName: ResonanceStrings.a11y.chladni.controls.showGridLabelStringProperty,
+        accessibleHelpText: ResonanceStrings.a11y.chladni.controls.showGridDescriptionStringProperty,
       },
     );
 
@@ -101,6 +104,7 @@ export class DisplayOptionsSection extends VBox {
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
         accessibleName: ResonanceStrings.a11y.chladni.controls.showColormapLabelStringProperty,
+        accessibleHelpText: ResonanceStrings.a11y.chladni.controls.showColormapDescriptionStringProperty,
       },
     );
 

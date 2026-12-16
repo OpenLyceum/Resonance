@@ -18,7 +18,7 @@ export class ChladniScreen extends Screen<ChladniModel, ChladniScreenView> {
         {
           name: ResonanceStrings.screens.chladniPatternsStringProperty,
           backgroundColorProperty: ResonanceColors.backgroundProperty,
-          createKeyboardHelpNode: () => new ChladniKeyboardHelpContent(),
+          createKeyboardHelpNode: () => new ChladniKeyboardHelpContent(preferencesModel.showModalControlsProperty),
           homeScreenIcon: createChladniIcon(),
           navigationBarIcon: createChladniIcon(),
         },

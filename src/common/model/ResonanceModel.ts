@@ -25,25 +25,8 @@ import {
 } from "scenerystack/axon";
 import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
 import { BaseModel, type SubStepDataPoint } from "./BaseModel.js";
+import { assertResonanceState, type ResonanceState } from "./ResonanceState.js";
 import type { SolverType } from "./SolverType.js";
-
-type ResonanceState = [
-  position: number,
-  velocity: number,
-  drivingPhase: number,
-  driverEnergy: number,
-  thermalEnergy: number,
-  sumSquaredDisplacement: number,
-  sumSquaredVelocity: number,
-];
-
-function assertResonanceState(state: number[]): asserts state is ResonanceState {
-  // A generic solver array can have empty slots even when its length is correct.
-  const checkedSlots: readonly (number | undefined)[] = state;
-  if (checkedSlots.length !== 7 || checkedSlots.includes(undefined)) {
-    throw new RangeError("Expected seven oscillator state values");
-  }
-}
 
 export class ResonanceModel extends BaseModel {
   // State variables

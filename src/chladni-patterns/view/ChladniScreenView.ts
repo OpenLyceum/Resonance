@@ -91,6 +91,7 @@ export class ChladniScreenView extends ScreenView {
   private readonly colormapNode: DisplacementColormapNode;
   private readonly modalShapeNode: ModalShapeNode;
   private readonly sonification: ResonanceSonification;
+  private readonly frequencyUtterance = new Utterance({ priority: Utterance.LOW_PRIORITY });
 
   // Center position of the visualization in screen coordinates (fixed during resize)
   private readonly visualizationCenterX: number;
@@ -418,6 +419,17 @@ export class ChladniScreenView extends ScreenView {
     const newFreq = currentFreq + delta;
     const range = this.model.frequencyRange;
     this.model.frequencyProperty.value = Math.max(range.min, Math.min(range.max, newFreq));
+
+    // Announce keyboard adjustments without reading every step of an automatic sweep.
+    if (this.model.frequencyProperty.value !== currentFreq) {
+      this.frequencyUtterance.alert = StringUtils.fillIn(
+        ResonanceStrings.a11y.chladni.frequencyChangedAlertStringProperty,
+        {
+          frequency: toFixed(this.model.frequencyProperty.value, 0),
+        },
+      );
+      utteranceQueue.addToBack(this.frequencyUtterance);
+    }
   }
 
   /**

@@ -44,12 +44,16 @@ describe("ResonanceStrings", () => {
 
     it("should have screen name properties", () => {
       const screens = ResonanceStrings.screens;
-      // The actual property name is simStringProperty (not simScreenStringProperty)
-      expect(screens.simStringProperty).toBeDefined();
+      expect(screens.singleOscillatorStringProperty).toBeDefined();
+      expect(screens.multipleOscillatorsStringProperty).toBeDefined();
+      expect(screens.phaseAnalysisStringProperty).toBeDefined();
+      expect(screens.chladniPatternsStringProperty).toBeDefined();
     });
 
     it("should have non-empty screen names", () => {
-      expect(ResonanceStrings.screens.simStringProperty.value.length).toBeGreaterThan(0);
+      for (const name of Object.values(ResonanceStrings.screens)) {
+        expect(name.value.length).toBeGreaterThan(0);
+      }
     });
   });
 
@@ -67,11 +71,11 @@ describe("ResonanceStrings", () => {
     });
 
     it("should have spring constant control labels", () => {
-      expect(ResonanceStrings.controls.springConstantStringProperty).toBeDefined();
+      expect(ResonanceStrings.controls.springConstantSimpleStringProperty).toBeDefined();
     });
 
-    it("should have reset control label", () => {
-      expect(ResonanceStrings.controls.resetStringProperty).toBeDefined();
+    it("should have damping control label", () => {
+      expect(ResonanceStrings.controls.dampingStringProperty).toBeDefined();
     });
 
     it("should have non-empty control labels", () => {
@@ -85,20 +89,8 @@ describe("ResonanceStrings", () => {
       expect(ResonanceStrings.preferences).toBeDefined();
     });
 
-    it("should have preferences title", () => {
-      expect(ResonanceStrings.preferences.titleStringProperty).toBeDefined();
-    });
-
-    it("should have visual preferences", () => {
-      expect(ResonanceStrings.preferences.visual).toBeDefined();
-    });
-
     it("should have simulation preferences", () => {
       expect(ResonanceStrings.preferences.simulation).toBeDefined();
-    });
-
-    it("should have localization preferences", () => {
-      expect(ResonanceStrings.preferences.localization).toBeDefined();
     });
 
     it("should have solver names and descriptions", () => {
@@ -106,13 +98,11 @@ describe("ResonanceStrings", () => {
     });
   });
 
-  describe("content", () => {
-    it("should have content object", () => {
-      expect(ResonanceStrings.content).toBeDefined();
-    });
-
-    it("should have sample text content", () => {
-      expect(ResonanceStrings.content.sampleTextStringProperty).toBeDefined();
+  describe("Chladni controls", () => {
+    it("exposes localized material and grain selector help", () => {
+      const controls = ResonanceStrings.a11y.chladni.controls;
+      expect(controls.materialDescriptionStringProperty.value.length).toBeGreaterThan(0);
+      expect(controls.grainsDescriptionStringProperty.value.length).toBeGreaterThan(0);
     });
   });
 
@@ -216,7 +206,9 @@ describe("ResonanceStrings", () => {
         "screens",
         "controls",
         "preferences",
-        "content",
+        "chladni",
+        "a11y",
+        "keyboardHelp",
         "presets",
         "units",
         "common",

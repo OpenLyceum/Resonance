@@ -25,7 +25,7 @@ First three screens share `BaseOscillatorScreenModel` / `BaseOscillatorScreenVie
 | ODE solvers | `src/common/model/{RungeKutta,AdaptiveRK45,Analytical}Solver.ts`, `ODESolver.ts` |
 | Frequency sweep | `FrequencySweepController.ts`, `SweepButton.ts` |
 | Trace / graph | `OscillatorTraceNode.ts`, `TraceDataModel.ts`, `src/common/view/graph/ConfigurableGraph.ts` |
-| Chladni | `src/chladni-patterns/model/`, `src/chladni-patterns/view/`, `ResonanceCurveCalculator.ts`, `ResonanceSonification.ts` |
+| Chladni | `src/chladni-patterns/model/`, `src/chladni-patterns/view/`, `src/chladni-patterns/model/ChladniConstants.ts`, `ResonanceCurveCalculator.ts`, `ResonanceSonification.ts` |
 | Keyboard | `ChladniHotkeyData.ts` (shared by `ChladniScreenView`'s global `KeyboardListener` and `ChladniKeyboardHelpContent`); oscillator screens use `ResonanceKeyboardHelpContent` |
 | Colors / i18n | `ResonanceColors.ts`, `src/i18n/strings_{en,es,fr}.json`, `StringManager.ts` |
 
@@ -50,11 +50,10 @@ via `StringManager.getA11yStrings()`.
 
 ## Compliance carve-outs
 
-- **Root constants:** `src/ResonanceConstants.ts`; domain-specific `ChladniConstants` stays under chladni-patterns.
 - **Domain clock:** `BaseModel` / Chladni playback state machines own play/pause and stepping instead of composing fleet-standard `TimeModel`.
-- **Biome `style.noNonNullAssertion` scoped off** (via `biome.json` `overrides`, an allowed template extend): ODE solvers
-  (`AdaptiveRK45Solver`, `AnalyticalSolver`, `ResonanceModel`, `RungeKuttaSolver`) and `src/chladni-patterns/**`
-  keep intentional non-null assertions in dense numeric / WebGL paths.
+- **Biome `style.noNonNullAssertion`** is disabled only for `AdaptiveRK45Solver.ts`, `RungeKuttaSolver.ts`,
+  and `ModalCalculator.ts`. Their numeric loops index stage arrays bounded by the state dimension or
+  coefficient arrays bounded by the cached mode count.
 - `memory-leak:WebGLParticleRenderer` — Sprites WebGL path needs a real WebGL context unavailable in vitest/happy-dom.
 
 ## Testing

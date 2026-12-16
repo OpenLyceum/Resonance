@@ -47,6 +47,7 @@ export class OscillatorPlaybackControlNode extends HBox {
       },
       // Accessibility
       accessibleName: ResonanceStrings.a11y.controls.playbackControl.speedControlLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.playbackControl.speedControlDescriptionStringProperty,
     });
 
     // Play/Pause/Step buttons

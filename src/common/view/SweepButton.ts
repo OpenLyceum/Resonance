@@ -47,10 +47,8 @@ export interface SweepButtonOptions {
    */
   iconStroke?: TReadOnlyProperty<Color | string> | TColor;
 
-  /**
-   * Optional accessible name for the button.
-   */
-  accessibleName?: TReadOnlyProperty<string>;
+  accessibleName: TReadOnlyProperty<string>;
+  accessibleHelpText: TReadOnlyProperty<string>;
 }
 
 /**
@@ -117,7 +115,8 @@ export class SweepButton extends RectangularPushButton {
       buttonAppearanceStrategy: FlatAppearanceStrategy,
       xMargin: BUTTON_X_MARGIN,
       yMargin: BUTTON_Y_MARGIN,
-      ...(options.accessibleName !== undefined ? { accessibleName: options.accessibleName } : {}),
+      accessibleName: options.accessibleName,
+      accessibleHelpText: options.accessibleHelpText,
     });
   }
 }

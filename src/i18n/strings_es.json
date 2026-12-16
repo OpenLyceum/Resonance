@@ -2,23 +2,15 @@
   "resonance": {
     "title": "Resonancia",
     "screens": {
-      "sim": "Simulación",
-      "chladni": "Chladni",
       "singleOscillator": "Oscilador Único",
       "multipleOscillators": "Múltiples Osciladores",
       "phaseAnalysis": "Análisis de Fase",
       "chladniPatterns": "Patrones de Chladni"
     },
     "controls": {
-      "springConstant": "Constante del Resorte (k)",
-      "dampingCoefficient": "Coeficiente de Amortiguamiento (b)",
-      "drivingFrequency": "Frecuencia de Conducción (ω)",
-      "drivingAmplitude": "Amplitud de Conducción",
-      "mass": "Masa (m)",
       "velocitySymbol": "v",
       "accelerationSymbol": "a",
       "appliedForceSymbol": "F",
-      "reset": "Restablecer Todo",
       "resonatorConfig": "Configuración",
       "sameMass": "Misma Masa",
       "sameSpringConstant": "Misma Constante de Resorte",
@@ -29,23 +21,18 @@
       "amplitude": "Amplitud",
       "resonators": "Resonadores",
       "resonator": "Resonador",
-      "resonator1": "Resonador 1",
-      "resonatorPattern": "Resonador {{number}}",
       "massSimple": "Masa",
       "springConstantSimple": "Constante del Resorte",
       "damping": "Amortiguamiento",
       "gravity": "Gravedad",
       "ruler": "Regla",
       "trace": "Traza",
-      "on": "ON",
       "frequencyEquals": "frecuencia =",
       "slow": "Lento",
       "normal": "Normal",
-      "close": "Cerrar",
       "velocity": "Velocidad",
       "acceleration": "Aceleración",
       "appliedForce": "Fuerza Aplicada",
-      "sweep": "Barrer",
       "position": "Posición",
       "time": "Tiempo",
       "kineticEnergy": "Energía Cinética",
@@ -56,10 +43,6 @@
       "springForce": "Fuerza del Resorte",
       "dampingForce": "Fuerza de Amortiguamiento",
       "netForce": "Fuerza Neta",
-      "dampingPower": "Potencia de Amortiguamiento",
-      "drivingPower": "Potencia de Excitación",
-      "springPower": "Potencia del Resorte",
-      "gravitationalPower": "Potencia Gravitacional",
       "driverPosition": "Posición del Excitador",
       "frequencyRatio": "Razón de Frecuencia (ω/ω₀)",
       "amplitudeRatio": "Factor de Amplificación",
@@ -69,27 +52,12 @@
       "rmsDisplacement": "Desplazamiento RMS",
       "rmsVelocity": "Velocidad RMS",
       "graph": "Gráfica",
-      "fast": "Rápido",
-      "grid": "Cuadrícula",
       "graphVs": "vs",
       "graphTitleOpen": "(",
       "graphTitleClose": ")"
     },
     "preferences": {
-      "title": "Preferencias",
-      "visual": {
-        "title": "Visual",
-        "colorProfile": "Perfil de Color",
-        "colorProfileDefault": "Predeterminado",
-        "colorProfileProjector": "Proyector",
-        "colorProfileColorblind": "Amigable para Daltónicos",
-        "contrast": "Contraste"
-      },
       "simulation": {
-        "title": "Simulación",
-        "units": "Unidades",
-        "unitsMetric": "Métrico",
-        "unitsImperial": "Imperial",
         "solverMethod": "Método de Resolución",
         "solverDescription": "Elija el método numérico utilizado para resolver las ecuaciones diferenciales. Diferentes métodos ofrecen compensaciones entre precisión y rendimiento.",
         "solverRK4": "Runge-Kutta de 4º Orden (RK4)",
@@ -98,7 +66,6 @@
         "solverAdaptiveRK45Description": "Método de tamaño de paso variable que ajusta automáticamente la precisión. Mejor para requisitos de alta precisión.",
         "solverAnalytical": "Analítico (Exacto)",
         "solverAnalyticalDescription": "Utiliza soluciones matemáticas exactas. Perfectamente estable y maneja cambios de parámetros recalculando las condiciones iniciales.",
-        "odeSolver": "Solucionador ODE",
         "renderer": "Renderizador",
         "rendererDescription": "Elija el método de renderizado para la visualización de partículas.",
         "rendererCanvas": "Canvas",
@@ -107,10 +74,6 @@
         "rendererWebGLDescription": "Renderizado acelerado por hardware. Mejor rendimiento para muchas partículas.",
         "showModalControls": "Mostrar Controles de Forma Modal",
         "showModalControlsDescription": "Mostrar controles para visualizar formas modales individuales en la placa de Chladni."
-      },
-      "localization": {
-        "title": "Localización",
-        "language": "Idioma"
       }
     },
     "units": {
@@ -122,19 +85,13 @@
       "dampingUnitsPattern": "{{value}} N/(m/s)",
       "cm": "cm"
     },
-    "content": {
-      "sampleText": "El contenido va aquí"
-    },
     "keyboardHelp": {
       "simulationControls": "Controles de Simulación",
       "playPause": "Reproducir / Pausar",
       "adjustFrequency": "Ajustar Frecuencia",
       "largeFrequencySteps": "Pasos de Frecuencia Grandes",
       "resetSimulation": "Restablecer Simulación",
-      "stopFrequencySweep": "Detener Barrido de Frecuencia",
-      "dragControls": "Controles de Arrastre",
-      "moveObjects": "Mover Objetos",
-      "fineMovement": "Movimiento Fino"
+      "stopFrequencySweep": "Detener Barrido de Frecuencia"
     },
     "presets": {
       "lightAndBouncy": "Ligero y Elástico",
@@ -155,20 +112,13 @@
       "aluminum": "Aluminio",
       "zinc": "Zinc",
       "stainlessSteel": "Acero Inoxidable",
-      "frequencyRange": "Rango de Frecuencia",
       "frequency": "Frecuencia",
-      "lowRange": "50 - 1000 Hz",
-      "midLowRange": "1000 - 2000 Hz",
-      "midHighRange": "2000 - 3000 Hz",
-      "highRange": "3000 - 4000 Hz",
-      "particles": "Partículas",
       "grains": "Granos",
       "grains1000": "1.000",
       "grains5000": "5.000",
       "grains10000": "10.000",
       "grains25000": "25.000",
       "replenish": "Reponer",
-      "sweep": "Barrer",
       "resonanceCurve": "Curva de Resonancia",
       "ruler": "Regla",
       "grid": "Cuadrícula",
@@ -178,8 +128,7 @@
       "modeN": "n:",
       "boundaryMode": "Límite",
       "boundaryClamp": "Limitar",
-      "boundaryRemove": "Eliminar",
-      "keyboardHint": "Teclado: Espacio=Reproducir/Pausar, Flechas=Frecuencia, R=Restablecer"
+      "boundaryRemove": "Eliminar"
     }
   },
   "a11y": {
@@ -222,8 +171,6 @@
       "simulationPausedAlert": "Simulación pausada",
       "frequencyChangedAlert": "Frecuencia {{frequency}} Hz",
       "materialChangedAlert": "Material cambiado a {{material}}",
-      "nearResonance": "Cerca de resonancia",
-      "atResonance": "En pico de resonancia",
       "resonanceCurveLabel": "Gráfico de Curva de Resonancia",
       "modalShapeLabel": "Visualización de Forma Modal",
       "modalShapeDescription": "Muestra el patrón teórico de vibración para el modo ({{m}}, {{n}}). Las regiones azules se mueven hacia abajo, las rojas hacia arriba, y las líneas blancas son líneas nodales donde la placa no se mueve.",
@@ -305,7 +252,8 @@
         "gridCheckboxLabel": "Cuadrícula",
         "gridCheckboxDescription": "Alternar visibilidad de la cuadrícula",
         "traceCheckboxLabel": "Traza",
-        "traceCheckboxDescription": "Alternar modo de traza para registrar el movimiento de la masa"
+        "traceCheckboxDescription": "Alternar modo de traza para registrar el movimiento de la masa",
+        "presetLabel": "Preajuste del oscilador"
       },
       "resonator": {
         "springLabel": "Resorte {{number}}",
@@ -313,7 +261,9 @@
         "massLabel": "Masa {{number}}",
         "massDescription": "Masa arrastrable en el resonador {{number}}. Use las teclas de flecha para mover verticalmente."
       },
-      "rulerAccessibleName": "Regla"
+      "rulerAccessibleName": "Regla",
+      "horizontalAxis": "Eje horizontal",
+      "verticalAxis": "Eje vertical"
     }
   }
 }

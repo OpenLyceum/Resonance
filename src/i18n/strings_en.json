@@ -2,23 +2,15 @@
   "resonance": {
     "title": "Resonance",
     "screens": {
-      "sim": "Simulation",
-      "chladni": "Chladni",
       "singleOscillator": "Single Oscillator",
       "multipleOscillators": "Multiple Oscillators",
       "phaseAnalysis": "Phase Analysis",
       "chladniPatterns": "Chladni Patterns"
     },
     "controls": {
-      "springConstant": "Spring Constant (k)",
-      "dampingCoefficient": "Damping Coefficient (b)",
-      "drivingFrequency": "Driving Frequency (ω)",
-      "drivingAmplitude": "Driving Amplitude",
-      "mass": "Mass (m)",
       "velocitySymbol": "v",
       "accelerationSymbol": "a",
       "appliedForceSymbol": "F",
-      "reset": "Reset All",
       "resonatorConfig": "Configuration",
       "sameMass": "Same Mass",
       "sameSpringConstant": "Same Spring Constant",
@@ -29,23 +21,18 @@
       "amplitude": "Amplitude",
       "resonators": "Resonators",
       "resonator": "Resonator",
-      "resonator1": "Resonator 1",
-      "resonatorPattern": "Resonator {{number}}",
       "massSimple": "Mass",
       "springConstantSimple": "Spring Constant",
       "damping": "Damping",
       "gravity": "Gravity",
       "ruler": "Ruler",
       "trace": "Trace",
-      "on": "ON",
       "frequencyEquals": "frequency =",
       "slow": "Slow",
       "normal": "Normal",
-      "close": "Close",
       "velocity": "Velocity",
       "acceleration": "Acceleration",
       "appliedForce": "Applied Force",
-      "sweep": "Sweep",
       "position": "Position",
       "time": "Time",
       "kineticEnergy": "Kinetic Energy",
@@ -56,10 +43,6 @@
       "springForce": "Spring Force",
       "dampingForce": "Damping Force",
       "netForce": "Net Force",
-      "dampingPower": "Damping Power",
-      "drivingPower": "Driving Power",
-      "springPower": "Spring Power",
-      "gravitationalPower": "Gravitational Power",
       "driverPosition": "Driver Position",
       "frequencyRatio": "Frequency Ratio (ω/ω₀)",
       "amplitudeRatio": "Magnification Factor",
@@ -69,27 +52,12 @@
       "rmsDisplacement": "RMS Displacement",
       "rmsVelocity": "RMS Velocity",
       "graph": "Graph",
-      "fast": "Fast",
-      "grid": "Grid",
       "graphVs": "vs",
       "graphTitleOpen": "(",
       "graphTitleClose": ")"
     },
     "preferences": {
-      "title": "Preferences",
-      "visual": {
-        "title": "Visual",
-        "colorProfile": "Color Profile",
-        "colorProfileDefault": "Default",
-        "colorProfileProjector": "Projector",
-        "colorProfileColorblind": "Colorblind Friendly",
-        "contrast": "Contrast"
-      },
       "simulation": {
-        "title": "Simulation",
-        "units": "Units",
-        "unitsMetric": "Metric",
-        "unitsImperial": "Imperial",
         "solverMethod": "Solver Method",
         "solverDescription": "Choose the numerical method used to solve the differential equations. Different methods offer trade-offs between accuracy and performance.",
         "solverRK4": "Runge-Kutta 4th Order (RK4)",
@@ -98,7 +66,6 @@
         "solverAdaptiveRK45Description": "Variable step size method that automatically adjusts precision. Best for high accuracy requirements.",
         "solverAnalytical": "Analytical (Exact)",
         "solverAnalyticalDescription": "Uses exact mathematical solutions. Perfectly stable and handles parameter changes by recalculating initial conditions.",
-        "odeSolver": "ODE Solver",
         "renderer": "Renderer",
         "rendererDescription": "Choose the rendering method for particle visualization.",
         "rendererCanvas": "Canvas",
@@ -107,10 +74,6 @@
         "rendererWebGLDescription": "Hardware-accelerated rendering. Better performance for many particles.",
         "showModalControls": "Show Modal Shape Controls",
         "showModalControlsDescription": "Show controls for visualizing individual mode shapes on the Chladni plate."
-      },
-      "localization": {
-        "title": "Localization",
-        "language": "Language"
       }
     },
     "units": {
@@ -122,19 +85,13 @@
       "dampingUnitsPattern": "{{value}} N/(m/s)",
       "cm": "cm"
     },
-    "content": {
-      "sampleText": "Content goes here"
-    },
     "keyboardHelp": {
       "simulationControls": "Simulation Controls",
       "playPause": "Play / Pause",
       "adjustFrequency": "Adjust Frequency",
       "largeFrequencySteps": "Large Frequency Steps",
       "resetSimulation": "Reset Simulation",
-      "stopFrequencySweep": "Stop Frequency Sweep",
-      "dragControls": "Drag Controls",
-      "moveObjects": "Move Objects",
-      "fineMovement": "Fine Movement"
+      "stopFrequencySweep": "Stop Frequency Sweep"
     },
     "presets": {
       "lightAndBouncy": "Light and Bouncy",
@@ -155,20 +112,13 @@
       "aluminum": "Aluminum",
       "zinc": "Zinc",
       "stainlessSteel": "Stainless Steel",
-      "frequencyRange": "Frequency Range",
       "frequency": "Frequency",
-      "lowRange": "50 - 1000 Hz",
-      "midLowRange": "1000 - 2000 Hz",
-      "midHighRange": "2000 - 3000 Hz",
-      "highRange": "3000 - 4000 Hz",
-      "particles": "Particles",
       "grains": "Grains",
       "grains1000": "1,000",
       "grains5000": "5,000",
       "grains10000": "10,000",
       "grains25000": "25,000",
       "replenish": "Replenish",
-      "sweep": "Sweep",
       "resonanceCurve": "Resonance Curve",
       "ruler": "Ruler",
       "grid": "Grid",
@@ -178,8 +128,7 @@
       "modeN": "n:",
       "boundaryMode": "Boundary",
       "boundaryClamp": "Clamp",
-      "boundaryRemove": "Remove",
-      "keyboardHint": "Keyboard: Space=Play/Pause, Arrows=Frequency, R=Reset"
+      "boundaryRemove": "Remove"
     }
   },
   "a11y": {
@@ -222,8 +171,6 @@
       "simulationPausedAlert": "Simulation paused",
       "frequencyChangedAlert": "Frequency {{frequency}} Hz",
       "materialChangedAlert": "Material changed to {{material}}",
-      "nearResonance": "Near resonance",
-      "atResonance": "At resonance peak",
       "resonanceCurveLabel": "Resonance Curve Graph",
       "modalShapeLabel": "Modal Shape Visualization",
       "modalShapeDescription": "Shows the theoretical vibration pattern for mode ({{m}}, {{n}}). Blue regions move down, red regions move up, white lines are nodal lines where the plate doesn't move.",
@@ -305,7 +252,8 @@
         "gridCheckboxLabel": "Grid",
         "gridCheckboxDescription": "Toggle grid visibility",
         "traceCheckboxLabel": "Trace",
-        "traceCheckboxDescription": "Toggle trace mode to record mass motion over time"
+        "traceCheckboxDescription": "Toggle trace mode to record mass motion over time",
+        "presetLabel": "Oscillator preset"
       },
       "resonator": {
         "springLabel": "Spring {{number}}",
@@ -313,7 +261,9 @@
         "massLabel": "Mass {{number}}",
         "massDescription": "Draggable mass on resonator {{number}}. Use arrow keys to move vertically."
       },
-      "rulerAccessibleName": "Ruler"
+      "rulerAccessibleName": "Ruler",
+      "horizontalAxis": "Horizontal axis",
+      "verticalAxis": "Vertical axis"
     }
   }
 }

@@ -87,7 +87,7 @@ export class AdaptiveRK45Solver extends ODESolver {
 
     const tempState: number[] = Array.from({ length: n }, () => 0);
 
-    // Calculate k1 through k7
+    // The tableau has seven stages. Each stage reads only prior rows, all of length n.
     for (let stage = 0; stage < 7; stage++) {
       // Compute tempState for this stage
       if (stage === 0) {
@@ -98,10 +98,11 @@ export class AdaptiveRK45Solver extends ODESolver {
       } else {
         // Other stages use weighted sums
         for (let i = 0; i < n; i++) {
-          tempState[i] = state[i]!;
+          let sum = state[i]!;
           for (let j = 0; j < stage; j++) {
-            tempState[i]! += this.b[stage]![j]! * k[j]![i]! * dt;
+            sum += this.b[stage]![j]! * k[j]![i]! * dt;
           }
+          tempState[i] = sum;
         }
       }
 

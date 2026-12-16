@@ -351,6 +351,7 @@ export class OscillatorControlPanel extends Panel {
     const presetComboBoxListParent = new Node();
 
     const presetComboBox = new ComboBox(presetProperty, comboBoxItems, presetComboBoxListParent, {
+      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.presetLabelStringProperty,
       xMargin: ResonanceConstants.COMBO_BOX_X_MARGIN,
       yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
       cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
@@ -387,6 +388,8 @@ export class OscillatorControlPanel extends Panel {
   private static createResonatorCountControl(model: BaseOscillatorScreenModel): NumberControl {
     return NumberControlFactory.create({
       titleProperty: ResonanceStrings.controls.resonatorsStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.resonatorCountLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.resonatorCountDescriptionStringProperty,
       numberProperty: model.resonatorCountProperty,
       range: ResonanceConstants.RESONATOR_COUNT_RANGE,
       delta: 1,
@@ -464,6 +467,8 @@ export class OscillatorControlPanel extends Panel {
     const comboBoxListParent = new Node();
 
     const configComboBox = new ComboBox(model.resonatorConfigProperty, comboBoxItems, comboBoxListParent, {
+      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.configLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.configDescriptionStringProperty,
       xMargin: ResonanceConstants.COMBO_BOX_X_MARGIN,
       yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
       cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
@@ -507,6 +512,7 @@ export class OscillatorControlPanel extends Panel {
       arrowsScale: 0.8,
       // Accessibility
       accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
       // Voicing support
       voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
       voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
@@ -539,6 +545,8 @@ export class OscillatorControlPanel extends Panel {
 
     const massControl = NumberControlFactory.create({
       titleProperty: ResonanceStrings.controls.massSimpleStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.massControlLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.massControlDescriptionStringProperty,
       numberProperty: displayMassProperty,
       range: ResonanceConstants.MASS_RANGE,
       delta: 0.01,
@@ -548,6 +556,8 @@ export class OscillatorControlPanel extends Panel {
 
     const springConstantControl = NumberControlFactory.create({
       titleProperty: ResonanceStrings.controls.springConstantSimpleStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.springConstantControlLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.springConstantControlDescriptionStringProperty,
       numberProperty: displaySpringConstantProperty,
       range: ResonanceConstants.SPRING_CONSTANT_RANGE,
       delta: 1,
@@ -596,6 +606,8 @@ export class OscillatorControlPanel extends Panel {
   private static createDampingControl(model: BaseOscillatorScreenModel): NumberControl {
     return NumberControlFactory.create({
       titleProperty: ResonanceStrings.controls.dampingStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.dampingControlLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.dampingControlDescriptionStringProperty,
       numberProperty: model.resonanceModel.dampingProperty,
       range: ResonanceConstants.DAMPING_RANGE,
       delta: 0.1,
@@ -614,6 +626,7 @@ export class OscillatorControlPanel extends Panel {
       scale: 0.7,
       // Accessibility
       accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
       // Voicing support - announce name on focus
       voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleLabelStringProperty,
       voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
@@ -656,6 +669,7 @@ export class OscillatorControlPanel extends Panel {
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         // Accessibility
         accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
+        accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
         // Voicing support
         voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
         voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
@@ -692,6 +706,7 @@ export class OscillatorControlPanel extends Panel {
       checkboxColorBackground: ResonanceColors.panelFillProperty,
       // Accessibility
       accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
       // Voicing support
       voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxLabelStringProperty,
       voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
@@ -730,6 +745,7 @@ export class OscillatorControlPanel extends Panel {
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
         accessibleName: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxLabelStringProperty,
+        accessibleHelpText: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
         voicingNameResponse: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxLabelStringProperty,
         voicingHintResponse: ResonanceStrings.a11y.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
       },

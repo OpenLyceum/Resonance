@@ -250,7 +250,7 @@ export class ModalCalculator {
     const realCoeffs = this.realCoeffs;
     const imagCoeffs = this.imagCoeffs;
 
-    // Tight loop with minimal operations per iteration
+    // updateModeCache fills all four arrays through modeCount before this per-particle loop.
     for (let i = 0; i < modeCount; i++) {
       // Field term: cos(mπx/a)cos(nπy/b) - only position-dependent computation
       const fieldX = Math.cos(mPiOverA[i]! * physX);

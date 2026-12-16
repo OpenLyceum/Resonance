@@ -19,6 +19,8 @@ export class FrequencySection extends VBox {
     // Create frequency slider
     const frequencyControl = NumberControlFactory.create({
       titleProperty: ResonanceStrings.chladni.frequencyStringProperty,
+      accessibleName: ResonanceStrings.a11y.chladni.controls.frequencyLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.chladni.controls.frequencyDescriptionStringProperty,
       numberProperty: model.frequencyProperty,
       range: model.frequencyRange,
       delta: 1,
@@ -41,6 +43,7 @@ export class FrequencySection extends VBox {
         model.toggleSweep();
       },
       accessibleName: ResonanceStrings.a11y.chladni.controls.sweepButtonLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.chladni.controls.sweepButtonDescriptionStringProperty,
     });
 
     super({

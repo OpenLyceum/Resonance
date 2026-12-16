@@ -18,6 +18,7 @@
  */
 
 import { type ODEModel, ODESolver, type SubStepCallback } from "./ODESolver.js";
+import { assertResonanceState } from "./ResonanceState.js";
 
 /**
  * Extended model interface for direct parameter access.
@@ -215,13 +216,14 @@ export class AnalyticalSolver extends ODESolver {
   private resync(model: ODEModel): void {
     // Read current state through the standard ODEModel API
     const state = model.getState();
-    this.x0 = state[0]!;
-    this.v0 = state[1]!;
-    this.phase0 = state[2]!;
-    this.cumDriverEnergy = state[3]!;
-    this.cumThermalEnergy = state[4]!;
-    this.cumSumX2 = state[5]!;
-    this.cumSumV2 = state[6]!;
+    assertResonanceState(state);
+    this.x0 = state[0];
+    this.v0 = state[1];
+    this.phase0 = state[2];
+    this.cumDriverEnergy = state[3];
+    this.cumThermalEnergy = state[4];
+    this.cumSumX2 = state[5];
+    this.cumSumV2 = state[6];
 
     // Reset local time (new IVP starts at τ = 0)
     this.localTime = 0;

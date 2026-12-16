@@ -15,7 +15,7 @@ const simulationPrefs = strings.resonance.preferences.simulation;
 
 /**
  * All localized strings for the Resonance simulation.
- * Access strings directly: ResonanceStrings.controls.massStringProperty
+ * Access strings directly: ResonanceStrings.controls.massSimpleStringProperty
  */
 export const ResonanceStrings = {
   // Title
@@ -29,10 +29,7 @@ export const ResonanceStrings = {
 
   // Preferences
   preferences: {
-    titleStringProperty: strings.resonance.preferences.titleStringProperty,
-    visual: strings.resonance.preferences.visual,
     simulation: strings.resonance.preferences.simulation,
-    localization: strings.resonance.preferences.localization,
 
     // Solver names and descriptions (convenience mapping)
     solvers: {
@@ -44,9 +41,6 @@ export const ResonanceStrings = {
       analyticalDescriptionStringProperty: simulationPrefs.solverAnalyticalDescriptionStringProperty,
     },
   },
-
-  // Content
-  content: strings.resonance.content,
 
   // Presets
   presets: strings.resonance.presets,

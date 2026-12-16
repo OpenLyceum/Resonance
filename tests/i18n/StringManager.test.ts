@@ -72,20 +72,19 @@ describe("getStringProperties", () => {
   describe("screens", () => {
     it("should have screen name string properties", () => {
       const strings = getStringProperties();
-      expect(strings.resonance.screens.simStringProperty).toBeDefined();
-      expect(strings.resonance.screens.simStringProperty.value.length).toBeGreaterThan(0);
+      expect(strings.resonance.screens.singleOscillatorStringProperty).toBeDefined();
+      expect(strings.resonance.screens.singleOscillatorStringProperty.value.length).toBeGreaterThan(0);
     });
   });
 
   describe("controls", () => {
-    it("should have all control label string properties", () => {
-      const controls = getStringProperties().resonance.controls;
-      expect(controls.springConstantStringProperty).toBeDefined();
-      expect(controls.dampingCoefficientStringProperty).toBeDefined();
-      expect(controls.drivingFrequencyStringProperty).toBeDefined();
-      expect(controls.drivingAmplitudeStringProperty).toBeDefined();
-      expect(controls.massStringProperty).toBeDefined();
-      expect(controls.resetStringProperty).toBeDefined();
+    it("should expose accessible control names and help", () => {
+      const panel = getStringProperties().a11y.controls.resonatorPanel;
+      expect(panel.massControlLabelStringProperty).toBeDefined();
+      expect(panel.springConstantControlLabelStringProperty).toBeDefined();
+      expect(panel.dampingControlLabelStringProperty).toBeDefined();
+      expect(panel.configDescriptionStringProperty).toBeDefined();
+      expect(panel.presetLabelStringProperty).toBeDefined();
     });
 
     it("should have resonator config labels", () => {
@@ -107,8 +106,7 @@ describe("getStringProperties", () => {
     it("should have resonator labels", () => {
       const controls = getStringProperties().resonance.controls;
       expect(controls.resonatorsStringProperty).toBeDefined();
-      expect(controls.resonator1StringProperty).toBeDefined();
-      expect(controls.resonatorPatternStringProperty).toBeDefined();
+      expect(controls.resonatorStringProperty).toBeDefined();
     });
 
     it("should have simple labels for mass and spring constant", () => {
@@ -117,12 +115,11 @@ describe("getStringProperties", () => {
       expect(controls.springConstantSimpleStringProperty).toBeDefined();
     });
 
-    it("should have damping, gravity, ruler, and on labels", () => {
+    it("should have damping, gravity, and ruler labels", () => {
       const controls = getStringProperties().resonance.controls;
       expect(controls.dampingStringProperty).toBeDefined();
       expect(controls.gravityStringProperty).toBeDefined();
       expect(controls.rulerStringProperty).toBeDefined();
-      expect(controls.onStringProperty).toBeDefined();
     });
 
     it("should have speed control and other labels", () => {
@@ -130,53 +127,26 @@ describe("getStringProperties", () => {
       expect(controls.slowStringProperty).toBeDefined();
       expect(controls.normalStringProperty).toBeDefined();
       expect(controls.frequencyEqualsStringProperty).toBeDefined();
-      expect(controls.closeStringProperty).toBeDefined();
     });
   });
 
   describe("preferences", () => {
-    it("should have preferences title", () => {
-      const prefs = getStringProperties().resonance.preferences;
-      expect(prefs.titleStringProperty).toBeDefined();
-    });
-
-    it("should have visual preferences labels", () => {
-      const visual = getStringProperties().resonance.preferences.visual;
-      expect(visual.titleStringProperty).toBeDefined();
-      expect(visual.colorProfileStringProperty).toBeDefined();
-      expect(visual.colorProfileDefaultStringProperty).toBeDefined();
-      expect(visual.colorProfileProjectorStringProperty).toBeDefined();
-      expect(visual.colorProfileColorblindStringProperty).toBeDefined();
-      expect(visual.contrastStringProperty).toBeDefined();
-    });
-
-    it("should have simulation preferences labels", () => {
+    it("should have renderer and modal control labels", () => {
       const sim = getStringProperties().resonance.preferences.simulation;
-      expect(sim.titleStringProperty).toBeDefined();
-    });
-
-    it("should have units labels", () => {
-      const sim = getStringProperties().resonance.preferences.simulation;
-      expect(sim.unitsStringProperty).toBeDefined();
-      expect(sim.unitsMetricStringProperty).toBeDefined();
-      expect(sim.unitsImperialStringProperty).toBeDefined();
+      expect(sim.rendererStringProperty).toBeDefined();
+      expect(sim.rendererCanvasStringProperty).toBeDefined();
+      expect(sim.rendererWebGLStringProperty).toBeDefined();
+      expect(sim.showModalControlsStringProperty).toBeDefined();
     });
 
     it("should have solver method labels", () => {
       const sim = getStringProperties().resonance.preferences.simulation;
       expect(sim.solverMethodStringProperty).toBeDefined();
       expect(sim.solverDescriptionStringProperty).toBeDefined();
-      expect(sim.odeSolverStringProperty).toBeDefined();
       expect(sim.solverRK4StringProperty).toBeDefined();
       expect(sim.solverRK4DescriptionStringProperty).toBeDefined();
       expect(sim.solverAdaptiveRK45StringProperty).toBeDefined();
       expect(sim.solverAdaptiveRK45DescriptionStringProperty).toBeDefined();
-    });
-
-    it("should have localization labels", () => {
-      const loc = getStringProperties().resonance.preferences.localization;
-      expect(loc.titleStringProperty).toBeDefined();
-      expect(loc.languageStringProperty).toBeDefined();
     });
   });
 
@@ -225,10 +195,10 @@ describe("getStringProperties", () => {
     });
   });
 
-  describe("content", () => {
-    it("should have content labels", () => {
-      const content = getStringProperties().resonance.content;
-      expect(content.sampleTextStringProperty).toBeDefined();
+  describe("graph controls", () => {
+    it("distinguishes the two graph axis selectors", () => {
+      const controls = getStringProperties().a11y.controls;
+      expect(controls.horizontalAxisStringProperty.value).not.toBe(controls.verticalAxisStringProperty.value);
     });
   });
 });

@@ -141,8 +141,11 @@ export class WebGLParticleRenderer implements ParticleRenderer {
 
     // Update positions
     for (let i = 0; i < particles.length; i++) {
-      const particle = particles[i]!;
-      const instance = this.spriteInstances[i]!;
+      const particle = particles[i];
+      const instance = this.spriteInstances[i];
+      if (!(particle && instance)) {
+        throw new RangeError(`Missing particle or sprite at index ${i}`);
+      }
       const viewPos = transform.modelToViewPosition(particle);
       instance.matrix.setToTranslation(viewPos.x, viewPos.y);
     }

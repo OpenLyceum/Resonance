@@ -16,6 +16,8 @@ import ResonanceConstants from "../../ResonanceConstants.js";
 export interface NumberControlFactoryOptions {
   /** The title/label for the control */
   titleProperty: TReadOnlyProperty<string>;
+  accessibleName: TReadOnlyProperty<string>;
+  accessibleHelpText: TReadOnlyProperty<string>;
   /** The property to control */
   numberProperty: NumberProperty;
   /** The valid range for the property */
@@ -68,7 +70,8 @@ export const NumberControlFactory = {
     const trackSize = trackWidth === 120 ? DEFAULT_TRACK_SIZE : new Dimension2(trackWidth, 3);
 
     return new NumberControl(titleProperty, numberProperty, range, {
-      accessibleName: titleProperty,
+      accessibleName: options.accessibleName,
+      accessibleHelpText: options.accessibleHelpText,
       delta,
       ...(enabledRangeProperty !== undefined ? { enabledRangeProperty } : {}),
       numberDisplayOptions: {

@@ -123,6 +123,7 @@ export class OscillatorDriverControlNode extends Node {
       scale: TOGGLE_SWITCH_SCALE,
       // Accessibility
       accessibleName: ResonanceStrings.a11y.controls.driverControl.powerToggleLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.driverControl.powerToggleDescriptionStringProperty,
     });
     const powerToggleBox = new VBox({
       children: [powerSymbol, powerToggleSwitch],
@@ -132,6 +133,8 @@ export class OscillatorDriverControlNode extends Node {
     // Frequency Control
     const frequencyControl = NumberControlFactory.createScaled({
       titleProperty: ResonanceStrings.controls.frequencyStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.driverControl.frequencySliderLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.driverControl.frequencySliderDescriptionStringProperty,
       numberProperty: model.resonanceModel.drivingFrequencyProperty,
       range: ResonanceConstants.FREQUENCY_RANGE,
       delta: 0.01,
@@ -171,6 +174,8 @@ export class OscillatorDriverControlNode extends Node {
 
     const amplitudeControl = NumberControlFactory.createScaled({
       titleProperty: ResonanceStrings.controls.amplitudeStringProperty,
+      accessibleName: ResonanceStrings.a11y.controls.driverControl.amplitudeSliderLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.driverControl.amplitudeSliderDescriptionStringProperty,
       numberProperty: amplitudeCmProperty,
       range: amplitudeRangeCm,
       delta: 0.01,
@@ -187,6 +192,7 @@ export class OscillatorDriverControlNode extends Node {
       },
       iconStroke: ResonanceColors.driverTextProperty,
       accessibleName: ResonanceStrings.a11y.controls.driverControl.sweepButtonLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.controls.driverControl.sweepButtonDescriptionStringProperty,
     });
 
     // Container for all controls in a row

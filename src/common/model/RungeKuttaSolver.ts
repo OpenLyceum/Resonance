@@ -81,44 +81,32 @@ export class RungeKuttaSolver extends ODESolver {
     const state = model.getState();
     const n = state.length;
 
-    // Ensure TypedArrays are properly sized
+    // All stage arrays below are sized to the n entries of the state vector.
     this.ensureCapacity(n);
 
     const halfDt = dt * 0.5;
     const sixthDt = dt / 6;
 
     // k1 = f(t, y)
-    const k1Derivatives = model.getDerivatives(0, state);
-    for (let i = 0; i < n; i++) {
-      this.k1[i] = k1Derivatives[i]!;
-    }
+    this.k1.set(model.getDerivatives(0, state));
 
     // k2 = f(t + dt/2, y + k1*dt/2)
     for (let i = 0; i < n; i++) {
       this.tempState[i] = state[i]! + this.k1[i]! * halfDt;
     }
-    const k2Derivatives = model.getDerivatives(halfDt, Array.from(this.tempState));
-    for (let i = 0; i < n; i++) {
-      this.k2[i] = k2Derivatives[i]!;
-    }
+    this.k2.set(model.getDerivatives(halfDt, Array.from(this.tempState)));
 
     // k3 = f(t + dt/2, y + k2*dt/2)
     for (let i = 0; i < n; i++) {
       this.tempState[i] = state[i]! + this.k2[i]! * halfDt;
     }
-    const k3Derivatives = model.getDerivatives(halfDt, Array.from(this.tempState));
-    for (let i = 0; i < n; i++) {
-      this.k3[i] = k3Derivatives[i]!;
-    }
+    this.k3.set(model.getDerivatives(halfDt, Array.from(this.tempState)));
 
     // k4 = f(t + dt, y + k3*dt)
     for (let i = 0; i < n; i++) {
       this.tempState[i] = state[i]! + this.k3[i]! * dt;
     }
-    const k4Derivatives = model.getDerivatives(dt, Array.from(this.tempState));
-    for (let i = 0; i < n; i++) {
-      this.k4[i] = k4Derivatives[i]!;
-    }
+    this.k4.set(model.getDerivatives(dt, Array.from(this.tempState)));
 
     // Update: y_new = y + (k1 + 2*k2 + 2*k3 + k4) * dt/6
     for (let i = 0; i < n; i++) {

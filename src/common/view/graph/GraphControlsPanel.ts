@@ -83,6 +83,7 @@ export class GraphControlsPanel {
     }));
 
     const xComboBox = new ComboBox(this.xPropertyProperty, xItems, listParent, {
+      accessibleName: ResonanceStrings.a11y.controls.horizontalAxisStringProperty,
       cornerRadius: COMBO_BOX_CORNER_RADIUS,
       xMargin: COMBO_BOX_X_MARGIN,
       yMargin: COMBO_BOX_Y_MARGIN,
@@ -104,6 +105,7 @@ export class GraphControlsPanel {
     }));
 
     const yComboBox = new ComboBox(this.yPropertyProperty, yItems, listParent, {
+      accessibleName: ResonanceStrings.a11y.controls.verticalAxisStringProperty,
       cornerRadius: COMBO_BOX_CORNER_RADIUS,
       xMargin: COMBO_BOX_X_MARGIN,
       yMargin: COMBO_BOX_Y_MARGIN,

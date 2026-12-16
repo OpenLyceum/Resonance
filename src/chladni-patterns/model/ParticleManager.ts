@@ -113,6 +113,15 @@ export class ParticleManager {
     this.actualParticleCountProperty = new NumberProperty(0);
   }
 
+  /** Return a preallocated particle, including the last slot during swap removal. */
+  private getParticle(index: number): Vector2 {
+    const particle = this.particlePool[index];
+    if (!particle) {
+      throw new RangeError(`Missing particle at pool index ${index}`);
+    }
+    return particle;
+  }
+
   /**
    * Initialize all particles with random positions across the plate.
    * Uses centered coordinates: x in [-width/2, width/2], y in [-height/2, height/2].
@@ -126,7 +135,7 @@ export class ParticleManager {
 
     // Reuse pooled Vector2 objects - just update their positions
     for (let i = 0; i < count; i++) {
-      const particle = this.particlePool[i]!;
+      const particle = this.getParticle(i);
       // Random position in centered coordinates
       const x = dotRandom.nextDoubleBetween(-halfWidth, halfWidth);
       const y = dotRandom.nextDoubleBetween(-halfHeight, halfHeight);
@@ -163,7 +172,7 @@ export class ParticleManager {
     // Process active particles - iterate forward with swap-remove for efficiency
     let i = 0;
     while (i < this.activeCount) {
-      const particle = this.particlePool[i]!;
+      const particle = this.getParticle(i);
       const x = particle.x;
       const y = particle.y;
 
@@ -186,7 +195,7 @@ export class ParticleManager {
           // This is O(1) vs splice's O(n)
           this.activeCount--;
           if (i < this.activeCount) {
-            const lastParticle = this.particlePool[this.activeCount]!;
+            const lastParticle = this.getParticle(this.activeCount);
             particle.setXY(lastParticle.x, lastParticle.y);
           }
           // Don't increment i - need to process the swapped particle
@@ -216,7 +225,7 @@ export class ParticleManager {
     const halfHeight = this.plateHeightProperty.value / 2;
 
     for (let i = 0; i < this.activeCount; i++) {
-      const particle = this.particlePool[i]!;
+      const particle = this.getParticle(i);
       particle.x = Math.max(-halfWidth, Math.min(halfWidth, particle.x));
       particle.y = Math.max(-halfHeight, Math.min(halfHeight, particle.y));
     }

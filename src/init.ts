@@ -45,6 +45,9 @@ init({
   // Unmutes tambo at startup. Pair with audioOptions.supportsSound in src/main.ts.
   supportsSound: true,
 
+  // Match the voicing preference in main.ts.
+  supportsVoicing: true,
+
   // Enables the "Projector Mode" color profile alongside the default dark theme.
   // Required when supportsProjectorMode: true is used in PreferencesModel (src/main.ts).
   colorProfiles: ["default", "projector"],

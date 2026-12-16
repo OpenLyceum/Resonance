@@ -22,7 +22,7 @@ export class SingleOscillatorScreen extends Screen<SingleOscillatorModel, Single
         {
           name: ResonanceStrings.screens.singleOscillatorStringProperty,
           backgroundColorProperty: ResonanceColors.backgroundProperty,
-          createKeyboardHelpNode: () => new ResonanceKeyboardHelpContent(),
+          createKeyboardHelpNode: () => new ResonanceKeyboardHelpContent({ singleOscillatorMode: true }),
           homeScreenIcon: createSingleOscillatorIcon(),
           navigationBarIcon: createSingleOscillatorIcon(),
         },

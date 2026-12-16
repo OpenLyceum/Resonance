@@ -6,19 +6,20 @@
  * KeyboardListener uses.
  */
 
+import type { TReadOnlyProperty } from "scenerystack/axon";
 import {
   BasicActionsKeyboardHelpSection,
+  ComboBoxKeyboardHelpSection,
   KeyboardHelpIconFactory,
   KeyboardHelpSection,
   KeyboardHelpSectionRow,
+  MoveDraggableItemsKeyboardHelpSection,
   SliderControlsKeyboardHelpSection,
+  SpinnerControlsKeyboardHelpSection,
+  TimeControlsKeyboardHelpSection,
   TwoColumnKeyboardHelpContent,
 } from "scenerystack/scenery-phet";
-import {
-  COLUMN_SPACING,
-  DragObjectsKeyboardHelpSection,
-  SECTION_SPACING,
-} from "../../common/view/ResonanceKeyboardHelpContent.js";
+import { COLUMN_SPACING, SECTION_SPACING } from "../../common/view/ResonanceKeyboardHelpContent.js";
 import { ResonanceStrings } from "../../i18n/ResonanceStrings.js";
 import ResonanceNamespace from "../../ResonanceNamespace.js";
 import { ChladniHotkeyData } from "./ChladniHotkeyData.js";
@@ -45,12 +46,19 @@ class ChladniShortcutsKeyboardHelpSection extends KeyboardHelpSection {
 }
 
 export class ChladniKeyboardHelpContent extends TwoColumnKeyboardHelpContent {
-  public constructor() {
-    // Left column: screen shortcuts + dragging (excitation marker, resize handle)
-    // Right column: sliders + basic actions
+  public constructor(showModalControlsProperty: TReadOnlyProperty<boolean>) {
     super(
-      [new ChladniShortcutsKeyboardHelpSection(), new DragObjectsKeyboardHelpSection()],
-      [new SliderControlsKeyboardHelpSection(), new BasicActionsKeyboardHelpSection()],
+      [
+        new ChladniShortcutsKeyboardHelpSection(),
+        new MoveDraggableItemsKeyboardHelpSection(),
+        new SliderControlsKeyboardHelpSection(),
+        new TimeControlsKeyboardHelpSection(),
+      ],
+      [
+        new BasicActionsKeyboardHelpSection({ withCheckboxContent: true }),
+        new ComboBoxKeyboardHelpSection(),
+        new SpinnerControlsKeyboardHelpSection({ visibleProperty: showModalControlsProperty }),
+      ],
       {
         columnSpacing: COLUMN_SPACING,
         sectionSpacing: SECTION_SPACING,

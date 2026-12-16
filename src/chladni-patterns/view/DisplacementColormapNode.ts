@@ -149,8 +149,8 @@ class ColormapCanvasNode extends CanvasNode {
 
     // Second pass: convert to colors
     const alpha = roundSymmetric(COLORMAP_OPACITY * 255);
-    for (let i = 0; i < displacements.length; i++) {
-      const normalized = displacements[i]! / maxDisplacement;
+    for (const [i, displacement] of displacements.entries()) {
+      const normalized = displacement / maxDisplacement;
       const [r, g, b] = this.displacementToColor(normalized);
       const pixelIdx = i * 4;
       data[pixelIdx] = r;

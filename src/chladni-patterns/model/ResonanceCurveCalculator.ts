@@ -233,9 +233,7 @@ export class ResonanceCurveCalculator {
 
       // Map frequency to precomputed array index
       const index = roundSymmetric((freq - FREQUENCY_MIN) * CURVE_SAMPLES_PER_HZ);
-      const clampedIndex = Math.max(0, Math.min(TOTAL_CURVE_SAMPLES - 1, index));
-
-      const strength = this.precomputedStrengths[clampedIndex]!;
+      const strength = this.getStrengthAtIndex(index);
       const normalized = Math.min(strength * invMaxStrength, 1);
 
       this.cachedDataPoints[i]?.setXY(freq, normalized);
@@ -282,10 +280,13 @@ export class ResonanceCurveCalculator {
   /**
    * Get the raw strength value at a specific index.
    * @param index - The index into the precomputed array
-   * @unused - Currently not used in the codebase but kept for data inspection
    */
   public getStrengthAtIndex(index: number): number {
     const clampedIndex = Math.max(0, Math.min(TOTAL_CURVE_SAMPLES - 1, index));
-    return this.precomputedStrengths[clampedIndex]!;
+    const strength = this.precomputedStrengths[clampedIndex];
+    if (strength === undefined) {
+      throw new RangeError(`Invalid resonance sample index ${index}`);
+    }
+    return strength;
   }
 }

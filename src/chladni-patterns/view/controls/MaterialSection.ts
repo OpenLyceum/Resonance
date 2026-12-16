@@ -39,6 +39,7 @@ export class MaterialSection extends VBox {
       cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
       // Accessibility
       accessibleName: ResonanceStrings.a11y.chladni.controls.materialLabelStringProperty,
+      accessibleHelpText: ResonanceStrings.a11y.chladni.controls.materialDescriptionStringProperty,
     });
 
     super({

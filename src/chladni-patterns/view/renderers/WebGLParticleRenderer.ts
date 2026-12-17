@@ -16,6 +16,8 @@ const PARTICLE_SIZE = 2;
 
 /**
  * WebGL particle renderer using Sprites for efficient rendering.
+ *
+ * @memoryLeakRequires webgl needs a real WebGL context; tests/browser/webgl-renderer.spec.ts covers it in Chromium.
  */
 export class WebGLParticleRenderer implements ParticleRenderer {
   private width: number;

@@ -21,8 +21,9 @@ import { CircularUpdateGuard } from "../util/CircularUpdateGuard.js";
 import { NumberControlFactory } from "./NumberControlFactory.js";
 import { SweepButton } from "./SweepButton.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const controlStrings = StringManager.getInstance().getControlStrings();
+const unitStrings = StringManager.getInstance().getUnitStrings();
+const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 // Power symbol geometry
 const POWER_SYMBOL_RADIUS = 9;
@@ -137,14 +138,14 @@ export class OscillatorDriverControlNode extends Node {
 
     // Frequency Control
     const frequencyControl = NumberControlFactory.createScaled({
-      titleProperty: resonanceStrings.controls.frequencyStringProperty,
+      titleProperty: controlStrings.frequencyStringProperty,
       accessibleName: a11yStrings.controls.driverControl.frequencySliderLabelStringProperty,
       accessibleHelpText: a11yStrings.controls.driverControl.frequencySliderDescriptionStringProperty,
       numberProperty: model.resonanceModel.drivingFrequencyProperty,
       range: ResonanceConstants.FREQUENCY_RANGE,
       delta: 0.01,
       decimalPlaces: 2,
-      valuePattern: resonanceStrings.units.hertzPatternStringProperty,
+      valuePattern: unitStrings.hertzPatternStringProperty,
       trackFill: ResonanceColors.frequencyTrackProperty,
       minorTickSpacing: 0.5,
     });
@@ -178,14 +179,14 @@ export class OscillatorDriverControlNode extends Node {
     );
 
     const amplitudeControl = NumberControlFactory.createScaled({
-      titleProperty: resonanceStrings.controls.amplitudeStringProperty,
+      titleProperty: controlStrings.amplitudeStringProperty,
       accessibleName: a11yStrings.controls.driverControl.amplitudeSliderLabelStringProperty,
       accessibleHelpText: a11yStrings.controls.driverControl.amplitudeSliderDescriptionStringProperty,
       numberProperty: amplitudeCmProperty,
       range: amplitudeRangeCm,
       delta: 0.01,
       decimalPlaces: 2,
-      valuePattern: resonanceStrings.units.cmPatternStringProperty,
+      valuePattern: unitStrings.cmPatternStringProperty,
       trackFill: ResonanceColors.amplitudeTrackProperty,
       minorTickSpacing: 0.2,
     });

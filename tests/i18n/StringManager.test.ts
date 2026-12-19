@@ -27,59 +27,50 @@ describe("StringManager", () => {
     });
   });
 
-  describe("getAllStringProperties", () => {
-    it("should return the full nested string properties object", () => {
-      const all = stringManager.getAllStringProperties();
-      expect(all).toBeDefined();
-      expect(all.resonance).toBeDefined();
-    });
-
-    it("should contain all major sections", () => {
-      const all = stringManager.getAllStringProperties();
-      expect(all.resonance.titleStringProperty).toBeDefined();
-      expect(all.resonance.screens).toBeDefined();
-      expect(all.resonance.controls).toBeDefined();
-      expect(all.resonance.preferences).toBeDefined();
-      expect(all.resonance.presets).toBeDefined();
-      expect(all.resonance.units).toBeDefined();
-      expect(all.resonance.common).toBeDefined();
-    });
-  });
-});
-
-describe("getAllStringProperties", () => {
-  it("should return the string properties object", () => {
-    const strings = StringManager.getInstance().getAllStringProperties();
-    expect(strings).toBeDefined();
-    expect(strings.resonance).toBeDefined();
+  it("returns the same reactive properties on repeated calls", () => {
+    expect(stringManager.getTitleStringProperty()).toBe(stringManager.getTitleStringProperty());
+    expect(stringManager.getControlStrings()).toBe(stringManager.getControlStrings());
+    expect(stringManager.getA11yStrings()).toBe(stringManager.getA11yStrings());
   });
 
-  it("should return the same object on multiple calls (cached)", () => {
-    const strings1 = StringManager.getInstance().getAllStringProperties();
-    const strings2 = StringManager.getInstance().getAllStringProperties();
-    expect(strings1).toBe(strings2);
+  it("provides the title and all four screen names", () => {
+    expect(stringManager.getTitleStringProperty().value.length).toBeGreaterThan(0);
+    const names = stringManager.getScreenNames();
+    expect(names.singleOscillatorStringProperty.value.length).toBeGreaterThan(0);
+    expect(names.multipleOscillatorsStringProperty.value.length).toBeGreaterThan(0);
+    expect(names.phaseAnalysisStringProperty.value.length).toBeGreaterThan(0);
+    expect(names.chladniPatternsStringProperty.value.length).toBeGreaterThan(0);
   });
 
-  describe("title", () => {
-    it("should have a valid title string property", () => {
-      const strings = StringManager.getInstance().getAllStringProperties();
-      expect(strings.resonance.titleStringProperty).toBeDefined();
-      expect(typeof strings.resonance.titleStringProperty.value).toBe("string");
-      expect(strings.resonance.titleStringProperty.value.length).toBeGreaterThan(0);
-    });
+  it("exposes each screen's summary and current details through its own getter", () => {
+    const a11y = stringManager.getA11yStrings();
+    const screens = {
+      singleOscillator: stringManager.getSingleOscillatorA11yStrings(),
+      multipleOscillators: stringManager.getMultipleOscillatorsA11yStrings(),
+      phaseAnalysis: stringManager.getPhaseAnalysisA11yStrings(),
+      chladniPatterns: stringManager.getChladniPatternsA11yStrings(),
+    };
+    for (const key of Object.keys(screens) as (keyof typeof screens)[]) {
+      const screen = screens[key];
+      expect(screen).toBe(a11y[key]);
+      expect(screen.screenSummary.playAreaStringProperty.value.length).toBeGreaterThan(0);
+      expect(screen.screenSummary.controlAreaStringProperty.value.length).toBeGreaterThan(0);
+      expect(screen.screenSummary.interactionHintStringProperty.value.length).toBeGreaterThan(0);
+      expect(screen.currentDetailsStringProperty.value).toContain("{{frequency}}");
+    }
   });
 
-  describe("screens", () => {
-    it("should have screen name string properties", () => {
-      const strings = StringManager.getInstance().getAllStringProperties();
-      expect(strings.resonance.screens.singleOscillatorStringProperty).toBeDefined();
-      expect(strings.resonance.screens.singleOscillatorStringProperty.value.length).toBeGreaterThan(0);
-    });
+  it("provides Chladni material, keyboard help and accessible control labels", () => {
+    expect(stringManager.getChladniStrings().copperStringProperty.value.length).toBeGreaterThan(0);
+    expect(stringManager.getKeyboardHelpStrings().adjustFrequencyStringProperty.value.length).toBeGreaterThan(0);
+    expect(
+      stringManager.getChladniPatternsA11yStrings().controls.materialLabelStringProperty.value.length,
+    ).toBeGreaterThan(0);
   });
 
   describe("controls", () => {
     it("should expose accessible control names and help", () => {
-      const panel = StringManager.getInstance().getAllStringProperties().a11y.controls.resonatorPanel;
+      const panel = stringManager.getA11yStrings().common.controls.resonatorPanel;
       expect(panel.massControlLabelStringProperty).toBeDefined();
       expect(panel.springConstantControlLabelStringProperty).toBeDefined();
       expect(panel.dampingControlLabelStringProperty).toBeDefined();
@@ -88,7 +79,7 @@ describe("getAllStringProperties", () => {
     });
 
     it("should have resonator config labels", () => {
-      const controls = StringManager.getInstance().getAllStringProperties().resonance.controls;
+      const controls = stringManager.getControlStrings();
       expect(controls.resonatorConfigStringProperty).toBeDefined();
       expect(controls.sameMassStringProperty).toBeDefined();
       expect(controls.sameSpringConstantStringProperty).toBeDefined();
@@ -98,32 +89,32 @@ describe("getAllStringProperties", () => {
     });
 
     it("should have frequency and amplitude labels", () => {
-      const controls = StringManager.getInstance().getAllStringProperties().resonance.controls;
+      const controls = stringManager.getControlStrings();
       expect(controls.frequencyStringProperty).toBeDefined();
       expect(controls.amplitudeStringProperty).toBeDefined();
     });
 
     it("should have resonator labels", () => {
-      const controls = StringManager.getInstance().getAllStringProperties().resonance.controls;
+      const controls = stringManager.getControlStrings();
       expect(controls.resonatorsStringProperty).toBeDefined();
       expect(controls.resonatorStringProperty).toBeDefined();
     });
 
     it("should have simple labels for mass and spring constant", () => {
-      const controls = StringManager.getInstance().getAllStringProperties().resonance.controls;
+      const controls = stringManager.getControlStrings();
       expect(controls.massSimpleStringProperty).toBeDefined();
       expect(controls.springConstantSimpleStringProperty).toBeDefined();
     });
 
     it("should have damping, gravity, and ruler labels", () => {
-      const controls = StringManager.getInstance().getAllStringProperties().resonance.controls;
+      const controls = stringManager.getControlStrings();
       expect(controls.dampingStringProperty).toBeDefined();
       expect(controls.gravityStringProperty).toBeDefined();
       expect(controls.rulerStringProperty).toBeDefined();
     });
 
     it("should have speed control and other labels", () => {
-      const controls = StringManager.getInstance().getAllStringProperties().resonance.controls;
+      const controls = stringManager.getControlStrings();
       expect(controls.slowStringProperty).toBeDefined();
       expect(controls.normalStringProperty).toBeDefined();
       expect(controls.frequencyEqualsStringProperty).toBeDefined();
@@ -132,7 +123,7 @@ describe("getAllStringProperties", () => {
 
   describe("preferences", () => {
     it("should have renderer and modal control labels", () => {
-      const sim = StringManager.getInstance().getAllStringProperties().resonance.preferences.simulation;
+      const sim = stringManager.getPreferences().simulation;
       expect(sim.rendererStringProperty).toBeDefined();
       expect(sim.rendererCanvasStringProperty).toBeDefined();
       expect(sim.rendererWebGLStringProperty).toBeDefined();
@@ -140,7 +131,7 @@ describe("getAllStringProperties", () => {
     });
 
     it("should have solver method labels", () => {
-      const sim = StringManager.getInstance().getAllStringProperties().resonance.preferences.simulation;
+      const sim = stringManager.getPreferences().simulation;
       expect(sim.solverMethodStringProperty).toBeDefined();
       expect(sim.solverDescriptionStringProperty).toBeDefined();
       expect(sim.solverRK4StringProperty).toBeDefined();
@@ -152,7 +143,7 @@ describe("getAllStringProperties", () => {
 
   describe("presets", () => {
     it("should have all preset name string properties", () => {
-      const presets = StringManager.getInstance().getAllStringProperties().resonance.presets;
+      const presets = stringManager.getPresetStrings();
       expect(presets.lightAndBouncyStringProperty).toBeDefined();
       expect(presets.heavyAndSlowStringProperty).toBeDefined();
       expect(presets.underdampedStringProperty).toBeDefined();
@@ -162,7 +153,7 @@ describe("getAllStringProperties", () => {
     });
 
     it("should have non-empty preset names", () => {
-      const presets = StringManager.getInstance().getAllStringProperties().resonance.presets;
+      const presets = stringManager.getPresetStrings();
       expect(presets.lightAndBouncyStringProperty.value.length).toBeGreaterThan(0);
       expect(presets.resonanceDemoStringProperty.value.length).toBeGreaterThan(0);
     });
@@ -170,7 +161,7 @@ describe("getAllStringProperties", () => {
 
   describe("common", () => {
     it("should have common solver name string properties", () => {
-      const common = StringManager.getInstance().getAllStringProperties().resonance.common;
+      const common = stringManager.getCommonStrings();
       expect(common.solverRK4StringProperty).toBeDefined();
       expect(common.solverAdaptiveRK45StringProperty).toBeDefined();
     });
@@ -178,7 +169,7 @@ describe("getAllStringProperties", () => {
 
   describe("units", () => {
     it("should have all unit label string properties", () => {
-      const units = StringManager.getInstance().getAllStringProperties().resonance.units;
+      const units = stringManager.getUnitStrings();
       expect(units.hertzPatternStringProperty).toBeDefined();
       expect(units.cmPatternStringProperty).toBeDefined();
       expect(units.kgPatternStringProperty).toBeDefined();
@@ -188,7 +179,7 @@ describe("getAllStringProperties", () => {
     });
 
     it("should have pattern strings containing placeholder", () => {
-      const units = StringManager.getInstance().getAllStringProperties().resonance.units;
+      const units = stringManager.getUnitStrings();
       expect(units.hertzPatternStringProperty.value).toContain("{{value}}");
       expect(units.cmPatternStringProperty.value).toContain("{{value}}");
       expect(units.kgPatternStringProperty.value).toContain("{{value}}");
@@ -197,7 +188,7 @@ describe("getAllStringProperties", () => {
 
   describe("graph controls", () => {
     it("distinguishes the two graph axis selectors", () => {
-      const controls = StringManager.getInstance().getAllStringProperties().a11y.controls;
+      const controls = stringManager.getA11yStrings().common.controls;
       expect(controls.horizontalAxisStringProperty.value).not.toBe(controls.verticalAxisStringProperty.value);
     });
   });

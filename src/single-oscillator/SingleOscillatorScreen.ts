@@ -13,7 +13,7 @@ import ResonanceColors from "../ResonanceColors.js";
 import { SingleOscillatorModel } from "./model/SingleOscillatorModel.js";
 import { SingleOscillatorScreenView } from "./view/SingleOscillatorScreenView.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const screenNames = StringManager.getInstance().getScreenNames();
 
 export class SingleOscillatorScreen extends Screen<SingleOscillatorModel, SingleOscillatorScreenView> {
   public constructor(preferencesModel: ResonancePreferencesModel, options: ScreenOptions) {
@@ -22,7 +22,7 @@ export class SingleOscillatorScreen extends Screen<SingleOscillatorModel, Single
       (model: SingleOscillatorModel) => new SingleOscillatorScreenView(model),
       optionize<ScreenOptions, EmptySelfOptions, ScreenOptions>()(
         {
-          name: resonanceStrings.screens.singleOscillatorStringProperty,
+          name: screenNames.singleOscillatorStringProperty,
           backgroundColorProperty: ResonanceColors.backgroundProperty,
           createKeyboardHelpNode: () => new ResonanceKeyboardHelpContent({ singleOscillatorMode: true }),
           homeScreenIcon: createSingleOscillatorIcon(),

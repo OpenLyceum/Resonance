@@ -74,7 +74,7 @@ export class OscillatorVectorNode extends Node {
       headHeight: ARROW_HEAD_HEIGHT,
       tailWidth: ARROW_TAIL_WIDTH,
     });
-    const controls = StringManager.getInstance().getAllStringProperties().resonance.controls;
+    const controls = StringManager.getInstance().getControlStrings();
     this.velocityLabel = new Text(controls.velocitySymbolStringProperty, {
       font: LABEL_FONT,
       fill: ResonanceColors.velocityVectorProperty,

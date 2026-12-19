@@ -17,8 +17,18 @@
  * 2. Add the same key + translated value to ALL other locale files
  *    (TypeScript will show an error here if any locale is missing a key)
  * 3. Expose the new StringProperty via a new getter method below
+ *
+ * ── JSON and getter layout (fleet standard, see Baton CONVENTIONS.md §4) ──────
+ * Top-level keys, in order: "title", "screens", domain groups, "a11y", "preferences".
+ * Accessibility text is nested per screen: "a11y.<screenKey>" matches "screens.<screenKey>";
+ * text shared by several screens goes in "a11y.common".
+ * Getters: getTitleStringProperty, getScreenNames, getA11yStrings (whole a11y tree),
+ * get<Screen>A11yStrings (one screen), getPreferences, and get<Group>Strings for every
+ * other top-level group. Fill {{placeholders}} with PatternStringProperty or
+ * StringUtils.fillIn, never String.replace.
  */
 
+import type { ReadOnlyProperty } from "scenerystack/axon";
 import { LocalizedString } from "scenerystack/chipper";
 import stringsEn from "./strings_en.json";
 import stringsEs from "./strings_es.json";
@@ -44,6 +54,21 @@ const stringProperties = LocalizedString.getNestedStringProperties({
   es: stringsEs,
 });
 
+/** Summary properties supplied by each oscillator screen to the shared view. */
+export type OscillatorA11yStrings = {
+  readonly screenSummary: {
+    readonly playAreaStringProperty: ReadOnlyProperty<string>;
+    readonly controlAreaStringProperty: ReadOnlyProperty<string>;
+    readonly interactionHintStringProperty: ReadOnlyProperty<string>;
+  };
+  readonly currentDetailsStringProperty: ReadOnlyProperty<string>;
+};
+
+/**
+ * StringManager is a singleton that provides typed access to all localized
+ * strings. Use `StringManager.getInstance()` everywhere — never construct it
+ * directly.
+ */
 export class StringManager {
   private static instance: StringManager | null = null;
 
@@ -58,20 +83,68 @@ export class StringManager {
     return StringManager.instance;
   }
 
-  public getTitleStringProperty() {
-    return stringProperties.resonance.titleStringProperty;
-  }
-
-  public getAllStringProperties() {
-    return stringProperties;
+  /**
+   * The simulation title shown in the navigation bar and browser tab.
+   * Updates automatically when the locale changes.
+   */
+  public getTitleStringProperty(): ReadOnlyProperty<string> {
+    return stringProperties.titleStringProperty;
   }
 
   /**
-   * Accessibility (Interactive Description) StringProperties: screen-summary
-   * regions, the live current-details template, and per-control names/help text.
-   * See the shared OpenLyceum ACCESSIBILITY.md convention.
+   * Screen name StringProperties used when constructing Screen instances.
+   * Each property updates automatically when the locale changes.
    */
+  public getScreenNames() {
+    return stringProperties.screens;
+  }
+
+  public getControlStrings() {
+    return stringProperties.controls;
+  }
+
+  public getUnitStrings() {
+    return stringProperties.units;
+  }
+
+  public getKeyboardHelpStrings() {
+    return stringProperties.keyboardHelp;
+  }
+
+  public getPresetStrings() {
+    return stringProperties.presets;
+  }
+
+  public getCommonStrings() {
+    return stringProperties.common;
+  }
+
+  public getChladniStrings() {
+    return stringProperties.chladni;
+  }
+
+  /** All screen descriptions and shared accessibility strings. */
   public getA11yStrings() {
     return stringProperties.a11y;
+  }
+
+  public getSingleOscillatorA11yStrings(): OscillatorA11yStrings {
+    return stringProperties.a11y.singleOscillator;
+  }
+
+  public getMultipleOscillatorsA11yStrings(): OscillatorA11yStrings {
+    return stringProperties.a11y.multipleOscillators;
+  }
+
+  public getPhaseAnalysisA11yStrings(): OscillatorA11yStrings {
+    return stringProperties.a11y.phaseAnalysis;
+  }
+
+  public getChladniPatternsA11yStrings() {
+    return stringProperties.a11y.chladniPatterns;
+  }
+
+  public getPreferences() {
+    return stringProperties.preferences;
   }
 }

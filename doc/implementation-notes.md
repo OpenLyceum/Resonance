@@ -95,9 +95,10 @@ feed smooth phase-space graphs on the Phase Analysis screen.
 - `ResonanceColors.ts` — `ProfileColorProperty` palette.
 - `OscillatorControlPanel` — presets combo (`ResonancePresets`), parameter controls, sweep button.
 - Accessibility — all a11y strings live under the top-level `a11y` group in
-  `src/i18n/strings_{en,es,fr}.json`, read via `StringManager.getA11yStrings()`. Controls and
-  graphics set explicit `accessibleName` properties; oscillator screens share
-  `OscillatorScreenSummaryContent` and Chladni uses `ChladniScreenSummaryContent`.
+  `src/i18n/strings_{en,es,fr}.json`. Each screen reads its summary via `get<Screen>A11yStrings()`.
+  The oscillator screens share `OscillatorScreenSummaryContent` and read shared control labels
+  and alerts from `getA11yStrings().common`. Chladni uses `ChladniScreenSummaryContent`.
+  Controls and graphics set explicit `accessibleName` properties.
 
 ## Testing
 

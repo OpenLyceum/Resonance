@@ -10,7 +10,7 @@
 
 import { type NumberProperty, Property } from "scenerystack/axon";
 import { type Bounds2, Vector2, Vector2Property } from "scenerystack/dot";
-import type { ModelViewTransform2 } from "scenerystack/phetcommon";
+import { type ModelViewTransform2, StringUtils } from "scenerystack/phetcommon";
 import { Color, LinearGradient, Node, type Path, Rectangle, RichDragListener, Text } from "scenerystack/scenery";
 import { ParametricSpringNode, PhetFont } from "scenerystack/scenery-phet";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -20,7 +20,7 @@ import { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js
 import type { ResonanceModel } from "../model/ResonanceModel.js";
 import { CircularUpdateGuard } from "../util/CircularUpdateGuard.js";
 
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const resonatorStrings = StringManager.getInstance().getA11yStrings().common.controls.resonator;
 
 // Named constants for magic numbers
 const MASS_BOX_CORNER_RADIUS = 3;
@@ -73,14 +73,10 @@ export const OscillatorResonatorNodeBuilder = {
   ): ParametricSpringNode {
     // Generate accessible label with resonator number
     const springNumber = index + 1;
-    const springLabel = a11yStrings.controls.resonator.springLabelStringProperty.value.replace(
-      "{{number}}",
-      String(springNumber),
-    );
-    const springDescription = a11yStrings.controls.resonator.springDescriptionStringProperty.value.replace(
-      /\{\{number\}\}/g,
-      String(springNumber),
-    );
+    const springLabel = StringUtils.fillIn(resonatorStrings.springLabelStringProperty, { number: springNumber });
+    const springDescription = StringUtils.fillIn(resonatorStrings.springDescriptionStringProperty, {
+      number: springNumber,
+    });
 
     // Convert spring end lengths from model coordinates (meters) to view coordinates (pixels)
     const leftEndLengthView = Math.abs(
@@ -274,14 +270,10 @@ export const OscillatorResonatorNodeBuilder = {
     // Make focusable for keyboard navigation (tab key)
     // Generate accessible label and description with resonator number
     const massNumber = index + 1;
-    const accessibleMassLabel = a11yStrings.controls.resonator.massLabelStringProperty.value.replace(
-      "{{number}}",
-      String(massNumber),
-    );
-    const accessibleMassDescription = a11yStrings.controls.resonator.massDescriptionStringProperty.value.replace(
-      /\{\{number\}\}/g,
-      String(massNumber),
-    );
+    const accessibleMassLabel = StringUtils.fillIn(resonatorStrings.massLabelStringProperty, { number: massNumber });
+    const accessibleMassDescription = StringUtils.fillIn(resonatorStrings.massDescriptionStringProperty, {
+      number: massNumber,
+    });
 
     massNode.tagName = "div";
     massNode.focusable = true;

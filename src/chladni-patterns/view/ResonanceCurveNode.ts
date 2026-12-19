@@ -22,8 +22,8 @@ import ResonanceConstants from "../../ResonanceConstants.js";
 import type { ChladniModel } from "../model/ChladniModel.js";
 import { createMaterialNameProperty } from "./MaterialStrings.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const unitStrings = StringManager.getInstance().getUnitStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 // Chart dimensions
 const CHART_WIDTH = 220;
@@ -145,7 +145,7 @@ export class ResonanceCurveNode extends Node {
     this.fixedContainer.addChild(this.xTickLabels);
 
     // Hz label at fixed position
-    this.hzLabel = new Text(resonanceStrings.units.hzStringProperty, {
+    this.hzLabel = new Text(unitStrings.hzStringProperty, {
       font: ResonanceConstants.TICK_LABEL_FONT,
       fill: ResonanceColors.textProperty,
       left: CHART_WIDTH + 5,
@@ -185,20 +185,19 @@ export class ResonanceCurveNode extends Node {
     // --- Accessibility (PDOM) Setup ---
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = a11yStrings.chladni.resonanceCurveLabelStringProperty;
-    this.ariaLabel = a11yStrings.chladni.resonanceCurveLabelStringProperty;
+    this.accessibleName = a11yStrings.resonanceCurveLabelStringProperty;
+    this.ariaLabel = a11yStrings.resonanceCurveLabelStringProperty;
 
     // Dynamic description; follows frequency, material, resonance state and the locale
-    const chladniA11y = a11yStrings.chladni;
     const descriptionProperty = new DerivedProperty(
       [
         model.frequencyProperty,
         createMaterialNameProperty(model.materialProperty),
-        chladniA11y.resonanceCurveDescriptionStringProperty,
-        chladniA11y.responseStrongPeakStringProperty,
-        chladniA11y.responseNearPeakStringProperty,
-        chladniA11y.responseModerateStringProperty,
-        chladniA11y.responseLowStringProperty,
+        a11yStrings.resonanceCurveDescriptionStringProperty,
+        a11yStrings.responseStrongPeakStringProperty,
+        a11yStrings.responseNearPeakStringProperty,
+        a11yStrings.responseModerateStringProperty,
+        a11yStrings.responseLowStringProperty,
       ],
       (frequency, materialName, pattern, strongPeak, nearPeak, moderate, low) => {
         const strength = model.strength(frequency);

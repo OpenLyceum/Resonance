@@ -18,7 +18,7 @@ import type { ChladniModel } from "../model/ChladniModel.js";
 
 export class ChladniScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: ChladniModel) {
-    const chladni = StringManager.getInstance().getA11yStrings().chladni;
+    const chladni = StringManager.getInstance().getChladniPatternsA11yStrings();
 
     const currentDetailsProperty = new DerivedProperty(
       [chladni.currentDetailsStringProperty, model.frequencyProperty, model.actualParticleCountProperty],

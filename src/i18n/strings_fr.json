@@ -1,162 +1,140 @@
 {
-  "resonance": {
-    "title": "Résonance",
-    "screens": {
-      "singleOscillator": "Oscillateur Unique",
-      "multipleOscillators": "Oscillateurs Multiples",
-      "phaseAnalysis": "Analyse de Phase",
-      "chladniPatterns": "Motifs de Chladni"
-    },
-    "controls": {
-      "velocitySymbol": "v",
-      "accelerationSymbol": "a",
-      "appliedForceSymbol": "F",
-      "resonatorConfig": "Configuration",
-      "sameMass": "Même Masse",
-      "sameSpringConstant": "Même Constante de Ressort",
-      "mixed": "Mixte",
-      "sameFrequency": "Même Fréquence",
-      "custom": "Personnalisé",
-      "frequency": "Fréquence",
-      "amplitude": "Amplitude",
-      "resonators": "Résonateurs",
-      "resonator": "Résonateur",
-      "massSimple": "Masse",
-      "springConstantSimple": "Constante du Ressort",
-      "damping": "Amortissement",
-      "gravity": "Gravité",
-      "ruler": "Règle",
-      "trace": "Tracé",
-      "frequencyEquals": "fréquence =",
-      "slow": "Lent",
-      "normal": "Normal",
-      "velocity": "Vitesse",
-      "acceleration": "Accélération",
-      "appliedForce": "Force Appliquée",
-      "position": "Position",
-      "time": "Temps",
-      "kineticEnergy": "Énergie Cinétique",
-      "springPotentialEnergy": "Énergie Potentielle du Ressort",
-      "gravitationalPotentialEnergy": "EP Gravitationnelle",
-      "totalPotentialEnergy": "Énergie Potentielle Totale",
-      "totalEnergy": "Énergie Mécanique Totale",
-      "springForce": "Force du Ressort",
-      "dampingForce": "Force d'Amortissement",
-      "netForce": "Force Nette",
-      "driverPosition": "Position de l'Excitateur",
-      "frequencyRatio": "Rapport de Fréquence (ω/ω₀)",
-      "amplitudeRatio": "Facteur d'Amplification",
-      "phase": "Phase",
-      "driverEnergy": "Énergie du Moteur",
-      "thermalEnergy": "Énergie Thermique",
-      "rmsDisplacement": "Déplacement RMS",
-      "rmsVelocity": "Vitesse RMS",
-      "graph": "Graphique",
-      "graphVs": "vs",
-      "graphTitleOpen": "(",
-      "graphTitleClose": ")"
-    },
-    "preferences": {
-      "simulation": {
-        "solverMethod": "Méthode de Résolution",
-        "solverDescription": "Choisissez la méthode numérique utilisée pour résoudre les équations différentielles. Différentes méthodes offrent des compromis entre précision et performance.",
-        "solverRK4": "Runge-Kutta de 4ème Ordre (RK4)",
-        "solverRK4Description": "Méthode classique à pas fixe avec bonne précision et stabilité. Meilleure pour la plupart des simulations.",
-        "solverAdaptiveRK45": "RK45 Adaptatif",
-        "solverAdaptiveRK45Description": "Méthode à taille de pas variable qui ajuste automatiquement la précision. Meilleure pour les exigences de haute précision.",
-        "solverAnalytical": "Analytique (Exact)",
-        "solverAnalyticalDescription": "Utilise des solutions mathématiques exactes. Parfaitement stable et gère les changements de paramètres en recalculant les conditions initiales.",
-        "renderer": "Rendu",
-        "rendererDescription": "Choisissez la méthode de rendu pour la visualisation des particules.",
-        "rendererCanvas": "Canvas",
-        "rendererCanvasDescription": "Rendu Canvas 2D standard. Bonne compatibilité.",
-        "rendererWebGL": "WebGL",
-        "rendererWebGLDescription": "Rendu accéléré par le matériel. Meilleures performances pour beaucoup de particules.",
-        "showModalControls": "Afficher les Contrôles de Forme Modale",
-        "showModalControlsDescription": "Afficher les contrôles pour visualiser les formes modales individuelles sur la plaque de Chladni."
-      }
-    },
-    "units": {
-      "hz": "Hz",
-      "hertzPattern": "{{value}} Hz",
-      "cmPattern": "{{value}} cm",
-      "kgPattern": "{{value}} kg",
-      "newtonPerMeterPattern": "{{value}} N/m",
-      "dampingUnitsPattern": "{{value}} N/(m/s)",
-      "cm": "cm"
-    },
-    "keyboardHelp": {
-      "simulationControls": "Contrôles de Simulation",
-      "playPause": "Lecture / Pause",
-      "adjustFrequency": "Ajuster la Fréquence",
-      "largeFrequencySteps": "Grands Pas de Fréquence",
-      "resetSimulation": "Réinitialiser la Simulation",
-      "stopFrequencySweep": "Arrêter le Balayage de Fréquence"
-    },
-    "presets": {
-      "lightAndBouncy": "Léger et Élastique",
-      "heavyAndSlow": "Lourd et Lent",
-      "underdamped": "Sous-amorti",
-      "criticallyDamped": "Amortissement Critique",
-      "overdamped": "Sur-amorti",
-      "resonanceDemo": "Démonstration de Résonance"
-    },
-    "common": {
-      "solverRK4": "Runge-Kutta de 4ème Ordre",
-      "solverAdaptiveRK45": "RK45 Adaptatif",
-      "solverAnalytical": "Analytique (Exact)"
-    },
-    "chladni": {
-      "material": "Matériau",
-      "copper": "Cuivre",
-      "aluminum": "Aluminium",
-      "zinc": "Zinc",
-      "stainlessSteel": "Acier Inoxydable",
-      "frequency": "Fréquence",
-      "grains": "Grains",
-      "grains1000": "1 000",
-      "grains5000": "5 000",
-      "grains10000": "10 000",
-      "grains25000": "25 000",
-      "replenish": "Renouveler",
-      "resonanceCurve": "Courbe de Résonance",
-      "ruler": "Règle",
-      "grid": "Grille",
-      "colormap": "Déplacement",
-      "modalShape": "Forme Modale",
-      "modeM": "m :",
-      "modeN": "n :",
-      "boundaryMode": "Limite",
-      "boundaryClamp": "Limiter",
-      "boundaryRemove": "Supprimer"
-    }
+  "title": "Résonance",
+  "screens": {
+    "singleOscillator": "Oscillateur Unique",
+    "multipleOscillators": "Oscillateurs Multiples",
+    "phaseAnalysis": "Analyse de Phase",
+    "chladniPatterns": "Motifs de Chladni"
+  },
+  "controls": {
+    "velocitySymbol": "v",
+    "accelerationSymbol": "a",
+    "appliedForceSymbol": "F",
+    "resonatorConfig": "Configuration",
+    "sameMass": "Même Masse",
+    "sameSpringConstant": "Même Constante de Ressort",
+    "mixed": "Mixte",
+    "sameFrequency": "Même Fréquence",
+    "custom": "Personnalisé",
+    "frequency": "Fréquence",
+    "amplitude": "Amplitude",
+    "resonators": "Résonateurs",
+    "resonator": "Résonateur",
+    "massSimple": "Masse",
+    "springConstantSimple": "Constante du Ressort",
+    "damping": "Amortissement",
+    "gravity": "Gravité",
+    "ruler": "Règle",
+    "trace": "Tracé",
+    "frequencyEquals": "fréquence =",
+    "slow": "Lent",
+    "normal": "Normal",
+    "velocity": "Vitesse",
+    "acceleration": "Accélération",
+    "appliedForce": "Force Appliquée",
+    "position": "Position",
+    "time": "Temps",
+    "kineticEnergy": "Énergie Cinétique",
+    "springPotentialEnergy": "Énergie Potentielle du Ressort",
+    "gravitationalPotentialEnergy": "EP Gravitationnelle",
+    "totalPotentialEnergy": "Énergie Potentielle Totale",
+    "totalEnergy": "Énergie Mécanique Totale",
+    "springForce": "Force du Ressort",
+    "dampingForce": "Force d'Amortissement",
+    "netForce": "Force Nette",
+    "driverPosition": "Position de l'Excitateur",
+    "frequencyRatio": "Rapport de Fréquence (ω/ω₀)",
+    "amplitudeRatio": "Facteur d'Amplification",
+    "phase": "Phase",
+    "driverEnergy": "Énergie du Moteur",
+    "thermalEnergy": "Énergie Thermique",
+    "rmsDisplacement": "Déplacement RMS",
+    "rmsVelocity": "Vitesse RMS",
+    "graph": "Graphique",
+    "graphVs": "vs",
+    "graphTitleOpen": "(",
+    "graphTitleClose": ")"
+  },
+  "units": {
+    "hz": "Hz",
+    "hertzPattern": "{{value}} Hz",
+    "cmPattern": "{{value}} cm",
+    "kgPattern": "{{value}} kg",
+    "newtonPerMeterPattern": "{{value}} N/m",
+    "dampingUnitsPattern": "{{value}} N/(m/s)",
+    "cm": "cm"
+  },
+  "keyboardHelp": {
+    "simulationControls": "Contrôles de Simulation",
+    "playPause": "Lecture / Pause",
+    "adjustFrequency": "Ajuster la Fréquence",
+    "largeFrequencySteps": "Grands Pas de Fréquence",
+    "resetSimulation": "Réinitialiser la Simulation",
+    "stopFrequencySweep": "Arrêter le Balayage de Fréquence"
+  },
+  "presets": {
+    "lightAndBouncy": "Léger et Élastique",
+    "heavyAndSlow": "Lourd et Lent",
+    "underdamped": "Sous-amorti",
+    "criticallyDamped": "Amortissement Critique",
+    "overdamped": "Sur-amorti",
+    "resonanceDemo": "Démonstration de Résonance"
+  },
+  "common": {
+    "solverRK4": "Runge-Kutta de 4ème Ordre",
+    "solverAdaptiveRK45": "RK45 Adaptatif",
+    "solverAnalytical": "Analytique (Exact)"
+  },
+  "chladni": {
+    "material": "Matériau",
+    "copper": "Cuivre",
+    "aluminum": "Aluminium",
+    "zinc": "Zinc",
+    "stainlessSteel": "Acier Inoxydable",
+    "frequency": "Fréquence",
+    "grains": "Grains",
+    "grains1000": "1 000",
+    "grains5000": "5 000",
+    "grains10000": "10 000",
+    "grains25000": "25 000",
+    "replenish": "Renouveler",
+    "resonanceCurve": "Courbe de Résonance",
+    "ruler": "Règle",
+    "grid": "Grille",
+    "colormap": "Déplacement",
+    "modalShape": "Forme Modale",
+    "modeM": "m :",
+    "modeN": "n :",
+    "boundaryMode": "Limite",
+    "boundaryClamp": "Limiter",
+    "boundaryRemove": "Supprimer"
   },
   "a11y": {
-    "alerts": {
-      "driverOn": "Excitateur activé, la plaque oscille.",
-      "driverOff": "Excitateur désactivé.",
-      "simulationPlaying": "Simulation en cours",
-      "simulationPaused": "Simulation en pause",
-      "gravityOn": "Gravité activée",
-      "gravityOff": "Gravité désactivée",
-      "resonatorCount": "{{count}} résonateurs",
-      "rulerShown": "Règle affichée",
-      "rulerHidden": "Règle masquée",
-      "gridShown": "Grille affichée",
-      "gridHidden": "Grille masquée",
-      "traceStarted": "Enregistrement du tracé démarré",
-      "traceStopped": "Enregistrement du tracé arrêté"
+    "singleOscillator": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre un ou plusieurs résonateurs masse-ressort entraînés par une plaque oscillante, avec des outils optionnels de tracé, de grille et de règle pour mesurer leur mouvement.",
+        "controlArea": "Les commandes activent ou désactivent l'excitateur et règlent sa fréquence et son amplitude, configurent les résonateurs, balayent les fréquences, et lisent, mettent en pause ou changent la vitesse de la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
+        "interactionHint": "Activez l'excitateur et ajustez sa fréquence pour trouver la résonance de chaque oscillateur."
+      },
+      "currentDetails": "La fréquence de l'excitateur est de {{frequency}} hertz, entraînant {{count}} résonateur(s). La lecture est {{state}}."
     },
-    "measurementLinePattern": "Ligne de Mesure {{number}}",
-    "screenSummary": {
-      "playArea": "La zone de jeu montre un ou plusieurs résonateurs masse-ressort entraînés par une plaque oscillante, avec des outils optionnels de tracé, de grille et de règle pour mesurer leur mouvement.",
-      "controlArea": "Les commandes activent ou désactivent l'excitateur et règlent sa fréquence et son amplitude, configurent les résonateurs, balayent les fréquences, et lisent, mettent en pause ou changent la vitesse de la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
-      "interactionHint": "Activez l'excitateur et ajustez sa fréquence pour trouver la résonance de chaque oscillateur."
+    "multipleOscillators": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre un ou plusieurs résonateurs masse-ressort entraînés par une plaque oscillante, avec des outils optionnels de tracé, de grille et de règle pour mesurer leur mouvement.",
+        "controlArea": "Les commandes activent ou désactivent l'excitateur et règlent sa fréquence et son amplitude, configurent les résonateurs, balayent les fréquences, et lisent, mettent en pause ou changent la vitesse de la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
+        "interactionHint": "Activez l'excitateur et ajustez sa fréquence pour trouver la résonance de chaque oscillateur."
+      },
+      "currentDetails": "La fréquence de l'excitateur est de {{frequency}} hertz, entraînant {{count}} résonateur(s). La lecture est {{state}}."
     },
-    "currentDetails": "La fréquence de l'excitateur est de {{frequency}} hertz, entraînant {{count}} résonateur(s). La lecture est {{state}}.",
-    "playingLabel": "en cours",
-    "pausedLabel": "en pause",
-    "chladni": {
+    "phaseAnalysis": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre un ou plusieurs résonateurs masse-ressort entraînés par une plaque oscillante, avec des outils optionnels de tracé, de grille et de règle pour mesurer leur mouvement.",
+        "controlArea": "Les commandes activent ou désactivent l'excitateur et règlent sa fréquence et son amplitude, configurent les résonateurs, balayent les fréquences, et lisent, mettent en pause ou changent la vitesse de la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
+        "interactionHint": "Activez l'excitateur et ajustez sa fréquence pour trouver la résonance de chaque oscillateur."
+      },
+      "currentDetails": "La fréquence de l'excitateur est de {{frequency}} hertz, entraînant {{count}} résonateur(s). La lecture est {{state}}."
+    },
+    "chladniPatterns": {
       "screenSummary": {
         "playArea": "La zone de jeu montre une plaque vibrante qui forme des figures de Chladni, avec des grains se rassemblant le long des lignes nodales où la plaque est immobile. Une grille et une règle aident à mesurer la figure.",
         "controlArea": "Les commandes règlent le matériau de la plaque et la fréquence d'excitation, déplacent le point d'excitation, choisissent le nombre de grains, et lisent, mettent en pause ou changent la vitesse de la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
@@ -214,59 +192,99 @@
         "showColormapDescription": "Basculer la visibilité de la carte de couleurs de déplacement"
       }
     },
-    "controls": {
-      "driverControl": {
-        "label": "Boîte de Contrôle du Conducteur",
-        "description": "Contrôles pour la plaque conductrice oscillante qui alimente les résonateurs",
-        "powerToggleLabel": "Interrupteur d'Alimentation",
-        "powerToggleDescription": "Active ou désactive la force de conduite",
-        "frequencySliderLabel": "Fréquence de Conduite",
-        "frequencySliderDescription": "Ajuste la fréquence de la plaque conductrice oscillante",
-        "amplitudeSliderLabel": "Amplitude de Conduite",
-        "amplitudeSliderDescription": "Ajuste l'amplitude de la plaque conductrice oscillante",
-        "sweepButtonLabel": "Balayage de Fréquence",
-        "sweepButtonDescription": "Balaye automatiquement la plage de fréquence du minimum au maximum"
+    "common": {
+      "alerts": {
+        "driverOn": "Excitateur activé, la plaque oscille.",
+        "driverOff": "Excitateur désactivé.",
+        "simulationPlaying": "Simulation en cours",
+        "simulationPaused": "Simulation en pause",
+        "gravityOn": "Gravité activée",
+        "gravityOff": "Gravité désactivée",
+        "resonatorCount": "{{count}} résonateurs",
+        "rulerShown": "Règle affichée",
+        "rulerHidden": "Règle masquée",
+        "gridShown": "Grille affichée",
+        "gridHidden": "Grille masquée",
+        "traceStarted": "Enregistrement du tracé démarré",
+        "traceStopped": "Enregistrement du tracé arrêté"
       },
-      "playbackControl": {
-        "label": "Contrôles de Lecture",
-        "description": "Contrôles pour la vitesse de lecture et lecture/pause",
-        "speedControlLabel": "Vitesse de Simulation",
-        "speedControlDescription": "Choisissez entre vitesse de simulation lente et normale"
-      },
-      "resonatorPanel": {
-        "label": "Panneau de Contrôle du Résonateur",
-        "description": "Contrôles pour configurer les résonateurs incluant masse, constante de ressort et amortissement",
-        "resonatorCountLabel": "Nombre de Résonateurs",
-        "resonatorCountDescription": "Ajuste combien de résonateurs sont affichés",
-        "configLabel": "Configuration du Résonateur",
-        "configDescription": "Choisissez comment plusieurs résonateurs sont configurés",
-        "resonatorSelectorLabel": "Sélecteur de Résonateur",
-        "resonatorSelectorDescription": "Sélectionnez quel résonateur ajuster",
-        "massControlLabel": "Contrôle de Masse",
-        "massControlDescription": "Ajuste la masse du résonateur sélectionné",
-        "springConstantControlLabel": "Contrôle de Constante de Ressort",
-        "springConstantControlDescription": "Ajuste la rigidité du ressort du résonateur sélectionné",
-        "dampingControlLabel": "Contrôle d'Amortissement",
-        "dampingControlDescription": "Ajuste le coefficient d'amortissement pour tous les résonateurs",
-        "gravityToggleLabel": "Interrupteur de Gravité",
-        "gravityToggleDescription": "Active ou désactive la gravité dans la simulation",
-        "rulerCheckboxLabel": "Visibilité de la Règle",
-        "rulerCheckboxDescription": "Affiche ou masque la règle de mesure",
-        "gridCheckboxLabel": "Grille",
-        "gridCheckboxDescription": "Basculer la visibilité de la grille",
-        "traceCheckboxLabel": "Tracé",
-        "traceCheckboxDescription": "Basculer le mode tracé pour enregistrer le mouvement de la masse",
-        "presetLabel": "Préréglage de l’oscillateur"
-      },
-      "resonator": {
-        "springLabel": "Ressort {{number}}",
-        "springDescription": "Ressort élastique connectant la masse {{number}} à la plaque conductrice",
-        "massLabel": "Masse {{number}}",
-        "massDescription": "Masse déplaçable sur le résonateur {{number}}. Utilisez les touches fléchées pour déplacer verticalement."
-      },
-      "rulerAccessibleName": "Règle",
-      "horizontalAxis": "Axe horizontal",
-      "verticalAxis": "Axe vertical"
+      "measurementLinePattern": "Ligne de Mesure {{number}}",
+      "playingLabel": "en cours",
+      "pausedLabel": "en pause",
+      "controls": {
+        "driverControl": {
+          "label": "Boîte de Contrôle du Conducteur",
+          "description": "Contrôles pour la plaque conductrice oscillante qui alimente les résonateurs",
+          "powerToggleLabel": "Interrupteur d'Alimentation",
+          "powerToggleDescription": "Active ou désactive la force de conduite",
+          "frequencySliderLabel": "Fréquence de Conduite",
+          "frequencySliderDescription": "Ajuste la fréquence de la plaque conductrice oscillante",
+          "amplitudeSliderLabel": "Amplitude de Conduite",
+          "amplitudeSliderDescription": "Ajuste l'amplitude de la plaque conductrice oscillante",
+          "sweepButtonLabel": "Balayage de Fréquence",
+          "sweepButtonDescription": "Balaye automatiquement la plage de fréquence du minimum au maximum"
+        },
+        "playbackControl": {
+          "label": "Contrôles de Lecture",
+          "description": "Contrôles pour la vitesse de lecture et lecture/pause",
+          "speedControlLabel": "Vitesse de Simulation",
+          "speedControlDescription": "Choisissez entre vitesse de simulation lente et normale"
+        },
+        "resonatorPanel": {
+          "label": "Panneau de Contrôle du Résonateur",
+          "description": "Contrôles pour configurer les résonateurs incluant masse, constante de ressort et amortissement",
+          "resonatorCountLabel": "Nombre de Résonateurs",
+          "resonatorCountDescription": "Ajuste combien de résonateurs sont affichés",
+          "configLabel": "Configuration du Résonateur",
+          "configDescription": "Choisissez comment plusieurs résonateurs sont configurés",
+          "resonatorSelectorLabel": "Sélecteur de Résonateur",
+          "resonatorSelectorDescription": "Sélectionnez quel résonateur ajuster",
+          "massControlLabel": "Contrôle de Masse",
+          "massControlDescription": "Ajuste la masse du résonateur sélectionné",
+          "springConstantControlLabel": "Contrôle de Constante de Ressort",
+          "springConstantControlDescription": "Ajuste la rigidité du ressort du résonateur sélectionné",
+          "dampingControlLabel": "Contrôle d'Amortissement",
+          "dampingControlDescription": "Ajuste le coefficient d'amortissement pour tous les résonateurs",
+          "gravityToggleLabel": "Interrupteur de Gravité",
+          "gravityToggleDescription": "Active ou désactive la gravité dans la simulation",
+          "rulerCheckboxLabel": "Visibilité de la Règle",
+          "rulerCheckboxDescription": "Affiche ou masque la règle de mesure",
+          "gridCheckboxLabel": "Grille",
+          "gridCheckboxDescription": "Basculer la visibilité de la grille",
+          "traceCheckboxLabel": "Tracé",
+          "traceCheckboxDescription": "Basculer le mode tracé pour enregistrer le mouvement de la masse",
+          "presetLabel": "Préréglage de l’oscillateur"
+        },
+        "resonator": {
+          "springLabel": "Ressort {{number}}",
+          "springDescription": "Ressort élastique connectant la masse {{number}} à la plaque conductrice",
+          "massLabel": "Masse {{number}}",
+          "massDescription": "Masse déplaçable sur le résonateur {{number}}. Utilisez les touches fléchées pour déplacer verticalement."
+        },
+        "rulerAccessibleName": "Règle",
+        "horizontalAxis": "Axe horizontal",
+        "verticalAxis": "Axe vertical"
+      }
+    }
+  },
+  "preferences": {
+    "simulation": {
+      "solverMethod": "Méthode de Résolution",
+      "solverDescription": "Choisissez la méthode numérique utilisée pour résoudre les équations différentielles. Différentes méthodes offrent des compromis entre précision et performance.",
+      "solverRK4": "Runge-Kutta de 4ème Ordre (RK4)",
+      "solverRK4Description": "Méthode classique à pas fixe avec bonne précision et stabilité. Meilleure pour la plupart des simulations.",
+      "solverAdaptiveRK45": "RK45 Adaptatif",
+      "solverAdaptiveRK45Description": "Méthode à taille de pas variable qui ajuste automatiquement la précision. Meilleure pour les exigences de haute précision.",
+      "solverAnalytical": "Analytique (Exact)",
+      "solverAnalyticalDescription": "Utilise des solutions mathématiques exactes. Parfaitement stable et gère les changements de paramètres en recalculant les conditions initiales.",
+      "renderer": "Rendu",
+      "rendererDescription": "Choisissez la méthode de rendu pour la visualisation des particules.",
+      "rendererCanvas": "Canvas",
+      "rendererCanvasDescription": "Rendu Canvas 2D standard. Bonne compatibilité.",
+      "rendererWebGL": "WebGL",
+      "rendererWebGLDescription": "Rendu accéléré par le matériel. Meilleures performances pour beaucoup de particules.",
+      "showModalControls": "Afficher les Contrôles de Forme Modale",
+      "showModalControlsDescription": "Afficher les contrôles pour visualiser les formes modales individuelles sur la plaque de Chladni."
     }
   }
 }

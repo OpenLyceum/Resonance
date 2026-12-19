@@ -14,21 +14,22 @@ import ResonanceColors from "../../../ResonanceColors.js";
 import ResonanceConstants from "../../../ResonanceConstants.js";
 import type { ChladniModel } from "../../model/ChladniModel.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const unitStrings = StringManager.getInstance().getUnitStrings();
+const chladniStrings = StringManager.getInstance().getChladniStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 export class FrequencySection extends VBox {
   public constructor(model: ChladniModel) {
     // Create frequency slider
     const frequencyControl = NumberControlFactory.create({
-      titleProperty: resonanceStrings.chladni.frequencyStringProperty,
-      accessibleName: a11yStrings.chladni.controls.frequencyLabelStringProperty,
-      accessibleHelpText: a11yStrings.chladni.controls.frequencyDescriptionStringProperty,
+      titleProperty: chladniStrings.frequencyStringProperty,
+      accessibleName: a11yStrings.controls.frequencyLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.frequencyDescriptionStringProperty,
       numberProperty: model.frequencyProperty,
       range: model.frequencyRange,
       delta: 1,
       decimalPlaces: 0,
-      valuePattern: resonanceStrings.units.hertzPatternStringProperty,
+      valuePattern: unitStrings.hertzPatternStringProperty,
       trackFill: ResonanceColors.frequencyTrackProperty,
       trackWidth: 150,
     });
@@ -45,8 +46,8 @@ export class FrequencySection extends VBox {
       toggleSweep: () => {
         model.toggleSweep();
       },
-      accessibleName: a11yStrings.chladni.controls.sweepButtonLabelStringProperty,
-      accessibleHelpText: a11yStrings.chladni.controls.sweepButtonDescriptionStringProperty,
+      accessibleName: a11yStrings.controls.sweepButtonLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.sweepButtonDescriptionStringProperty,
     });
 
     super({

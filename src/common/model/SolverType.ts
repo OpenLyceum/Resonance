@@ -1,7 +1,8 @@
 import type { ReadOnlyProperty } from "scenerystack/axon";
 import { StringManager } from "../../i18n/StringManager.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const commonStrings = StringManager.getInstance().getCommonStrings();
+const preferenceStrings = StringManager.getInstance().getPreferences().simulation;
 
 /**
  * Available ODE solver types
@@ -20,9 +21,9 @@ export type SolverType = (typeof SolverType)[keyof typeof SolverType];
  * @internal Exported for unit tests; not part of the application API.
  */
 export const SolverTypeName: Record<SolverType, ReadOnlyProperty<string>> = {
-  [SolverType.RUNGE_KUTTA_4]: resonanceStrings.common.solverRK4StringProperty,
-  [SolverType.ADAPTIVE_RK45]: resonanceStrings.common.solverAdaptiveRK45StringProperty,
-  [SolverType.ANALYTICAL]: resonanceStrings.common.solverAnalyticalStringProperty,
+  [SolverType.RUNGE_KUTTA_4]: commonStrings.solverRK4StringProperty,
+  [SolverType.ADAPTIVE_RK45]: commonStrings.solverAdaptiveRK45StringProperty,
+  [SolverType.ANALYTICAL]: commonStrings.solverAnalyticalStringProperty,
 };
 
 /**
@@ -31,7 +32,7 @@ export const SolverTypeName: Record<SolverType, ReadOnlyProperty<string>> = {
  * @internal Exported for unit tests; not part of the application API.
  */
 export const SolverTypeDescription: Record<SolverType, ReadOnlyProperty<string>> = {
-  [SolverType.RUNGE_KUTTA_4]: resonanceStrings.preferences.simulation.solverRK4DescriptionStringProperty,
-  [SolverType.ADAPTIVE_RK45]: resonanceStrings.preferences.simulation.solverAdaptiveRK45DescriptionStringProperty,
-  [SolverType.ANALYTICAL]: resonanceStrings.preferences.simulation.solverAnalyticalDescriptionStringProperty,
+  [SolverType.RUNGE_KUTTA_4]: preferenceStrings.solverRK4DescriptionStringProperty,
+  [SolverType.ADAPTIVE_RK45]: preferenceStrings.solverAdaptiveRK45DescriptionStringProperty,
+  [SolverType.ANALYTICAL]: preferenceStrings.solverAnalyticalDescriptionStringProperty,
 };

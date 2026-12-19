@@ -29,7 +29,7 @@ import { ResonanceAnalysis } from "./ResonanceAnalysis.js";
 import { assertResonanceState, type ResonanceState } from "./ResonanceState.js";
 import type { SolverType } from "./SolverType.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const presetStrings = StringManager.getInstance().getPresetStrings();
 
 export class ResonanceModel extends BaseModel {
   // State variables
@@ -542,7 +542,7 @@ export type ResonancePreset = {
  * Get the localized name for a preset
  */
 export function getPresetName(preset: ResonancePreset): ReadOnlyProperty<string> {
-  return resonanceStrings.presets[`${preset.nameKey}StringProperty`];
+  return presetStrings[`${preset.nameKey}StringProperty`];
 }
 
 /**

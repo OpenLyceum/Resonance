@@ -1,162 +1,140 @@
 {
-  "resonance": {
-    "title": "Resonance",
-    "screens": {
-      "singleOscillator": "Single Oscillator",
-      "multipleOscillators": "Multiple Oscillators",
-      "phaseAnalysis": "Phase Analysis",
-      "chladniPatterns": "Chladni Patterns"
-    },
-    "controls": {
-      "velocitySymbol": "v",
-      "accelerationSymbol": "a",
-      "appliedForceSymbol": "F",
-      "resonatorConfig": "Configuration",
-      "sameMass": "Same Mass",
-      "sameSpringConstant": "Same Spring Constant",
-      "mixed": "Mixed",
-      "sameFrequency": "Same Frequency",
-      "custom": "Custom",
-      "frequency": "Frequency",
-      "amplitude": "Amplitude",
-      "resonators": "Resonators",
-      "resonator": "Resonator",
-      "massSimple": "Mass",
-      "springConstantSimple": "Spring Constant",
-      "damping": "Damping",
-      "gravity": "Gravity",
-      "ruler": "Ruler",
-      "trace": "Trace",
-      "frequencyEquals": "frequency =",
-      "slow": "Slow",
-      "normal": "Normal",
-      "velocity": "Velocity",
-      "acceleration": "Acceleration",
-      "appliedForce": "Applied Force",
-      "position": "Position",
-      "time": "Time",
-      "kineticEnergy": "Kinetic Energy",
-      "springPotentialEnergy": "Spring Potential Energy",
-      "gravitationalPotentialEnergy": "Gravitational PE",
-      "totalPotentialEnergy": "Total Potential Energy",
-      "totalEnergy": "Total Mechanical Energy",
-      "springForce": "Spring Force",
-      "dampingForce": "Damping Force",
-      "netForce": "Net Force",
-      "driverPosition": "Driver Position",
-      "frequencyRatio": "Frequency Ratio (ω/ω₀)",
-      "amplitudeRatio": "Magnification Factor",
-      "phase": "Phase",
-      "driverEnergy": "Driver Energy",
-      "thermalEnergy": "Thermal Energy",
-      "rmsDisplacement": "RMS Displacement",
-      "rmsVelocity": "RMS Velocity",
-      "graph": "Graph",
-      "graphVs": "vs",
-      "graphTitleOpen": "(",
-      "graphTitleClose": ")"
-    },
-    "preferences": {
-      "simulation": {
-        "solverMethod": "Solver Method",
-        "solverDescription": "Choose the numerical method used to solve the differential equations. Different methods offer trade-offs between accuracy and performance.",
-        "solverRK4": "Runge-Kutta 4th Order (RK4)",
-        "solverRK4Description": "Classic fixed-step method with good accuracy and stability. Best for most simulations.",
-        "solverAdaptiveRK45": "Adaptive RK45",
-        "solverAdaptiveRK45Description": "Variable step size method that automatically adjusts precision. Best for high accuracy requirements.",
-        "solverAnalytical": "Analytical (Exact)",
-        "solverAnalyticalDescription": "Uses exact mathematical solutions. Perfectly stable and handles parameter changes by recalculating initial conditions.",
-        "renderer": "Renderer",
-        "rendererDescription": "Choose the rendering method for particle visualization.",
-        "rendererCanvas": "Canvas",
-        "rendererCanvasDescription": "Standard 2D canvas rendering. Good compatibility.",
-        "rendererWebGL": "WebGL",
-        "rendererWebGLDescription": "Hardware-accelerated rendering. Better performance for many particles.",
-        "showModalControls": "Show Modal Shape Controls",
-        "showModalControlsDescription": "Show controls for visualizing individual mode shapes on the Chladni plate."
-      }
-    },
-    "units": {
-      "hz": "Hz",
-      "hertzPattern": "{{value}} Hz",
-      "cmPattern": "{{value}} cm",
-      "kgPattern": "{{value}} kg",
-      "newtonPerMeterPattern": "{{value}} N/m",
-      "dampingUnitsPattern": "{{value}} N/(m/s)",
-      "cm": "cm"
-    },
-    "keyboardHelp": {
-      "simulationControls": "Simulation Controls",
-      "playPause": "Play / Pause",
-      "adjustFrequency": "Adjust Frequency",
-      "largeFrequencySteps": "Large Frequency Steps",
-      "resetSimulation": "Reset Simulation",
-      "stopFrequencySweep": "Stop Frequency Sweep"
-    },
-    "presets": {
-      "lightAndBouncy": "Light and Bouncy",
-      "heavyAndSlow": "Heavy and Slow",
-      "underdamped": "Underdamped",
-      "criticallyDamped": "Critically Damped",
-      "overdamped": "Overdamped",
-      "resonanceDemo": "Resonance Demo"
-    },
-    "common": {
-      "solverRK4": "Runge-Kutta 4th Order",
-      "solverAdaptiveRK45": "Adaptive RK45",
-      "solverAnalytical": "Analytical (Exact)"
-    },
-    "chladni": {
-      "material": "Material",
-      "copper": "Copper",
-      "aluminum": "Aluminum",
-      "zinc": "Zinc",
-      "stainlessSteel": "Stainless Steel",
-      "frequency": "Frequency",
-      "grains": "Grains",
-      "grains1000": "1,000",
-      "grains5000": "5,000",
-      "grains10000": "10,000",
-      "grains25000": "25,000",
-      "replenish": "Replenish",
-      "resonanceCurve": "Resonance Curve",
-      "ruler": "Ruler",
-      "grid": "Grid",
-      "colormap": "Displacement",
-      "modalShape": "Modal Shape",
-      "modeM": "m:",
-      "modeN": "n:",
-      "boundaryMode": "Boundary",
-      "boundaryClamp": "Clamp",
-      "boundaryRemove": "Remove"
-    }
+  "title": "Resonance",
+  "screens": {
+    "singleOscillator": "Single Oscillator",
+    "multipleOscillators": "Multiple Oscillators",
+    "phaseAnalysis": "Phase Analysis",
+    "chladniPatterns": "Chladni Patterns"
+  },
+  "controls": {
+    "velocitySymbol": "v",
+    "accelerationSymbol": "a",
+    "appliedForceSymbol": "F",
+    "resonatorConfig": "Configuration",
+    "sameMass": "Same Mass",
+    "sameSpringConstant": "Same Spring Constant",
+    "mixed": "Mixed",
+    "sameFrequency": "Same Frequency",
+    "custom": "Custom",
+    "frequency": "Frequency",
+    "amplitude": "Amplitude",
+    "resonators": "Resonators",
+    "resonator": "Resonator",
+    "massSimple": "Mass",
+    "springConstantSimple": "Spring Constant",
+    "damping": "Damping",
+    "gravity": "Gravity",
+    "ruler": "Ruler",
+    "trace": "Trace",
+    "frequencyEquals": "frequency =",
+    "slow": "Slow",
+    "normal": "Normal",
+    "velocity": "Velocity",
+    "acceleration": "Acceleration",
+    "appliedForce": "Applied Force",
+    "position": "Position",
+    "time": "Time",
+    "kineticEnergy": "Kinetic Energy",
+    "springPotentialEnergy": "Spring Potential Energy",
+    "gravitationalPotentialEnergy": "Gravitational PE",
+    "totalPotentialEnergy": "Total Potential Energy",
+    "totalEnergy": "Total Mechanical Energy",
+    "springForce": "Spring Force",
+    "dampingForce": "Damping Force",
+    "netForce": "Net Force",
+    "driverPosition": "Driver Position",
+    "frequencyRatio": "Frequency Ratio (ω/ω₀)",
+    "amplitudeRatio": "Magnification Factor",
+    "phase": "Phase",
+    "driverEnergy": "Driver Energy",
+    "thermalEnergy": "Thermal Energy",
+    "rmsDisplacement": "RMS Displacement",
+    "rmsVelocity": "RMS Velocity",
+    "graph": "Graph",
+    "graphVs": "vs",
+    "graphTitleOpen": "(",
+    "graphTitleClose": ")"
+  },
+  "units": {
+    "hz": "Hz",
+    "hertzPattern": "{{value}} Hz",
+    "cmPattern": "{{value}} cm",
+    "kgPattern": "{{value}} kg",
+    "newtonPerMeterPattern": "{{value}} N/m",
+    "dampingUnitsPattern": "{{value}} N/(m/s)",
+    "cm": "cm"
+  },
+  "keyboardHelp": {
+    "simulationControls": "Simulation Controls",
+    "playPause": "Play / Pause",
+    "adjustFrequency": "Adjust Frequency",
+    "largeFrequencySteps": "Large Frequency Steps",
+    "resetSimulation": "Reset Simulation",
+    "stopFrequencySweep": "Stop Frequency Sweep"
+  },
+  "presets": {
+    "lightAndBouncy": "Light and Bouncy",
+    "heavyAndSlow": "Heavy and Slow",
+    "underdamped": "Underdamped",
+    "criticallyDamped": "Critically Damped",
+    "overdamped": "Overdamped",
+    "resonanceDemo": "Resonance Demo"
+  },
+  "common": {
+    "solverRK4": "Runge-Kutta 4th Order",
+    "solverAdaptiveRK45": "Adaptive RK45",
+    "solverAnalytical": "Analytical (Exact)"
+  },
+  "chladni": {
+    "material": "Material",
+    "copper": "Copper",
+    "aluminum": "Aluminum",
+    "zinc": "Zinc",
+    "stainlessSteel": "Stainless Steel",
+    "frequency": "Frequency",
+    "grains": "Grains",
+    "grains1000": "1,000",
+    "grains5000": "5,000",
+    "grains10000": "10,000",
+    "grains25000": "25,000",
+    "replenish": "Replenish",
+    "resonanceCurve": "Resonance Curve",
+    "ruler": "Ruler",
+    "grid": "Grid",
+    "colormap": "Displacement",
+    "modalShape": "Modal Shape",
+    "modeM": "m:",
+    "modeN": "n:",
+    "boundaryMode": "Boundary",
+    "boundaryClamp": "Clamp",
+    "boundaryRemove": "Remove"
   },
   "a11y": {
-    "alerts": {
-      "driverOn": "Driver turned on, oscillating the plate.",
-      "driverOff": "Driver turned off.",
-      "simulationPlaying": "Simulation playing",
-      "simulationPaused": "Simulation paused",
-      "gravityOn": "Gravity enabled",
-      "gravityOff": "Gravity disabled",
-      "resonatorCount": "{{count}} resonators",
-      "rulerShown": "Ruler shown",
-      "rulerHidden": "Ruler hidden",
-      "gridShown": "Grid shown",
-      "gridHidden": "Grid hidden",
-      "traceStarted": "Trace recording started",
-      "traceStopped": "Trace recording stopped"
+    "singleOscillator": {
+      "screenSummary": {
+        "playArea": "The play area shows one or more mass-and-spring resonators driven by an oscillating plate, with optional trace, grid, and ruler tools to measure their motion.",
+        "controlArea": "The controls turn the driver on or off and set its frequency and amplitude, configure the resonators, sweep through frequencies, and play, pause, or change the simulation speed. A Reset All button returns the simulation to its starting state.",
+        "interactionHint": "Turn on the driver and adjust its frequency to find the resonance of each oscillator."
+      },
+      "currentDetails": "The driver frequency is {{frequency}} hertz, driving {{count}} resonator(s). Playback is {{state}}."
     },
-    "measurementLinePattern": "Measurement Line {{number}}",
-    "screenSummary": {
-      "playArea": "The play area shows one or more mass-and-spring resonators driven by an oscillating plate, with optional trace, grid, and ruler tools to measure their motion.",
-      "controlArea": "The controls turn the driver on or off and set its frequency and amplitude, configure the resonators, sweep through frequencies, and play, pause, or change the simulation speed. A Reset All button returns the simulation to its starting state.",
-      "interactionHint": "Turn on the driver and adjust its frequency to find the resonance of each oscillator."
+    "multipleOscillators": {
+      "screenSummary": {
+        "playArea": "The play area shows one or more mass-and-spring resonators driven by an oscillating plate, with optional trace, grid, and ruler tools to measure their motion.",
+        "controlArea": "The controls turn the driver on or off and set its frequency and amplitude, configure the resonators, sweep through frequencies, and play, pause, or change the simulation speed. A Reset All button returns the simulation to its starting state.",
+        "interactionHint": "Turn on the driver and adjust its frequency to find the resonance of each oscillator."
+      },
+      "currentDetails": "The driver frequency is {{frequency}} hertz, driving {{count}} resonator(s). Playback is {{state}}."
     },
-    "currentDetails": "The driver frequency is {{frequency}} hertz, driving {{count}} resonator(s). Playback is {{state}}.",
-    "playingLabel": "playing",
-    "pausedLabel": "paused",
-    "chladni": {
+    "phaseAnalysis": {
+      "screenSummary": {
+        "playArea": "The play area shows one or more mass-and-spring resonators driven by an oscillating plate, with optional trace, grid, and ruler tools to measure their motion.",
+        "controlArea": "The controls turn the driver on or off and set its frequency and amplitude, configure the resonators, sweep through frequencies, and play, pause, or change the simulation speed. A Reset All button returns the simulation to its starting state.",
+        "interactionHint": "Turn on the driver and adjust its frequency to find the resonance of each oscillator."
+      },
+      "currentDetails": "The driver frequency is {{frequency}} hertz, driving {{count}} resonator(s). Playback is {{state}}."
+    },
+    "chladniPatterns": {
       "screenSummary": {
         "playArea": "The play area shows a vibrating plate that forms Chladni patterns, with grains gathering along the nodal lines where the plate is still. A grid and ruler help measure the pattern.",
         "controlArea": "The controls set the plate material and driving frequency, move the excitation point, choose the number of grains, and play, pause, or change the simulation speed. A Reset All button returns the simulation to its starting state.",
@@ -214,59 +192,99 @@
         "showColormapDescription": "Toggle visibility of the displacement colormap"
       }
     },
-    "controls": {
-      "driverControl": {
-        "label": "Driver Control Box",
-        "description": "Controls for the oscillating driver plate that powers the resonators",
-        "powerToggleLabel": "Power Switch",
-        "powerToggleDescription": "Toggles the driving force on or off",
-        "frequencySliderLabel": "Driving Frequency",
-        "frequencySliderDescription": "Adjusts the frequency of the oscillating driver plate",
-        "amplitudeSliderLabel": "Driving Amplitude",
-        "amplitudeSliderDescription": "Adjusts the amplitude of the oscillating driver plate",
-        "sweepButtonLabel": "Frequency Sweep",
-        "sweepButtonDescription": "Automatically sweeps through the frequency range from minimum to maximum"
+    "common": {
+      "alerts": {
+        "driverOn": "Driver turned on, oscillating the plate.",
+        "driverOff": "Driver turned off.",
+        "simulationPlaying": "Simulation playing",
+        "simulationPaused": "Simulation paused",
+        "gravityOn": "Gravity enabled",
+        "gravityOff": "Gravity disabled",
+        "resonatorCount": "{{count}} resonators",
+        "rulerShown": "Ruler shown",
+        "rulerHidden": "Ruler hidden",
+        "gridShown": "Grid shown",
+        "gridHidden": "Grid hidden",
+        "traceStarted": "Trace recording started",
+        "traceStopped": "Trace recording stopped"
       },
-      "playbackControl": {
-        "label": "Playback Controls",
-        "description": "Controls for simulation playback speed and play/pause",
-        "speedControlLabel": "Simulation Speed",
-        "speedControlDescription": "Choose between slow and normal simulation speed"
-      },
-      "resonatorPanel": {
-        "label": "Resonator Control Panel",
-        "description": "Controls for configuring resonators including mass, spring constant, and damping",
-        "resonatorCountLabel": "Number of Resonators",
-        "resonatorCountDescription": "Adjusts how many resonators are shown",
-        "configLabel": "Resonator Configuration",
-        "configDescription": "Choose how multiple resonators are configured",
-        "resonatorSelectorLabel": "Resonator Selector",
-        "resonatorSelectorDescription": "Select which resonator to adjust",
-        "massControlLabel": "Mass Control",
-        "massControlDescription": "Adjusts the mass of the selected resonator",
-        "springConstantControlLabel": "Spring Constant Control",
-        "springConstantControlDescription": "Adjusts the spring stiffness of the selected resonator",
-        "dampingControlLabel": "Damping Control",
-        "dampingControlDescription": "Adjusts the damping coefficient for all resonators",
-        "gravityToggleLabel": "Gravity Toggle",
-        "gravityToggleDescription": "Turns gravity on or off for the simulation",
-        "rulerCheckboxLabel": "Ruler Visibility",
-        "rulerCheckboxDescription": "Shows or hides the measurement ruler",
-        "gridCheckboxLabel": "Grid",
-        "gridCheckboxDescription": "Toggle grid visibility",
-        "traceCheckboxLabel": "Trace",
-        "traceCheckboxDescription": "Toggle trace mode to record mass motion over time",
-        "presetLabel": "Oscillator preset"
-      },
-      "resonator": {
-        "springLabel": "Spring {{number}}",
-        "springDescription": "Elastic spring connecting mass {{number}} to the driver plate",
-        "massLabel": "Mass {{number}}",
-        "massDescription": "Draggable mass on resonator {{number}}. Use arrow keys to move vertically."
-      },
-      "rulerAccessibleName": "Ruler",
-      "horizontalAxis": "Horizontal axis",
-      "verticalAxis": "Vertical axis"
+      "measurementLinePattern": "Measurement Line {{number}}",
+      "playingLabel": "playing",
+      "pausedLabel": "paused",
+      "controls": {
+        "driverControl": {
+          "label": "Driver Control Box",
+          "description": "Controls for the oscillating driver plate that powers the resonators",
+          "powerToggleLabel": "Power Switch",
+          "powerToggleDescription": "Toggles the driving force on or off",
+          "frequencySliderLabel": "Driving Frequency",
+          "frequencySliderDescription": "Adjusts the frequency of the oscillating driver plate",
+          "amplitudeSliderLabel": "Driving Amplitude",
+          "amplitudeSliderDescription": "Adjusts the amplitude of the oscillating driver plate",
+          "sweepButtonLabel": "Frequency Sweep",
+          "sweepButtonDescription": "Automatically sweeps through the frequency range from minimum to maximum"
+        },
+        "playbackControl": {
+          "label": "Playback Controls",
+          "description": "Controls for simulation playback speed and play/pause",
+          "speedControlLabel": "Simulation Speed",
+          "speedControlDescription": "Choose between slow and normal simulation speed"
+        },
+        "resonatorPanel": {
+          "label": "Resonator Control Panel",
+          "description": "Controls for configuring resonators including mass, spring constant, and damping",
+          "resonatorCountLabel": "Number of Resonators",
+          "resonatorCountDescription": "Adjusts how many resonators are shown",
+          "configLabel": "Resonator Configuration",
+          "configDescription": "Choose how multiple resonators are configured",
+          "resonatorSelectorLabel": "Resonator Selector",
+          "resonatorSelectorDescription": "Select which resonator to adjust",
+          "massControlLabel": "Mass Control",
+          "massControlDescription": "Adjusts the mass of the selected resonator",
+          "springConstantControlLabel": "Spring Constant Control",
+          "springConstantControlDescription": "Adjusts the spring stiffness of the selected resonator",
+          "dampingControlLabel": "Damping Control",
+          "dampingControlDescription": "Adjusts the damping coefficient for all resonators",
+          "gravityToggleLabel": "Gravity Toggle",
+          "gravityToggleDescription": "Turns gravity on or off for the simulation",
+          "rulerCheckboxLabel": "Ruler Visibility",
+          "rulerCheckboxDescription": "Shows or hides the measurement ruler",
+          "gridCheckboxLabel": "Grid",
+          "gridCheckboxDescription": "Toggle grid visibility",
+          "traceCheckboxLabel": "Trace",
+          "traceCheckboxDescription": "Toggle trace mode to record mass motion over time",
+          "presetLabel": "Oscillator preset"
+        },
+        "resonator": {
+          "springLabel": "Spring {{number}}",
+          "springDescription": "Elastic spring connecting mass {{number}} to the driver plate",
+          "massLabel": "Mass {{number}}",
+          "massDescription": "Draggable mass on resonator {{number}}. Use arrow keys to move vertically."
+        },
+        "rulerAccessibleName": "Ruler",
+        "horizontalAxis": "Horizontal axis",
+        "verticalAxis": "Vertical axis"
+      }
+    }
+  },
+  "preferences": {
+    "simulation": {
+      "solverMethod": "Solver Method",
+      "solverDescription": "Choose the numerical method used to solve the differential equations. Different methods offer trade-offs between accuracy and performance.",
+      "solverRK4": "Runge-Kutta 4th Order (RK4)",
+      "solverRK4Description": "Classic fixed-step method with good accuracy and stability. Best for most simulations.",
+      "solverAdaptiveRK45": "Adaptive RK45",
+      "solverAdaptiveRK45Description": "Variable step size method that automatically adjusts precision. Best for high accuracy requirements.",
+      "solverAnalytical": "Analytical (Exact)",
+      "solverAnalyticalDescription": "Uses exact mathematical solutions. Perfectly stable and handles parameter changes by recalculating initial conditions.",
+      "renderer": "Renderer",
+      "rendererDescription": "Choose the rendering method for particle visualization.",
+      "rendererCanvas": "Canvas",
+      "rendererCanvasDescription": "Standard 2D canvas rendering. Good compatibility.",
+      "rendererWebGL": "WebGL",
+      "rendererWebGLDescription": "Hardware-accelerated rendering. Better performance for many particles.",
+      "showModalControls": "Show Modal Shape Controls",
+      "showModalControlsDescription": "Show controls for visualizing individual mode shapes on the Chladni plate."
     }
   }
 }

@@ -15,18 +15,18 @@ import { DerivedProperty } from "scenerystack/axon";
 import { toFixed } from "scenerystack/dot";
 import { StringUtils } from "scenerystack/phetcommon";
 import { ScreenSummaryContent } from "scenerystack/sim";
-import { StringManager } from "../../i18n/StringManager.js";
+import { type OscillatorA11yStrings, StringManager } from "../../i18n/StringManager.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
 
 export class OscillatorScreenSummaryContent extends ScreenSummaryContent {
-  public constructor(model: BaseOscillatorScreenModel) {
-    const a11y = StringManager.getInstance().getA11yStrings();
+  public constructor(model: BaseOscillatorScreenModel, a11y: OscillatorA11yStrings) {
+    const common = StringManager.getInstance().getA11yStrings().common;
 
     const currentDetailsProperty = new DerivedProperty(
       [
         a11y.currentDetailsStringProperty,
-        a11y.playingLabelStringProperty,
-        a11y.pausedLabelStringProperty,
+        common.playingLabelStringProperty,
+        common.pausedLabelStringProperty,
         model.resonanceModel.drivingFrequencyProperty,
         model.resonatorCountProperty,
         model.isPlayingProperty,

@@ -6,6 +6,7 @@
 
 import { NumberProperty, Property } from "scenerystack/axon";
 import { Bounds2, Range, toFixed } from "scenerystack/dot";
+import { StringUtils } from "scenerystack/phetcommon";
 import { AlignBox, HBox, Node, Text, VBox } from "scenerystack/scenery";
 import type { NumberControl } from "scenerystack/scenery-phet";
 import type { ComboBoxItem } from "scenerystack/sun";
@@ -21,8 +22,9 @@ import { ResonatorConfigMode } from "../model/ResonatorConfigMode.js";
 import type { ListenerTracker } from "../util/ListenerTracker.js";
 import { NumberControlFactory } from "./NumberControlFactory.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const controlStrings = StringManager.getInstance().getControlStrings();
+const unitStrings = StringManager.getInstance().getUnitStrings();
+const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 /**
  * The presets to show in the combo box for single oscillator mode.
@@ -72,7 +74,7 @@ export function createPresetControls(
     cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
   });
 
-  const presetLabel = new Text(resonanceStrings.controls.resonatorConfigStringProperty, {
+  const presetLabel = new Text(controlStrings.resonatorConfigStringProperty, {
     font: ResonanceConstants.LABEL_FONT,
     fill: ResonanceColors.textProperty,
   });
@@ -102,7 +104,7 @@ export function createPresetControls(
  */
 export function createResonatorCountControl(model: BaseOscillatorScreenModel): NumberControl {
   return NumberControlFactory.create({
-    titleProperty: resonanceStrings.controls.resonatorsStringProperty,
+    titleProperty: controlStrings.resonatorsStringProperty,
     accessibleName: a11yStrings.controls.resonatorPanel.resonatorCountLabelStringProperty,
     accessibleHelpText: a11yStrings.controls.resonatorPanel.resonatorCountDescriptionStringProperty,
     numberProperty: model.resonatorCountProperty,
@@ -136,7 +138,7 @@ export function createConfigurationControls(model: BaseOscillatorScreenModel): {
   configBox: VBox;
   comboBoxListParent: Node;
 } {
-  const configLabel = new Text(resonanceStrings.controls.resonatorConfigStringProperty, {
+  const configLabel = new Text(controlStrings.resonatorConfigStringProperty, {
     font: ResonanceConstants.LABEL_FONT,
     fill: ResonanceColors.textProperty,
   });
@@ -145,35 +147,35 @@ export function createConfigurationControls(model: BaseOscillatorScreenModel): {
     {
       value: ResonatorConfigMode.SAME_SPRING_CONSTANT,
       createNode: () =>
-        new Text(resonanceStrings.controls.sameSpringConstantStringProperty, {
+        new Text(controlStrings.sameSpringConstantStringProperty, {
           font: ResonanceConstants.CONTROL_FONT,
         }),
     },
     {
       value: ResonatorConfigMode.SAME_MASS,
       createNode: () =>
-        new Text(resonanceStrings.controls.sameMassStringProperty, {
+        new Text(controlStrings.sameMassStringProperty, {
           font: ResonanceConstants.CONTROL_FONT,
         }),
     },
     {
       value: ResonatorConfigMode.MIXED,
       createNode: () =>
-        new Text(resonanceStrings.controls.mixedStringProperty, {
+        new Text(controlStrings.mixedStringProperty, {
           font: ResonanceConstants.CONTROL_FONT,
         }),
     },
     {
       value: ResonatorConfigMode.SAME_FREQUENCY,
       createNode: () =>
-        new Text(resonanceStrings.controls.sameFrequencyStringProperty, {
+        new Text(controlStrings.sameFrequencyStringProperty, {
           font: ResonanceConstants.CONTROL_FONT,
         }),
     },
     {
       value: ResonatorConfigMode.CUSTOM,
       createNode: () =>
-        new Text(resonanceStrings.controls.customStringProperty, {
+        new Text(controlStrings.customStringProperty, {
           font: ResonanceConstants.CONTROL_FONT,
         }),
     },
@@ -233,7 +235,7 @@ export function createResonatorSelectionControls(
     voicingHintResponse: a11yStrings.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
   });
 
-  const resonatorLabel = new Text(resonanceStrings.controls.resonatorStringProperty, {
+  const resonatorLabel = new Text(controlStrings.resonatorStringProperty, {
     font: ResonanceConstants.TITLE_FONT,
     fill: ResonanceColors.textProperty,
   });
@@ -259,25 +261,25 @@ export function createMassSpringControls(model: BaseOscillatorScreenModel): {
   const displaySpringConstantProperty = new NumberProperty(model.resonanceModel.springConstantProperty.value);
 
   const massControl = NumberControlFactory.create({
-    titleProperty: resonanceStrings.controls.massSimpleStringProperty,
+    titleProperty: controlStrings.massSimpleStringProperty,
     accessibleName: a11yStrings.controls.resonatorPanel.massControlLabelStringProperty,
     accessibleHelpText: a11yStrings.controls.resonatorPanel.massControlDescriptionStringProperty,
     numberProperty: displayMassProperty,
     range: ResonanceConstants.MASS_RANGE,
     delta: 0.01,
     decimalPlaces: 2,
-    valuePattern: resonanceStrings.units.kgPatternStringProperty,
+    valuePattern: unitStrings.kgPatternStringProperty,
   });
 
   const springConstantControl = NumberControlFactory.create({
-    titleProperty: resonanceStrings.controls.springConstantSimpleStringProperty,
+    titleProperty: controlStrings.springConstantSimpleStringProperty,
     accessibleName: a11yStrings.controls.resonatorPanel.springConstantControlLabelStringProperty,
     accessibleHelpText: a11yStrings.controls.resonatorPanel.springConstantControlDescriptionStringProperty,
     numberProperty: displaySpringConstantProperty,
     range: ResonanceConstants.SPRING_CONSTANT_RANGE,
     delta: 1,
     decimalPlaces: 0,
-    valuePattern: resonanceStrings.units.newtonPerMeterPatternStringProperty,
+    valuePattern: unitStrings.newtonPerMeterPatternStringProperty,
   });
 
   return {
@@ -302,8 +304,8 @@ export function createNaturalFrequencyReadout(model: BaseOscillatorScreenModel):
 
   // Initialize with first resonator's frequency
   const freq = model.getResonatorModel(0).naturalFrequencyHzProperty.value;
-  const valueWithUnit = resonanceStrings.units.hertzPatternStringProperty.value.replace("{{value}}", toFixed(freq, 3));
-  naturalFrequencyText.string = `${resonanceStrings.controls.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
+  const valueWithUnit = StringUtils.fillIn(unitStrings.hertzPatternStringProperty, { value: toFixed(freq, 3) });
+  naturalFrequencyText.string = `${controlStrings.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
 
   const naturalFrequencyBox = new AlignBox(naturalFrequencyText, {
     alignBounds: new Bounds2(0, 0, ResonanceConstants.SEPARATOR_WIDTH, 0),
@@ -317,13 +319,13 @@ export function createNaturalFrequencyReadout(model: BaseOscillatorScreenModel):
  */
 export function createDampingControl(model: BaseOscillatorScreenModel): NumberControl {
   return NumberControlFactory.create({
-    titleProperty: resonanceStrings.controls.dampingStringProperty,
+    titleProperty: controlStrings.dampingStringProperty,
     accessibleName: a11yStrings.controls.resonatorPanel.dampingControlLabelStringProperty,
     accessibleHelpText: a11yStrings.controls.resonatorPanel.dampingControlDescriptionStringProperty,
     numberProperty: model.resonanceModel.dampingProperty,
     range: ResonanceConstants.DAMPING_RANGE,
     delta: 0.1,
     decimalPlaces: 1,
-    valuePattern: resonanceStrings.units.dampingUnitsPatternStringProperty,
+    valuePattern: unitStrings.dampingUnitsPatternStringProperty,
   });
 }

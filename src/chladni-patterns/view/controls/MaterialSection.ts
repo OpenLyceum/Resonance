@@ -14,13 +14,13 @@ import type { ChladniModel } from "../../model/ChladniModel.js";
 import { MATERIALS, type MaterialType } from "../../model/Material.js";
 import { getMaterialStringProperty } from "../MaterialStrings.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const chladniStrings = StringManager.getInstance().getChladniStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 export class MaterialSection extends VBox {
   public constructor(model: ChladniModel, comboBoxListParent: Node) {
     // Create label
-    const materialLabel = new Text(resonanceStrings.chladni.materialStringProperty, {
+    const materialLabel = new Text(chladniStrings.materialStringProperty, {
       font: ResonanceConstants.LABEL_FONT,
       fill: ResonanceColors.textProperty,
     });
@@ -41,8 +41,8 @@ export class MaterialSection extends VBox {
       yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
       cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
       // Accessibility
-      accessibleName: a11yStrings.chladni.controls.materialLabelStringProperty,
-      accessibleHelpText: a11yStrings.chladni.controls.materialDescriptionStringProperty,
+      accessibleName: a11yStrings.controls.materialLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.materialDescriptionStringProperty,
     });
 
     super({

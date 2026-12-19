@@ -9,7 +9,7 @@
 import { HotkeyData } from "scenerystack/scenery";
 import { StringManager } from "../../i18n/StringManager.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const keyboardHelpStrings = StringManager.getInstance().getKeyboardHelpStrings();
 
 const REPO_NAME = "resonance";
 
@@ -19,7 +19,7 @@ export const ChladniHotkeyData = {
     keys: ["space"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.playPauseStringProperty,
+    keyboardHelpDialogLabelStringProperty: keyboardHelpStrings.playPauseStringProperty,
   }),
 
   /** Left/Right step the frequency by 10 Hz, Up/Down by 100 Hz. */
@@ -27,7 +27,7 @@ export const ChladniHotkeyData = {
     keys: ["arrowLeft", "arrowRight", "arrowUp", "arrowDown"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.adjustFrequencyStringProperty,
+    keyboardHelpDialogLabelStringProperty: keyboardHelpStrings.adjustFrequencyStringProperty,
   }),
 
   /** Shift+Left/Right step the frequency by 100 Hz, Shift+Up/Down by 500 Hz. */
@@ -35,7 +35,7 @@ export const ChladniHotkeyData = {
     keys: ["shift+arrowLeft", "shift+arrowRight", "shift+arrowUp", "shift+arrowDown"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.largeFrequencyStepsStringProperty,
+    keyboardHelpDialogLabelStringProperty: keyboardHelpStrings.largeFrequencyStepsStringProperty,
   }),
 
   /** R resets the screen. */
@@ -43,7 +43,7 @@ export const ChladniHotkeyData = {
     keys: ["r"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.resetSimulationStringProperty,
+    keyboardHelpDialogLabelStringProperty: keyboardHelpStrings.resetSimulationStringProperty,
   }),
 
   /** Escape stops a running frequency sweep. */
@@ -51,6 +51,6 @@ export const ChladniHotkeyData = {
     keys: ["escape"],
     repoName: REPO_NAME,
     global: true,
-    keyboardHelpDialogLabelStringProperty: resonanceStrings.keyboardHelp.stopFrequencySweepStringProperty,
+    keyboardHelpDialogLabelStringProperty: keyboardHelpStrings.stopFrequencySweepStringProperty,
   }),
 } as const;

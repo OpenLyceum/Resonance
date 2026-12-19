@@ -16,7 +16,8 @@ import ResonanceColors from "../ResonanceColors.js";
 import { RendererType } from "./RendererType.js";
 import type { ResonancePreferencesModel } from "./ResonancePreferencesModel.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const screenNames = StringManager.getInstance().getScreenNames();
+const preferenceStrings = StringManager.getInstance().getPreferences().simulation;
 
 export class ResonancePreferencesNode extends VBox {
   public constructor(preferencesModel: ResonancePreferencesModel) {
@@ -36,7 +37,7 @@ export class ResonancePreferencesNode extends VBox {
    * solver method radio buttons.
    */
   private static createOscillatorSection(preferencesModel: ResonancePreferencesModel): VBox {
-    const header = new Text(resonanceStrings.screens.singleOscillatorStringProperty, {
+    const header = new Text(screenNames.singleOscillatorStringProperty, {
       font: new PhetFont({ size: 18, weight: "bold" }),
       fill: ResonanceColors.preferencesTextProperty,
     });
@@ -61,8 +62,8 @@ export class ResonancePreferencesNode extends VBox {
           value: SolverType.RUNGE_KUTTA_4,
           createNode: () =>
             ResonancePreferencesNode.createRadioButtonLabel(
-              resonanceStrings.preferences.simulation.solverRK4StringProperty,
-              resonanceStrings.preferences.simulation.solverRK4DescriptionStringProperty,
+              preferenceStrings.solverRK4StringProperty,
+              preferenceStrings.solverRK4DescriptionStringProperty,
             ),
           tandemName: "rk4RadioButton",
         },
@@ -70,8 +71,8 @@ export class ResonancePreferencesNode extends VBox {
           value: SolverType.ADAPTIVE_RK45,
           createNode: () =>
             ResonancePreferencesNode.createRadioButtonLabel(
-              resonanceStrings.preferences.simulation.solverAdaptiveRK45StringProperty,
-              resonanceStrings.preferences.simulation.solverAdaptiveRK45DescriptionStringProperty,
+              preferenceStrings.solverAdaptiveRK45StringProperty,
+              preferenceStrings.solverAdaptiveRK45DescriptionStringProperty,
             ),
           tandemName: "adaptiveRK45RadioButton",
         },
@@ -79,8 +80,8 @@ export class ResonancePreferencesNode extends VBox {
           value: SolverType.ANALYTICAL,
           createNode: () =>
             ResonancePreferencesNode.createRadioButtonLabel(
-              resonanceStrings.preferences.simulation.solverAnalyticalStringProperty,
-              resonanceStrings.preferences.simulation.solverAnalyticalDescriptionStringProperty,
+              preferenceStrings.solverAnalyticalStringProperty,
+              preferenceStrings.solverAnalyticalDescriptionStringProperty,
             ),
           tandemName: "analyticalRadioButton",
         },
@@ -88,7 +89,7 @@ export class ResonancePreferencesNode extends VBox {
       {
         spacing: 10,
         radioButtonOptions: { radius: 8 },
-        accessibleName: resonanceStrings.preferences.simulation.solverMethodStringProperty,
+        accessibleName: preferenceStrings.solverMethodStringProperty,
       },
     );
 
@@ -96,11 +97,11 @@ export class ResonancePreferencesNode extends VBox {
       align: "left",
       spacing: 8,
       children: [
-        new Text(resonanceStrings.preferences.simulation.solverMethodStringProperty, {
+        new Text(preferenceStrings.solverMethodStringProperty, {
           font: new PhetFont({ size: 14, weight: "bold" }),
           fill: ResonanceColors.preferencesTextProperty,
         }),
-        new Text(resonanceStrings.preferences.simulation.solverDescriptionStringProperty, {
+        new Text(preferenceStrings.solverDescriptionStringProperty, {
           font: new PhetFont(11),
           fill: ResonanceColors.preferencesTextSecondaryProperty,
           maxWidth: 550,
@@ -115,7 +116,7 @@ export class ResonancePreferencesNode extends VBox {
    * modal controls toggle and renderer selection.
    */
   private static createChladniSection(preferencesModel: ResonancePreferencesModel): VBox {
-    const header = new Text(resonanceStrings.screens.chladniPatternsStringProperty, {
+    const header = new Text(screenNames.chladniPatternsStringProperty, {
       font: new PhetFont({ size: 18, weight: "bold" }),
       fill: ResonanceColors.preferencesTextProperty,
     });
@@ -126,11 +127,11 @@ export class ResonancePreferencesNode extends VBox {
         align: "left",
         spacing: 2,
         children: [
-          new Text(resonanceStrings.preferences.simulation.showModalControlsStringProperty, {
+          new Text(preferenceStrings.showModalControlsStringProperty, {
             font: new PhetFont(14),
             fill: ResonanceColors.preferencesTextProperty,
           }),
-          new Text(resonanceStrings.preferences.simulation.showModalControlsDescriptionStringProperty, {
+          new Text(preferenceStrings.showModalControlsDescriptionStringProperty, {
             font: new PhetFont(11),
             fill: ResonanceColors.preferencesTextSecondaryProperty,
             maxWidth: 500,
@@ -164,8 +165,8 @@ export class ResonancePreferencesNode extends VBox {
           value: RendererType.CANVAS,
           createNode: () =>
             ResonancePreferencesNode.createRadioButtonLabel(
-              resonanceStrings.preferences.simulation.rendererCanvasStringProperty,
-              resonanceStrings.preferences.simulation.rendererCanvasDescriptionStringProperty,
+              preferenceStrings.rendererCanvasStringProperty,
+              preferenceStrings.rendererCanvasDescriptionStringProperty,
             ),
           tandemName: "canvasRadioButton",
         },
@@ -173,8 +174,8 @@ export class ResonancePreferencesNode extends VBox {
           value: RendererType.WEBGL,
           createNode: () =>
             ResonancePreferencesNode.createRadioButtonLabel(
-              resonanceStrings.preferences.simulation.rendererWebGLStringProperty,
-              resonanceStrings.preferences.simulation.rendererWebGLDescriptionStringProperty,
+              preferenceStrings.rendererWebGLStringProperty,
+              preferenceStrings.rendererWebGLDescriptionStringProperty,
             ),
           tandemName: "webglRadioButton",
         },
@@ -182,7 +183,7 @@ export class ResonancePreferencesNode extends VBox {
       {
         spacing: 10,
         radioButtonOptions: { radius: 8 },
-        accessibleName: resonanceStrings.preferences.simulation.rendererStringProperty,
+        accessibleName: preferenceStrings.rendererStringProperty,
       },
     );
 
@@ -190,11 +191,11 @@ export class ResonancePreferencesNode extends VBox {
       align: "left",
       spacing: 8,
       children: [
-        new Text(resonanceStrings.preferences.simulation.rendererStringProperty, {
+        new Text(preferenceStrings.rendererStringProperty, {
           font: new PhetFont({ size: 14, weight: "bold" }),
           fill: ResonanceColors.preferencesTextProperty,
         }),
-        new Text(resonanceStrings.preferences.simulation.rendererDescriptionStringProperty, {
+        new Text(preferenceStrings.rendererDescriptionStringProperty, {
           font: new PhetFont(11),
           fill: ResonanceColors.preferencesTextSecondaryProperty,
           maxWidth: 550,

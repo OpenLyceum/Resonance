@@ -24,14 +24,14 @@ import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceNamespace from "../../ResonanceNamespace.js";
 import { ChladniHotkeyData } from "./ChladniHotkeyData.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const keyboardHelpStrings = StringManager.getInstance().getKeyboardHelpStrings();
 
 /**
  * Screen-level shortcuts: play/pause, frequency stepping, reset, stop sweep.
  */
 class ChladniShortcutsKeyboardHelpSection extends KeyboardHelpSection {
   public constructor() {
-    super(resonanceStrings.keyboardHelp.simulationControlsStringProperty, [
+    super(keyboardHelpStrings.simulationControlsStringProperty, [
       KeyboardHelpSectionRow.fromHotkeyData(ChladniHotkeyData.PLAY_PAUSE),
 
       // The arrow bindings list eight strokes; summarize them with compact icons.

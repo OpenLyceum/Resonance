@@ -25,7 +25,7 @@ import { type ParametricSpringNode, ResetAllButton, RulerNode } from "scenerysta
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { Checkbox } from "scenerystack/sun";
 import { Utterance } from "scenerystack/utterance-queue";
-import { StringManager } from "../../i18n/StringManager.js";
+import { type OscillatorA11yStrings, StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
@@ -42,8 +42,9 @@ import { OscillatorResonatorNodeBuilder } from "./OscillatorResonatorNodeBuilder
 import { OscillatorScreenSummaryContent } from "./OscillatorScreenSummaryContent.js";
 import { OscillatorTraceNode } from "./OscillatorTraceNode.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const controlStrings = StringManager.getInstance().getControlStrings();
+const unitStrings = StringManager.getInstance().getUnitStrings();
+const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 // ===== Layout and grid constants =====
 const GRID_MAJOR_SPACING = 0.05; // 5 cm between major grid lines (model meters)
@@ -91,12 +92,16 @@ export class BaseOscillatorScreenView extends ScreenView {
   protected readonly traceDataModel: TraceDataModel;
   protected readonly traceNode: OscillatorTraceNode;
 
-  public constructor(model: BaseOscillatorScreenModel, providedOptions?: BaseOscillatorScreenViewOptions) {
+  public constructor(
+    model: BaseOscillatorScreenModel,
+    screenA11y: OscillatorA11yStrings,
+    providedOptions?: BaseOscillatorScreenViewOptions,
+  ) {
     // Register the accessible screen summary (Interactive Description). Shared by
     // the oscillator-based screens; current details are derived live from the model.
     const options = optionize<BaseOscillatorScreenViewOptions, EmptySelfOptions, ScreenViewOptions>()(
       {
-        screenSummaryContent: new OscillatorScreenSummaryContent(model),
+        screenSummaryContent: new OscillatorScreenSummaryContent(model, screenA11y),
       },
       providedOptions,
     );
@@ -428,7 +433,7 @@ export class BaseOscillatorScreenView extends ScreenView {
       ResonanceConstants.RULER_THICKNESS_VIEW,
       majorTickWidth,
       rulerLabels,
-      resonanceStrings.units.cmStringProperty.value,
+      unitStrings.cmStringProperty.value,
       {
         minorTicksPerMajorTick: ResonanceConstants.RULER_MINOR_TICKS_PER_MAJOR,
         insetsWidth: ResonanceConstants.RULER_INSETS_WIDTH,
@@ -751,7 +756,7 @@ export class BaseOscillatorScreenView extends ScreenView {
       graph.getGraphVisibleProperty().value = true;
     }
 
-    const checkboxLabel = new Text(resonanceStrings.controls.graphStringProperty, {
+    const checkboxLabel = new Text(controlStrings.graphStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       fill: ResonanceColors.textProperty,
     });

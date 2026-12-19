@@ -16,7 +16,7 @@ import { CanvasNode, type CanvasNodeOptions } from "scenerystack/scenery";
 import { StringManager } from "../../i18n/StringManager.js";
 import { ChladniOverlayNode } from "./ChladniOverlayNode.js";
 
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 /**
  * Type for the displacement function
@@ -209,9 +209,9 @@ export class DisplacementColormapNode extends ChladniOverlayNode {
     // PDOM accessibility
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = a11yStrings.chladni.displacementColormapLabelStringProperty;
-    this.ariaLabel = a11yStrings.chladni.displacementColormapLabelStringProperty;
-    this.descriptionContent = a11yStrings.chladni.displacementColormapDescriptionStringProperty;
+    this.accessibleName = a11yStrings.displacementColormapLabelStringProperty;
+    this.ariaLabel = a11yStrings.displacementColormapLabelStringProperty;
+    this.descriptionContent = a11yStrings.displacementColormapDescriptionStringProperty;
   }
 
   /**

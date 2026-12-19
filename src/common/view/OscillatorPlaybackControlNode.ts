@@ -17,8 +17,8 @@ import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const controlStrings = StringManager.getInstance().getControlStrings();
+const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 export class OscillatorPlaybackControlNode extends HBox {
   public constructor(model: BaseOscillatorScreenModel, layoutBounds: Bounds2) {
@@ -27,7 +27,7 @@ export class OscillatorPlaybackControlNode extends HBox {
       {
         value: TimeSpeed.SLOW,
         createNode: () =>
-          new Text(resonanceStrings.controls.slowStringProperty, {
+          new Text(controlStrings.slowStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
             fill: ResonanceColors.textProperty,
           }),
@@ -35,7 +35,7 @@ export class OscillatorPlaybackControlNode extends HBox {
       {
         value: TimeSpeed.NORMAL,
         createNode: () =>
-          new Text(resonanceStrings.controls.normalStringProperty, {
+          new Text(controlStrings.normalStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
             fill: ResonanceColors.textProperty,
           }),

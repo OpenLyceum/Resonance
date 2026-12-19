@@ -62,8 +62,9 @@ import { ModalShapeNode } from "./ModalShapeNode.js";
 import { ResonanceCurveNode } from "./ResonanceCurveNode.js";
 import { ResonanceSonification } from "./ResonanceSonification.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const controlStrings = StringManager.getInstance().getControlStrings();
+const chladniStrings = StringManager.getInstance().getChladniStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 // Base size for the Chladni plate visualization (pixels per meter of plate)
 const PIXELS_PER_METER = 1400;
@@ -194,7 +195,7 @@ export class ChladniScreenView extends ScreenView {
     this.addChild(this.controlPanel.comboBoxListParent);
 
     // Create the resonance curve display
-    const curveLabel = new Text(resonanceStrings.chladni.resonanceCurveStringProperty, {
+    const curveLabel = new Text(chladniStrings.resonanceCurveStringProperty, {
       font: ResonanceConstants.LABEL_FONT,
       fill: ResonanceColors.textProperty,
     });
@@ -295,15 +296,13 @@ export class ChladniScreenView extends ScreenView {
    * Uses ParallelDOM context responses to announce state changes for accessibility.
    */
   private setupAccessibilityAlerts(): void {
-    const a11y = a11yStrings.chladni;
-
     // Create reusable utterances for state-change alerts
     const resonanceUtterance = new Utterance({
       alertStableDelay: 500, // Wait for frequency to stabilize before announcing
       priority: Utterance.MEDIUM_PRIORITY,
     });
     const sweepUtterance = new Utterance({
-      alert: a11y.sweepCompleteAlertStringProperty,
+      alert: a11yStrings.sweepCompleteAlertStringProperty,
       priority: Utterance.LOW_PRIORITY,
     });
     const playingUtterance = new Utterance({ priority: Utterance.LOW_PRIORITY });
@@ -313,7 +312,9 @@ export class ChladniScreenView extends ScreenView {
     this.sonification.isAtResonanceProperty.lazyLink((isAtResonance) => {
       if (isAtResonance) {
         const frequency = toFixed(this.model.frequencyProperty.value, 0);
-        resonanceUtterance.alert = StringUtils.fillIn(a11y.resonancePeakAlertStringProperty, { frequency: frequency });
+        resonanceUtterance.alert = StringUtils.fillIn(a11yStrings.resonancePeakAlertStringProperty, {
+          frequency: frequency,
+        });
         this.addAccessibleContextResponse(resonanceUtterance);
       }
     });
@@ -326,14 +327,14 @@ export class ChladniScreenView extends ScreenView {
     // Announce play/pause state changes
     this.model.isPlayingProperty.lazyLink((isPlaying) => {
       playingUtterance.alert = isPlaying
-        ? a11y.simulationPlayingAlertStringProperty
-        : a11y.simulationPausedAlertStringProperty;
+        ? a11yStrings.simulationPlayingAlertStringProperty
+        : a11yStrings.simulationPausedAlertStringProperty;
       this.addAccessibleContextResponse(playingUtterance);
     });
 
     // Announce material changes
     this.model.materialProperty.lazyLink((material) => {
-      materialUtterance.alert = StringUtils.fillIn(a11y.materialChangedAlertStringProperty, {
+      materialUtterance.alert = StringUtils.fillIn(a11yStrings.materialChangedAlertStringProperty, {
         material: getMaterialStringProperty(material),
       });
       this.addAccessibleContextResponse(materialUtterance);
@@ -414,7 +415,7 @@ export class ChladniScreenView extends ScreenView {
 
     // Announce keyboard adjustments without reading every step of an automatic sweep.
     if (this.model.frequencyProperty.value !== currentFreq) {
-      this.frequencyUtterance.alert = StringUtils.fillIn(a11yStrings.chladni.frequencyChangedAlertStringProperty, {
+      this.frequencyUtterance.alert = StringUtils.fillIn(a11yStrings.frequencyChangedAlertStringProperty, {
         frequency: toFixed(this.model.frequencyProperty.value, 0),
       });
       this.addAccessibleContextResponse(this.frequencyUtterance);
@@ -514,7 +515,7 @@ export class ChladniScreenView extends ScreenView {
       cursor: "nwse-resize",
       tagName: "div",
       focusable: true,
-      accessibleName: a11yStrings.chladni.resizeHandleLabelStringProperty,
+      accessibleName: a11yStrings.resizeHandleLabelStringProperty,
     });
 
     // Track the starting position for the drag
@@ -584,7 +585,7 @@ export class ChladniScreenView extends ScreenView {
       {
         value: TimeSpeed.SLOW,
         createNode: () =>
-          new Text(resonanceStrings.controls.slowStringProperty, {
+          new Text(controlStrings.slowStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
             fill: ResonanceColors.textProperty,
           }),
@@ -592,7 +593,7 @@ export class ChladniScreenView extends ScreenView {
       {
         value: TimeSpeed.NORMAL,
         createNode: () =>
-          new Text(resonanceStrings.controls.normalStringProperty, {
+          new Text(controlStrings.normalStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
             fill: ResonanceColors.textProperty,
           }),
@@ -605,7 +606,7 @@ export class ChladniScreenView extends ScreenView {
       radioButtonOptions: {
         radius: ResonanceConstants.SPEED_RADIO_BUTTON_RADIUS,
       },
-      accessibleName: a11yStrings.chladni.speedControlLabelStringProperty,
+      accessibleName: a11yStrings.speedControlLabelStringProperty,
     });
 
     const playPauseStepButtonGroup = new PlayPauseStepButtonGroup(this.model.isPlayingProperty, {

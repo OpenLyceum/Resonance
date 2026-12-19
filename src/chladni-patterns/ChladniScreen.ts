@@ -9,7 +9,7 @@ import { ChladniModel } from "./model/ChladniModel.js";
 import { ChladniKeyboardHelpContent } from "./view/ChladniKeyboardHelpContent.js";
 import { ChladniScreenView } from "./view/ChladniScreenView.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const screenNames = StringManager.getInstance().getScreenNames();
 
 export class ChladniScreen extends Screen<ChladniModel, ChladniScreenView> {
   public constructor(preferencesModel: ResonancePreferencesModel, options: ScreenOptions) {
@@ -18,7 +18,7 @@ export class ChladniScreen extends Screen<ChladniModel, ChladniScreenView> {
       (model: ChladniModel) => new ChladniScreenView(model, preferencesModel),
       optionize<ScreenOptions, EmptySelfOptions, ScreenOptions>()(
         {
-          name: resonanceStrings.screens.chladniPatternsStringProperty,
+          name: screenNames.chladniPatternsStringProperty,
           backgroundColorProperty: ResonanceColors.backgroundProperty,
           createKeyboardHelpNode: () => new ChladniKeyboardHelpContent(preferencesModel.showModalControlsProperty),
           homeScreenIcon: createChladniIcon(),

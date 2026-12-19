@@ -11,7 +11,7 @@ import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import { ChladniOverlayNode } from "./ChladniOverlayNode.js";
 
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 // Grid configuration
 const MAJOR_GRID_SPACING_CM = 5; // Major grid line every 5 cm
@@ -33,11 +33,11 @@ export class ChladniGridNode extends ChladniOverlayNode {
     // PDOM accessibility
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = a11yStrings.chladni.gridLabelStringProperty;
-    this.ariaLabel = a11yStrings.chladni.gridLabelStringProperty;
+    this.accessibleName = a11yStrings.gridLabelStringProperty;
+    this.ariaLabel = a11yStrings.gridLabelStringProperty;
 
     // Describe the plate dimensions (tracks locale and plate resizes)
-    this.setPlateDescription(a11yStrings.chladni.gridDescriptionStringProperty);
+    this.setPlateDescription(a11yStrings.gridDescriptionStringProperty);
   }
 
   /**

@@ -15,7 +15,7 @@ import ResonanceConstants from "../../../ResonanceConstants.js";
 import { MAX_MODE } from "../../model/ChladniConstants.js";
 import type { ModeSelection } from "../ModalShapeNode.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const chladniStrings = StringManager.getInstance().getChladniStrings();
 
 /**
  * Range for mode numbers (0 to MAX_MODE, but we start at 1 for user-friendly display)
@@ -57,7 +57,7 @@ export class ModalSelectorSection extends VBox {
     // --- Show Modal Shape Checkbox ---
     const showModalShapeCheckbox = new Checkbox(
       showModalShapeProperty,
-      new Text(resonanceStrings.chladni.modalShapeStringProperty, {
+      new Text(chladniStrings.modalShapeStringProperty, {
         font: ResonanceConstants.CONTROL_FONT,
         fill: ResonanceColors.textProperty,
       }),
@@ -69,13 +69,13 @@ export class ModalSelectorSection extends VBox {
     );
 
     // --- Mode m Spinner ---
-    const mLabel = new Text(resonanceStrings.chladni.modeMStringProperty, {
+    const mLabel = new Text(chladniStrings.modeMStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       fill: ResonanceColors.textProperty,
     });
 
     const mSpinner = new NumberSpinner(mProperty, new Property(MODE_RANGE), {
-      accessibleName: resonanceStrings.chladni.modeMStringProperty,
+      accessibleName: chladniStrings.modeMStringProperty,
       arrowsPosition: "bothRight",
       arrowsScale: 0.7,
       numberDisplayOptions: {
@@ -97,13 +97,13 @@ export class ModalSelectorSection extends VBox {
     });
 
     // --- Mode n Spinner ---
-    const nLabel = new Text(resonanceStrings.chladni.modeNStringProperty, {
+    const nLabel = new Text(chladniStrings.modeNStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       fill: ResonanceColors.textProperty,
     });
 
     const nSpinner = new NumberSpinner(nProperty, new Property(MODE_RANGE), {
-      accessibleName: resonanceStrings.chladni.modeNStringProperty,
+      accessibleName: chladniStrings.modeNStringProperty,
       arrowsPosition: "bothRight",
       arrowsScale: 0.7,
       numberDisplayOptions: {

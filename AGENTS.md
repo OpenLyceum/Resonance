@@ -45,8 +45,8 @@ Follows the shared [OpenLyceum accessibility convention](https://github.com/Open
 `BaseOscillatorScreenView` registers `OscillatorScreenSummaryContent` (shared by the three
 oscillator screens); `ChladniScreenView` registers `ChladniScreenSummaryContent`. Both set explicit
 `pdomOrder` and live current-details derived from the model. Per-control `accessibleName` /
-`accessibleHelpText` and screen-summary strings live under `a11y` in each locale JSON,
-via `StringManager.getA11yStrings()`.
+`accessibleHelpText` and screen summaries live under `a11y.<screenKey>` in each locale JSON. Use
+`get<Screen>A11yStrings()` for each screen and `getA11yStrings().common` for shared oscillator text.
 
 ## Compliance carve-outs
 

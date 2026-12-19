@@ -10,20 +10,20 @@ import { DynamicProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { StringManager } from "../../i18n/StringManager.js";
 import { Material, type MaterialType } from "../model/Material.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const chladniStrings = StringManager.getInstance().getChladniStrings();
 
 const MATERIAL_STRINGS = new Map<MaterialType, TReadOnlyProperty<string>>([
-  [Material.COPPER, resonanceStrings.chladni.copperStringProperty],
-  [Material.ALUMINUM, resonanceStrings.chladni.aluminumStringProperty],
-  [Material.ZINC, resonanceStrings.chladni.zincStringProperty],
-  [Material.STAINLESS_STEEL, resonanceStrings.chladni.stainlessSteelStringProperty],
+  [Material.COPPER, chladniStrings.copperStringProperty],
+  [Material.ALUMINUM, chladniStrings.aluminumStringProperty],
+  [Material.ZINC, chladniStrings.zincStringProperty],
+  [Material.STAINLESS_STEEL, chladniStrings.stainlessSteelStringProperty],
 ]);
 
 /**
  * The localized name of a material.
  */
 export function getMaterialStringProperty(material: MaterialType): TReadOnlyProperty<string> {
-  return MATERIAL_STRINGS.get(material) ?? resonanceStrings.chladni.copperStringProperty;
+  return MATERIAL_STRINGS.get(material) ?? chladniStrings.copperStringProperty;
 }
 
 /**

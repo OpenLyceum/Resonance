@@ -12,8 +12,8 @@ import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import { ChladniOverlayNode } from "./ChladniOverlayNode.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const unitStrings = StringManager.getInstance().getUnitStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 // Ruler configuration
 const MAJOR_TICK_LENGTH = 10;
@@ -34,11 +34,11 @@ export class ChladniRulerNode extends ChladniOverlayNode {
     // PDOM accessibility
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = a11yStrings.chladni.rulerLabelStringProperty;
-    this.ariaLabel = a11yStrings.chladni.rulerLabelStringProperty;
+    this.accessibleName = a11yStrings.rulerLabelStringProperty;
+    this.ariaLabel = a11yStrings.rulerLabelStringProperty;
 
     // Describe the plate dimensions (tracks locale and plate resizes)
-    this.setPlateDescription(a11yStrings.chladni.rulerDescriptionStringProperty);
+    this.setPlateDescription(a11yStrings.rulerDescriptionStringProperty);
   }
 
   /**
@@ -55,7 +55,7 @@ export class ChladniRulerNode extends ChladniOverlayNode {
     this.createVerticalRuler(heightCm, pxPerCmY);
 
     // Add "cm" label
-    const cmLabel = new Text(resonanceStrings.units.cmStringProperty, {
+    const cmLabel = new Text(unitStrings.cmStringProperty, {
       font: ResonanceConstants.TICK_LABEL_FONT,
       fill: ResonanceColors.textProperty,
       left: this.visualizationWidth + 5,

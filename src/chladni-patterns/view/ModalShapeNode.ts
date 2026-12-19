@@ -19,7 +19,7 @@ import { StringUtils } from "scenerystack/phetcommon";
 import { CanvasNode, type CanvasNodeOptions } from "scenerystack/scenery";
 import { StringManager } from "../../i18n/StringManager.js";
 
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 /**
  * Represents a mode selection (m, n) for the Chladni plate.
@@ -81,12 +81,12 @@ export class ModalShapeNode extends CanvasNode {
     // PDOM accessibility
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = a11yStrings.chladni.modalShapeLabelStringProperty;
-    this.ariaLabel = a11yStrings.chladni.modalShapeLabelStringProperty;
+    this.accessibleName = a11yStrings.modalShapeLabelStringProperty;
+    this.ariaLabel = a11yStrings.modalShapeLabelStringProperty;
 
     // Dynamic description that updates with mode selection
     const descriptionProperty = new DerivedProperty(
-      [selectedModeProperty, a11yStrings.chladni.modalShapeDescriptionStringProperty],
+      [selectedModeProperty, a11yStrings.modalShapeDescriptionStringProperty],
       (mode, pattern) => StringUtils.fillIn(pattern, { m: mode.m, n: mode.n }),
     );
     this.descriptionContent = descriptionProperty;

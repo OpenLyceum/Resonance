@@ -13,7 +13,7 @@ import ResonanceColors from "../ResonanceColors.js";
 import { MultipleOscillatorsModel } from "./model/MultipleOscillatorsModel.js";
 import { MultipleOscillatorsScreenView } from "./view/MultipleOscillatorsScreenView.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const screenNames = StringManager.getInstance().getScreenNames();
 
 export class MultipleOscillatorsScreen extends Screen<MultipleOscillatorsModel, MultipleOscillatorsScreenView> {
   public constructor(preferencesModel: ResonancePreferencesModel, options: ScreenOptions) {
@@ -22,7 +22,7 @@ export class MultipleOscillatorsScreen extends Screen<MultipleOscillatorsModel, 
       (model: MultipleOscillatorsModel) => new MultipleOscillatorsScreenView(model),
       optionize<ScreenOptions, EmptySelfOptions, ScreenOptions>()(
         {
-          name: resonanceStrings.screens.multipleOscillatorsStringProperty,
+          name: screenNames.multipleOscillatorsStringProperty,
           backgroundColorProperty: ResonanceColors.backgroundProperty,
           createKeyboardHelpNode: () => new ResonanceKeyboardHelpContent(),
           homeScreenIcon: createMultipleOscillatorsIcon(),

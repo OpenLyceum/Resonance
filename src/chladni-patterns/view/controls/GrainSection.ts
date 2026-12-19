@@ -19,23 +19,23 @@ import {
   type GrainCountOption,
 } from "../../model/ChladniModel.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const chladniStrings = StringManager.getInstance().getChladniStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 /**
  * Map of grain count values to their string properties.
  */
 const GRAIN_COUNT_STRINGS = new Map<number, TReadOnlyProperty<string>>([
-  [1000, resonanceStrings.chladni.grains1000StringProperty],
-  [5000, resonanceStrings.chladni.grains5000StringProperty],
-  [10000, resonanceStrings.chladni.grains10000StringProperty],
-  [25000, resonanceStrings.chladni.grains25000StringProperty],
+  [1000, chladniStrings.grains1000StringProperty],
+  [5000, chladniStrings.grains5000StringProperty],
+  [10000, chladniStrings.grains10000StringProperty],
+  [25000, chladniStrings.grains25000StringProperty],
 ]);
 
 export class GrainSection extends VBox {
   public constructor(model: ChladniModel, comboBoxListParent: Node) {
     // --- Grain Count Selection ---
-    const grainCountLabel = new Text(resonanceStrings.chladni.grainsStringProperty, {
+    const grainCountLabel = new Text(chladniStrings.grainsStringProperty, {
       font: ResonanceConstants.LABEL_FONT,
       fill: ResonanceColors.textProperty,
     });
@@ -43,8 +43,7 @@ export class GrainSection extends VBox {
     const grainCountComboBoxItems: ComboBoxItem<GrainCountOption>[] = GRAIN_COUNT_OPTIONS.map((option) => ({
       value: option,
       createNode: () => {
-        const stringProperty =
-          GRAIN_COUNT_STRINGS.get(option.value) ?? resonanceStrings.chladni.grains10000StringProperty;
+        const stringProperty = GRAIN_COUNT_STRINGS.get(option.value) ?? chladniStrings.grains10000StringProperty;
         return new Text(stringProperty, {
           font: ResonanceConstants.CONTROL_FONT,
         });
@@ -56,8 +55,8 @@ export class GrainSection extends VBox {
       yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
       cornerRadius: ResonanceConstants.COMBO_BOX_CORNER_RADIUS,
       // Accessibility
-      accessibleName: a11yStrings.chladni.controls.grainsLabelStringProperty,
-      accessibleHelpText: a11yStrings.chladni.controls.grainsDescriptionStringProperty,
+      accessibleName: a11yStrings.controls.grainsLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.grainsDescriptionStringProperty,
     });
 
     // --- Actual Grain Count Display ---
@@ -82,7 +81,7 @@ export class GrainSection extends VBox {
       (enabled, textColor, disabledColor) => (enabled ? textColor : disabledColor),
     );
 
-    const replenishButton = new TextPushButton(resonanceStrings.chladni.replenishStringProperty, {
+    const replenishButton = new TextPushButton(chladniStrings.replenishStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       listener: () => {
         model.regenerateParticles();
@@ -91,9 +90,9 @@ export class GrainSection extends VBox {
       textFill: replenishTextFillProperty,
       enabledProperty: replenishEnabledProperty,
       // Accessibility
-      accessibleName: a11yStrings.chladni.controls.replenishButtonLabelStringProperty,
-      accessibleHelpText: a11yStrings.chladni.controls.replenishButtonDescriptionStringProperty,
-      accessibleContextResponse: a11yStrings.chladni.grainsReplenishedAlertStringProperty,
+      accessibleName: a11yStrings.controls.replenishButtonLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.replenishButtonDescriptionStringProperty,
+      accessibleContextResponse: a11yStrings.grainsReplenishedAlertStringProperty,
     });
 
     const grainCountRow = new HBox({
@@ -109,7 +108,7 @@ export class GrainSection extends VBox {
     });
 
     // --- Boundary Mode Radio Buttons ---
-    const boundaryModeLabel = new Text(resonanceStrings.chladni.boundaryModeStringProperty, {
+    const boundaryModeLabel = new Text(chladniStrings.boundaryModeStringProperty, {
       font: ResonanceConstants.LABEL_FONT,
       fill: ResonanceColors.textProperty,
     });
@@ -118,7 +117,7 @@ export class GrainSection extends VBox {
       {
         value: "clamp",
         createNode: () =>
-          new Text(resonanceStrings.chladni.boundaryClampStringProperty, {
+          new Text(chladniStrings.boundaryClampStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
             fill: ResonanceColors.textProperty,
           }),
@@ -126,7 +125,7 @@ export class GrainSection extends VBox {
       {
         value: "remove",
         createNode: () =>
-          new Text(resonanceStrings.chladni.boundaryRemoveStringProperty, {
+          new Text(chladniStrings.boundaryRemoveStringProperty, {
             font: ResonanceConstants.CONTROL_FONT,
             fill: ResonanceColors.textProperty,
           }),
@@ -140,8 +139,8 @@ export class GrainSection extends VBox {
         radius: 8,
       },
       // Accessibility
-      accessibleName: a11yStrings.chladni.controls.boundaryModeLabelStringProperty,
-      accessibleHelpText: a11yStrings.chladni.controls.boundaryModeDescriptionStringProperty,
+      accessibleName: a11yStrings.controls.boundaryModeLabelStringProperty,
+      accessibleHelpText: a11yStrings.controls.boundaryModeDescriptionStringProperty,
     });
 
     const boundaryModeBox = new HBox({

@@ -15,7 +15,7 @@ import { ArrowNode, PhetFont } from "scenerystack/scenery-phet";
 import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
+const unitStrings = StringManager.getInstance().getUnitStrings();
 
 // Default grid options
 const DEFAULT_MAJOR_SPACING = 0.05; // 5 cm between major grid lines (meters)
@@ -204,15 +204,12 @@ export class OscillatorGridNode extends Node {
 
     // Label showing the distance (convert meters to cm)
     const distanceCm = this.majorSpacing * 100;
-    const label = new Text(
-      new PatternStringProperty(resonanceStrings.units.cmPatternStringProperty, { value: distanceCm }),
-      {
-        font: new PhetFont({ size: 12 }),
-        fill: ResonanceColors.textProperty,
-        right: indicatorX - 8,
-        centerY: (arrowTop + arrowBottom) / 2,
-      },
-    );
+    const label = new Text(new PatternStringProperty(unitStrings.cmPatternStringProperty, { value: distanceCm }), {
+      font: new PhetFont({ size: 12 }),
+      fill: ResonanceColors.textProperty,
+      right: indicatorX - 8,
+      centerY: (arrowTop + arrowBottom) / 2,
+    });
 
     // Container for scale indicator
     const scaleIndicator = new Node({

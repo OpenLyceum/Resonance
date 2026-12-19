@@ -25,7 +25,7 @@ import { createChladniTransform } from "./ChladniTransformFactory.js";
 import { createMaterialNameProperty } from "./MaterialStrings.js";
 import { CanvasParticleRenderer, type ParticleRenderer, WebGLParticleRenderer } from "./renderers/index.js";
 
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 type ChladniVisualizationNodeSelfOptions = {
   // Size of the visualization area (deprecated, use visualizationWidth/Height)
@@ -162,15 +162,15 @@ export class ChladniVisualizationNode extends Node {
     // Make the visualization accessible to screen readers
     this.tagName = "div";
     this.ariaRole = "img";
-    this.accessibleName = a11yStrings.chladni.visualizationLabelStringProperty;
-    this.ariaLabel = a11yStrings.chladni.visualizationLabelStringProperty;
+    this.accessibleName = a11yStrings.visualizationLabelStringProperty;
+    this.ariaLabel = a11yStrings.visualizationLabelStringProperty;
 
     // Dynamic description; follows the model state and the locale
     this.materialNameProperty = createMaterialNameProperty(model.materialProperty) as TReadOnlyProperty<string> & {
       dispose(): void;
     };
     this.descriptionProperty = new PatternStringProperty(
-      a11yStrings.chladni.visualizationDescriptionStringProperty,
+      a11yStrings.visualizationDescriptionStringProperty,
       {
         count: model.actualParticleCountProperty,
         material: this.materialNameProperty,

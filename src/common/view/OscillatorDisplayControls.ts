@@ -11,8 +11,8 @@ import ResonanceColors from "../../ResonanceColors.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
 import type { ListenerTracker } from "../util/ListenerTracker.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const controlStrings = StringManager.getInstance().getControlStrings();
+const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 /**
  * Creates the gravity toggle switch and label with voicing support.
@@ -39,7 +39,7 @@ export function createGravityToggle(gravityEnabledProperty: Property<boolean>): 
     voicingUtteranceQueue.addToBack(announcement);
   });
 
-  const gravityLabel = new Text(resonanceStrings.controls.gravityStringProperty, {
+  const gravityLabel = new Text(controlStrings.gravityStringProperty, {
     font: ResonanceConstants.LABEL_FONT,
     fill: ResonanceColors.textProperty,
   });
@@ -59,7 +59,7 @@ export function createRulerCheckbox(
 ): Checkbox {
   const checkbox = new Checkbox(
     rulerVisibleProperty,
-    new Text(resonanceStrings.controls.rulerStringProperty, {
+    new Text(controlStrings.rulerStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       fill: ResonanceColors.textProperty,
     }),
@@ -135,7 +135,7 @@ export function createTraceCheckbox(
 ): Checkbox {
   const checkbox = new Checkbox(
     traceEnabledProperty,
-    new Text(resonanceStrings.controls.traceStringProperty, {
+    new Text(controlStrings.traceStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       fill: ResonanceColors.textProperty,
     }),

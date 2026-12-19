@@ -13,8 +13,8 @@ import ResonanceColors from "../../../ResonanceColors.js";
 import ResonanceNamespace from "../../../ResonanceNamespace.js";
 import type { PlottableProperty } from "./PlottableProperty.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const controlStrings = StringManager.getInstance().getControlStrings();
+const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 // Font sizes
 const COMBO_BOX_FONT = new PhetFont({ size: 12 });
@@ -120,21 +120,18 @@ export class GraphControlsPanel {
     });
 
     // Create title in format "(Y vs X)"
-    const leftParen = new Text(resonanceStrings.controls.graphTitleOpenStringProperty, {
+    const leftParen = new Text(controlStrings.graphTitleOpenStringProperty, {
       font: TITLE_FONT,
       fill: ResonanceColors.textProperty,
     });
 
-    const paddedVsProperty = new DerivedProperty(
-      [resonanceStrings.controls.graphVsStringProperty],
-      (vs: string) => ` ${vs} `,
-    );
+    const paddedVsProperty = new DerivedProperty([controlStrings.graphVsStringProperty], (vs: string) => ` ${vs} `);
     const vsText = new Text(paddedVsProperty, {
       font: TITLE_FONT,
       fill: ResonanceColors.textProperty,
     });
 
-    const rightParen = new Text(resonanceStrings.controls.graphTitleCloseStringProperty, {
+    const rightParen = new Text(controlStrings.graphTitleCloseStringProperty, {
       font: TITLE_FONT,
       fill: ResonanceColors.textProperty,
     });

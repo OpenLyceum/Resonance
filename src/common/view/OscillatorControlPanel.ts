@@ -22,6 +22,7 @@
 import { type NumberProperty, Property } from "scenerystack/axon";
 import { type Bounds2, toFixed } from "scenerystack/dot";
 import { optionize } from "scenerystack/phet-core";
+import { StringUtils } from "scenerystack/phetcommon";
 import { type HBox, Line, type Node, type Text, VBox, VStrut } from "scenerystack/scenery";
 import type { NumberControl } from "scenerystack/scenery-phet";
 import { Panel, type PanelOptions } from "scenerystack/sun";
@@ -47,8 +48,9 @@ import {
   createResonatorSelectionControls,
 } from "./OscillatorParameterControls.js";
 
-const resonanceStrings = StringManager.getInstance().getAllStringProperties().resonance;
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const controlStrings = StringManager.getInstance().getControlStrings();
+const unitStrings = StringManager.getInstance().getUnitStrings();
+const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 type OscillatorControlPanelSelfOptions = {
   /**
@@ -406,11 +408,8 @@ export class OscillatorControlPanel extends Panel {
     const updateNaturalFrequency = () => {
       const index = this.model.selectedResonatorIndexProperty.value;
       const freq = this.model.getResonatorModel(index).naturalFrequencyHzProperty.value;
-      const valueWithUnit = resonanceStrings.units.hertzPatternStringProperty.value.replace(
-        "{{value}}",
-        toFixed(freq, 3),
-      );
-      this.naturalFrequencyText.string = `${resonanceStrings.controls.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
+      const valueWithUnit = StringUtils.fillIn(unitStrings.hertzPatternStringProperty, { value: toFixed(freq, 3) });
+      this.naturalFrequencyText.string = `${controlStrings.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
     };
 
     this.listenerTracker.link(this.model.selectedResonatorIndexProperty, updateNaturalFrequency);
@@ -419,8 +418,8 @@ export class OscillatorControlPanel extends Panel {
     }
 
     // Also update when locale changes (string properties update)
-    this.listenerTracker.link(resonanceStrings.units.hertzPatternStringProperty, updateNaturalFrequency);
-    this.listenerTracker.link(resonanceStrings.controls.frequencyEqualsStringProperty, updateNaturalFrequency);
+    this.listenerTracker.link(unitStrings.hertzPatternStringProperty, updateNaturalFrequency);
+    this.listenerTracker.link(controlStrings.frequencyEqualsStringProperty, updateNaturalFrequency);
   }
 
   public reset(): void {

@@ -16,7 +16,7 @@ import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import { type MeasurementLineModel, MeasurementLinesModel } from "../model/MeasurementLineModel.js";
 
-const a11yStrings = StringManager.getInstance().getA11yStrings();
+const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 // --- Named constants (hoisted magic numbers) ---
 

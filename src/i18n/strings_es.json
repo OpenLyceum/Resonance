@@ -52,6 +52,7 @@
     "rmsVelocity": "Velocidad RMS",
     "graph": "Gráfica",
     "graphVs": "vs",
+    "graphAxisLabelPattern": "{{name}} ({{unit}})",
     "graphTitleOpen": "(",
     "graphTitleClose": ")"
   },

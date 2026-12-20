@@ -2,7 +2,7 @@
  * Fleet-standard memory-leak regression suite.
  */
 
-import { BooleanProperty, NumberProperty, Property } from "scenerystack/axon";
+import { BooleanProperty, NumberProperty, Property, StringProperty } from "scenerystack/axon";
 import { Bounds2 } from "scenerystack/dot";
 import { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Node } from "scenerystack/scenery";
@@ -185,14 +185,16 @@ describe("OscillatorControlPanel", () => {
 });
 
 // ConfigurableGraph.dispose() tears down these owned helpers; they are never constructed alone.
-// memory-leak-covers: GraphControlsPanel (owned by ConfigurableGraph), GraphInteractionHandler
+// memory-leak-covers: GraphControlsPanel (owned by ConfigurableGraph), GraphInteractionHandler, GraphAxisLabels
 // memory-leak-covers: GraphListenerSet, ResizeGestureHandler (owned by GraphInteractionHandler)
 describe("ConfigurableGraph", () => {
   it("dispose() releases every sim-lifetime Property it listened to, and never links its data", async () => {
     const timeProperty = new Property(0);
     const displacementProperty = new Property(1);
+    // A localized name outlives the graph, like the StringManager names the screens pass in.
+    const timeNameProperty = new StringProperty("Time");
     const plottables: PlottableProperty[] = [
-      { name: "Time", property: timeProperty, unit: "s" },
+      { name: timeNameProperty, property: timeProperty, unit: "s" },
       { name: "Displacement", property: displacementProperty, unit: "m" },
     ];
     const [first, second] = plottables;
@@ -208,6 +210,8 @@ describe("ConfigurableGraph", () => {
         controlStrings.graphTitleOpenStringProperty,
         controlStrings.graphVsStringProperty,
         controlStrings.graphTitleCloseStringProperty,
+        controlStrings.graphAxisLabelPatternStringProperty,
+        timeNameProperty,
       ],
       () => {
         const graph = new ConfigurableGraph(plottables, first, second, 300, 200, listParent);

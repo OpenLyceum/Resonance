@@ -2,11 +2,27 @@
  * Closed-form (analytical) properties of the driven, damped oscillator in ResonanceModel:
  * steady-state phase and amplitudes, mechanical impedance, damping figures (Q, decrement,
  * bandwidth) and steady-state time averages of energy and power. They depend only on the
- * oscillator parameters, never on the integrated state.
+ * oscillator parameters, never on the integrated state. The formulas themselves live in
+ * resonanceFormulas.ts; this class wires them to the model Properties.
  */
 
 import { DerivedProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import ResonanceNamespace from "../../ResonanceNamespace.js";
+import {
+  amplitudeRatio,
+  dampedAngularFrequency,
+  decayTimeConstant,
+  halfPowerBandwidth,
+  logarithmicDecrement,
+  mechanicalReactance,
+  peakDisplacementAmplitude,
+  peakResponseFrequency,
+  qualityFactor,
+  steadyStateAmplitude,
+  steadyStatePhaseLag,
+  toAngularFrequency,
+  wrapAngle,
+} from "./resonanceFormulas.js";
 
 /** The ResonanceModel parameters the analysis is derived from. */
 export type ResonanceAnalysisInputs = {
@@ -57,286 +73,147 @@ export class ResonanceAnalysis {
   public readonly steadyStateDampingPowerProperty: TReadOnlyProperty<number>; // <P_damp> = -½bω²X₀² (W, non-positive)
 
   public constructor(inputs: ResonanceAnalysisInputs) {
-    // Compute phase angle between displacement and driving force
-    // Phase lag formula: φ = arctan(bω / (k - mω²))
-    // When ω < ω₀: φ is small (displacement nearly in phase with force)
-    // When ω = ω₀: φ = π/2 (displacement lags by 90°)
-    // When ω > ω₀: φ approaches π (displacement nearly opposite to force)
+    const {
+      massProperty,
+      springConstantProperty,
+      dampingProperty,
+      drivingAmplitudeProperty,
+      drivingFrequencyProperty,
+      drivingEnabledProperty,
+      naturalFrequencyProperty,
+      dampingRatioProperty,
+      naturalFrequencyHzProperty,
+    } = inputs;
+
+    // ============================================
+    // Steady-state response
+    // ============================================
+
+    // Phase lag of displacement behind the driving force, φ ∈ [0, π]
     this.phaseAngleProperty = new DerivedProperty(
-      [
-        inputs.drivingFrequencyProperty,
-        inputs.springConstantProperty,
-        inputs.massProperty,
-        inputs.dampingProperty,
-        inputs.drivingEnabledProperty,
-      ],
-      (freqHz: number, k: number, m: number, b: number, enabled: boolean) => {
-        if (!enabled) {
-          return 0;
-        }
-
-        const omega = freqHz * 2 * Math.PI; // Convert Hz to rad/s
-        const numerator = b * omega;
-        const denominator = k - m * omega * omega;
-
-        // Handle resonance case (denominator near zero)
-        if (Math.abs(denominator) < 1e-10) {
-          return Math.PI / 2;
-        }
-
-        // atan2 gives us the correct quadrant
-        // For ω < ω₀: denominator > 0, phase is small positive
-        // For ω > ω₀: denominator < 0, we need phase to approach π
-        let phase = Math.atan(numerator / denominator);
-
-        // When denominator is negative (ω > ω₀), we need to add π to get phase in (π/2, π)
-        if (denominator < 0) {
-          phase += Math.PI;
-        }
-
-        return phase;
-      },
+      [drivingFrequencyProperty, springConstantProperty, massProperty, dampingProperty, drivingEnabledProperty],
+      (freqHz: number, k: number, m: number, b: number, enabled: boolean) =>
+        enabled ? steadyStatePhaseLag(freqHz, k, m, b) : 0,
     );
 
     // Displacement phase is the same as phase angle (for compatibility)
     this.displacementPhaseProperty = this.phaseAngleProperty;
 
-    // Steady-state displacement amplitude: X₀ = kA / √[(k - mω²)² + (bω)²]
-    // where A is the driver amplitude and k*A is the driving force amplitude
+    // Steady-state displacement amplitude X₀ = kA / √((k − mω²)² + (bω)²)
     this.displacementAmplitudeProperty = new DerivedProperty(
       [
-        inputs.drivingAmplitudeProperty,
-        inputs.drivingFrequencyProperty,
-        inputs.springConstantProperty,
-        inputs.massProperty,
-        inputs.dampingProperty,
-        inputs.drivingEnabledProperty,
+        drivingAmplitudeProperty,
+        drivingFrequencyProperty,
+        springConstantProperty,
+        massProperty,
+        dampingProperty,
+        drivingEnabledProperty,
       ],
-      (A: number, freqHz: number, k: number, m: number, b: number, enabled: boolean) => {
-        if (!enabled) {
-          return 0;
-        }
-
-        const omega = freqHz * 2 * Math.PI;
-        const F0 = k * A; // Driving force amplitude
-        const term1 = k - m * omega * omega;
-        const term2 = b * omega;
-        const denominator = Math.sqrt(term1 * term1 + term2 * term2);
-
-        if (denominator < 1e-10) {
-          // At exact resonance with zero damping, amplitude would be infinite
-          // Return a large but finite value
-          return F0 / 1e-10;
-        }
-
-        return F0 / denominator;
-      },
+      (A: number, freqHz: number, k: number, m: number, b: number, enabled: boolean) =>
+        enabled ? steadyStateAmplitude(A, freqHz, k, m, b) : 0,
     );
 
     // Velocity amplitude: A_v = ω × X₀
     this.velocityAmplitudeProperty = new DerivedProperty(
-      [this.displacementAmplitudeProperty, inputs.drivingFrequencyProperty],
-      (X0: number, freqHz: number) => {
-        const omega = freqHz * 2 * Math.PI;
-        return omega * X0;
-      },
+      [this.displacementAmplitudeProperty, drivingFrequencyProperty],
+      (X0: number, freqHz: number) => toAngularFrequency(freqHz) * X0,
     );
 
     // Acceleration amplitude: A_a = ω² × X₀
     this.accelerationAmplitudeProperty = new DerivedProperty(
-      [this.displacementAmplitudeProperty, inputs.drivingFrequencyProperty],
+      [this.displacementAmplitudeProperty, drivingFrequencyProperty],
       (X0: number, freqHz: number) => {
-        const omega = freqHz * 2 * Math.PI;
+        const omega = toAngularFrequency(freqHz);
         return omega * omega * X0;
       },
     );
 
     // Driving force amplitude: F₀ = k × A (spring constant × driver amplitude)
     this.forceAmplitudeProperty = new DerivedProperty(
-      [inputs.springConstantProperty, inputs.drivingAmplitudeProperty, inputs.drivingEnabledProperty],
-      (k: number, A: number, enabled: boolean) => {
-        if (!enabled) {
-          return 0;
-        }
-        return k * A;
-      },
+      [springConstantProperty, drivingAmplitudeProperty, drivingEnabledProperty],
+      (k: number, A: number, enabled: boolean) => (enabled ? k * A : 0),
     );
 
-    // Compute amplitude ratio (magnification factor): X₀ / A_static
-    // where A_static = F₀ / k = A (the static deflection under driving force amplitude)
+    // Amplitude ratio (magnification factor): X₀ / A
     this.amplitudeRatioProperty = new DerivedProperty(
-      [this.displacementAmplitudeProperty, inputs.drivingAmplitudeProperty, inputs.drivingEnabledProperty],
-      (X0: number, A: number, enabled: boolean) => {
-        if (!enabled || A < 1e-15) {
-          return 0;
-        }
-        return X0 / A;
-      },
+      [this.displacementAmplitudeProperty, drivingAmplitudeProperty, drivingEnabledProperty],
+      (X0: number, A: number, enabled: boolean) => (enabled ? amplitudeRatio(X0, A) : 0),
     );
-
-    // Velocity phase: leads displacement by 90° (π/2)
-    // Since x(t) = X₀ cos(ωt - φ), v(t) = -ωX₀ sin(ωt - φ) = ωX₀ cos(ωt - φ + π/2)
-    // So velocity phase relative to driving force = φ - π/2
-    this.velocityPhaseProperty = new DerivedProperty([this.displacementPhaseProperty], (displacementPhase: number) => {
-      // Normalize to [-π, π]
-      let phase = displacementPhase - Math.PI / 2;
-      while (phase < -Math.PI) {
-        phase += 2 * Math.PI;
-      }
-      while (phase > Math.PI) {
-        phase -= 2 * Math.PI;
-      }
-      return phase;
-    });
-
-    // Acceleration phase: leads displacement by 180° (π)
-    // Since a(t) = -ω²X₀ cos(ωt - φ) = ω²X₀ cos(ωt - φ + π)
-    // So acceleration phase relative to driving force = φ - π
-    this.accelerationPhaseProperty = new DerivedProperty(
-      [this.displacementPhaseProperty],
-      (displacementPhase: number) => {
-        // Normalize to [-π, π]
-        let phase = displacementPhase - Math.PI;
-        while (phase < -Math.PI) {
-          phase += 2 * Math.PI;
-        }
-        while (phase > Math.PI) {
-          phase -= 2 * Math.PI;
-        }
-        return phase;
-      },
-    );
-
-    // Applied force phase: always 0 (this is our reference)
-    // The driving force is F(t) = F₀ sin(ωt) or F₀ cos(ωt)
-    this.appliedForcePhaseProperty = new DerivedProperty([inputs.drivingEnabledProperty], (_enabled: boolean) => 0);
-
-    // Spring force phase: F_spring = -kx is anti-phase to displacement
-    // Phase relative to driving force = displacement phase ± π
-    this.springForcePhaseProperty = new DerivedProperty(
-      [this.displacementPhaseProperty],
-      (displacementPhase: number) => {
-        // Add π and normalize to [-π, π]
-        let phase = displacementPhase + Math.PI;
-        while (phase > Math.PI) {
-          phase -= 2 * Math.PI;
-        }
-        return phase;
-      },
-    );
-
-    // Damping force phase: F_damp = -bv is anti-phase to velocity
-    // Phase relative to driving force = velocity phase ± π
-    this.dampingForcePhaseProperty = new DerivedProperty([this.velocityPhaseProperty], (velocityPhase: number) => {
-      // Add π and normalize to [-π, π]
-      let phase = velocityPhase + Math.PI;
-      while (phase > Math.PI) {
-        phase -= 2 * Math.PI;
-      }
-      return phase;
-    });
 
     // ============================================
-    // Mechanical impedance analysis
-    // Z = F/v (complex), connecting phase relationships to power transfer
+    // Phases relative to the driving force, wrapped to [-π, π]
+    // ============================================
+
+    // Velocity leads displacement by π/2: v(t) = ωX₀ cos(ωt − φ + π/2)
+    this.velocityPhaseProperty = new DerivedProperty([this.displacementPhaseProperty], (displacementPhase: number) =>
+      wrapAngle(displacementPhase - Math.PI / 2),
+    );
+
+    // Acceleration leads displacement by π: a(t) = ω²X₀ cos(ωt − φ + π)
+    this.accelerationPhaseProperty = new DerivedProperty(
+      [this.displacementPhaseProperty],
+      (displacementPhase: number) => wrapAngle(displacementPhase - Math.PI),
+    );
+
+    // The driving force is the phase reference
+    this.appliedForcePhaseProperty = new DerivedProperty([drivingEnabledProperty], (_enabled: boolean) => 0);
+
+    // Spring force F = −kx is anti-phase to displacement
+    this.springForcePhaseProperty = new DerivedProperty([this.displacementPhaseProperty], (displacementPhase: number) =>
+      wrapAngle(displacementPhase + Math.PI),
+    );
+
+    // Damping force F = −bv is anti-phase to velocity
+    this.dampingForcePhaseProperty = new DerivedProperty([this.velocityPhaseProperty], (velocityPhase: number) =>
+      wrapAngle(velocityPhase + Math.PI),
+    );
+
+    // ============================================
+    // Mechanical impedance Z = F/v (complex)
     // Analogy: force↔voltage, velocity↔current, damping↔resistance,
     //          mass↔inductance, 1/k↔capacitance
     // ============================================
 
-    // Mechanical reactance: X = mω - k/ω (N·s/m)
-    // Positive above resonance (inertia-dominated, "inductive")
-    // Negative below resonance (stiffness-dominated, "capacitive")
-    // Zero at resonance (purely resistive)
+    // Mechanical reactance: X = mω − k/ω (N·s/m)
     this.mechanicalReactanceProperty = new DerivedProperty(
-      [
-        inputs.massProperty,
-        inputs.springConstantProperty,
-        inputs.drivingFrequencyProperty,
-        inputs.drivingEnabledProperty,
-      ],
-      (m: number, k: number, freqHz: number, enabled: boolean) => {
-        if (!enabled || freqHz < 1e-15) {
-          return 0;
-        }
-        const omega = freqHz * 2 * Math.PI;
-        return m * omega - k / omega;
-      },
+      [massProperty, springConstantProperty, drivingFrequencyProperty, drivingEnabledProperty],
+      (m: number, k: number, freqHz: number, enabled: boolean) => (enabled ? mechanicalReactance(m, k, freqHz) : 0),
     );
 
-    // Impedance magnitude: |Z| = √(b² + (mω - k/ω)²) = √(R² + X²) (N·s/m)
-    // Minimum at resonance where |Z| = b (purely resistive)
+    // Impedance magnitude: |Z| = √(b² + X²), minimum (= b, purely resistive) at resonance
     this.impedanceMagnitudeProperty = new DerivedProperty(
-      [inputs.dampingProperty, this.mechanicalReactanceProperty, inputs.drivingEnabledProperty],
-      (b: number, X: number, enabled: boolean) => {
-        if (!enabled) {
-          return 0;
-        }
-        return Math.sqrt(b * b + X * X);
-      },
+      [dampingProperty, this.mechanicalReactanceProperty, drivingEnabledProperty],
+      (b: number, X: number, enabled: boolean) => (enabled ? Math.sqrt(b * b + X * X) : 0),
     );
 
-    // Impedance phase: ∠Z = φ - π/2 (radians)
-    // ∠Z = 0 at resonance (force and velocity in phase, maximum power transfer)
-    // ∠Z < 0 below resonance (stiffness-dominated, velocity leads force)
-    // ∠Z > 0 above resonance (inertia-dominated, force leads velocity)
+    // Impedance phase: ∠Z = φ − π/2; zero at resonance (force and velocity in phase),
+    // negative below resonance (velocity leads force), positive above it
     this.impedancePhaseProperty = new DerivedProperty(
-      [this.displacementPhaseProperty, inputs.drivingEnabledProperty],
-      (phi: number, enabled: boolean) => {
-        if (!enabled) {
-          return 0;
-        }
-        let phase = phi - Math.PI / 2;
-        while (phase < -Math.PI) {
-          phase += 2 * Math.PI;
-        }
-        while (phase > Math.PI) {
-          phase -= 2 * Math.PI;
-        }
-        return phase;
-      },
+      [this.displacementPhaseProperty, drivingEnabledProperty],
+      (phi: number, enabled: boolean) => (enabled ? wrapAngle(phi - Math.PI / 2) : 0),
     );
 
-    // Power factor: sin(φ) = cos(∠Z) = b/|Z| (dimensionless, [0, 1])
-    // Fraction of apparent power that does real work (absorbed by damping).
-    // 1 at resonance (maximum power absorption), 0 far from resonance.
+    // Power factor: sin(φ) = cos(∠Z) = b/|Z| ∈ [0, 1], the fraction of apparent power absorbed
+    // by damping; 1 at resonance
     this.powerFactorProperty = new DerivedProperty(
-      [this.phaseAngleProperty, inputs.drivingEnabledProperty],
-      (phi: number, enabled: boolean) => {
-        if (!enabled) {
-          return 0;
-        }
-        return Math.sin(phi);
-      },
+      [this.phaseAngleProperty, drivingEnabledProperty],
+      (phi: number, enabled: boolean) => (enabled ? Math.sin(phi) : 0),
     );
 
     // ============================================
-    // Advanced analytical properties
+    // Damping figures
     // ============================================
 
-    // Quality factor: Q = √(mk)/b
-    // Measures how underdamped the oscillator is. Higher Q means sharper resonance.
-    // Q > 0.5 → underdamped, Q = 0.5 → critically damped, Q < 0.5 → overdamped
+    // Quality factor: Q = √(mk)/b (Q > 0.5 underdamped, Q = 0.5 critical, Q < 0.5 overdamped)
     this.qualityFactorProperty = new DerivedProperty(
-      [inputs.massProperty, inputs.springConstantProperty, inputs.dampingProperty],
-      (m: number, k: number, b: number) => {
-        if (b < 1e-15) {
-          return Infinity;
-        }
-        return Math.sqrt(m * k) / b;
-      },
+      [massProperty, springConstantProperty, dampingProperty],
+      (m: number, k: number, b: number) => qualityFactor(m, k, b),
     );
 
-    // Damped angular frequency: ω_d = ω₀√(1 - ζ²)
-    // Only meaningful for underdamped systems (ζ < 1). Returns 0 for critically/overdamped.
+    // Damped angular frequency: ω_d = ω₀√(1 − ζ²)
     this.dampedAngularFrequencyProperty = new DerivedProperty(
-      [inputs.naturalFrequencyProperty, inputs.dampingRatioProperty],
-      (omega0: number, zeta: number) => {
-        const zetaSq = zeta * zeta;
-        if (zetaSq >= 1) {
-          return 0;
-        }
-        return omega0 * Math.sqrt(1 - zetaSq);
-      },
+      [naturalFrequencyProperty, dampingRatioProperty],
+      (omega0: number, zeta: number) => dampedAngularFrequency(omega0, zeta),
     );
 
     // Damped frequency in Hz: f_d = ω_d / (2π)
@@ -345,218 +222,128 @@ export class ResonanceAnalysis {
       (omegaD: number) => omegaD / (2 * Math.PI),
     );
 
-    // Logarithmic decrement: δ = 2πζ/√(1-ζ²)
-    // Ratio of successive peak amplitudes in free decay: A_n/A_{n+1} = e^δ
-    // Only meaningful for underdamped systems (ζ < 1). Returns Infinity for critically/overdamped.
-    this.logarithmicDecrementProperty = new DerivedProperty([inputs.dampingRatioProperty], (zeta: number) => {
-      const zetaSq = zeta * zeta;
-      if (zetaSq >= 1) {
-        return Infinity;
-      }
-      return (2 * Math.PI * zeta) / Math.sqrt(1 - zetaSq);
-    });
+    // Logarithmic decrement: δ = 2πζ/√(1 − ζ²)
+    this.logarithmicDecrementProperty = new DerivedProperty([dampingRatioProperty], (zeta: number) =>
+      logarithmicDecrement(zeta),
+    );
 
     // Decay time constant: τ = 2m/b
-    // The envelope of free oscillations decays as e^{-t/τ}
-    this.decayTimeConstantProperty = new DerivedProperty(
-      [inputs.massProperty, inputs.dampingProperty],
-      (m: number, b: number) => {
-        if (b < 1e-15) {
-          return Infinity;
-        }
-        return (2 * m) / b;
-      },
+    this.decayTimeConstantProperty = new DerivedProperty([massProperty, dampingProperty], (m: number, b: number) =>
+      decayTimeConstant(m, b),
     );
 
-    // Bandwidth (half-power): Δf = f₀/Q
-    // Width of the resonance peak at 1/√2 of maximum amplitude (≈ -3 dB points)
+    // Half-power bandwidth: Δf = f₀/Q
     this.bandwidthProperty = new DerivedProperty(
-      [inputs.naturalFrequencyHzProperty, this.qualityFactorProperty],
-      (f0: number, Q: number) => {
-        if (Q === Infinity) {
-          return 0;
-        }
-        if (!Number.isFinite(Q) || Q < 1e-15) {
-          return f0 > 0 ? Infinity : 0;
-        }
-        return f0 / Q;
-      },
+      [naturalFrequencyHzProperty, this.qualityFactorProperty],
+      (f0: number, Q: number) => halfPowerBandwidth(f0, Q),
     );
 
-    // Steady-state average power dissipated: P_avg = ½bω²X₀²
-    // Time-averaged power absorbed from driver (equals power dissipated by damping)
+    // Peak response frequency: f_peak = f₀√(1 − 2ζ²)
+    this.peakResponseFrequencyProperty = new DerivedProperty(
+      [naturalFrequencyHzProperty, dampingRatioProperty, drivingEnabledProperty],
+      (f0: number, zeta: number, enabled: boolean) => (enabled ? peakResponseFrequency(f0, zeta) : 0),
+    );
+
+    // Peak displacement amplitude: X₀ evaluated at f_peak
+    this.peakDisplacementAmplitudeProperty = new DerivedProperty(
+      [drivingAmplitudeProperty, springConstantProperty, dampingRatioProperty, drivingEnabledProperty],
+      (A: number, k: number, zeta: number, enabled: boolean) => (enabled ? peakDisplacementAmplitude(A, k, zeta) : 0),
+    );
+
+    // ============================================
+    // Steady-state time averages (analytical counterparts to the instantaneous
+    // quantities on ResonanceModel). For x(t) = X₀ sin(ωt − φ): <x²> = X₀²/2, <v²> = ω²X₀²/2.
+    // ============================================
+
+    // Average power dissipated: P_avg = ½bω²X₀² (equals the power absorbed from the driver)
     this.steadyStateAveragePowerProperty = new DerivedProperty(
-      [
-        inputs.dampingProperty,
-        inputs.drivingFrequencyProperty,
-        this.displacementAmplitudeProperty,
-        inputs.drivingEnabledProperty,
-      ],
+      [dampingProperty, drivingFrequencyProperty, this.displacementAmplitudeProperty, drivingEnabledProperty],
       (b: number, freqHz: number, X0: number, enabled: boolean) => {
         if (!enabled) {
           return 0;
         }
-        const omega = freqHz * 2 * Math.PI;
+        const omega = toAngularFrequency(freqHz);
         return 0.5 * b * omega * omega * X0 * X0;
       },
     );
 
-    // Steady-state average total energy: E_avg = ¼(mω² + k)X₀²
-    // Time-averaged energy stored in the oscillator (kinetic + potential)
-    // <KE> = ¼mω²X₀², <PE_spring> = ¼kX₀², total = ¼(mω² + k)X₀²
-    // Note: <KE> = <PE> only at resonance (ω = ω₀). Off-resonance they differ.
+    // Average stored energy: E_avg = ¼(mω² + k)X₀². <KE> = <PE> only at resonance.
     this.steadyStateAverageEnergyProperty = new DerivedProperty(
       [
-        inputs.massProperty,
-        inputs.springConstantProperty,
-        inputs.drivingFrequencyProperty,
+        massProperty,
+        springConstantProperty,
+        drivingFrequencyProperty,
         this.displacementAmplitudeProperty,
-        inputs.drivingEnabledProperty,
+        drivingEnabledProperty,
       ],
       (m: number, k: number, freqHz: number, X0: number, enabled: boolean) => {
         if (!enabled) {
           return 0;
         }
-        const omega = freqHz * 2 * Math.PI;
+        const omega = toAngularFrequency(freqHz);
         return 0.25 * (m * omega * omega + k) * X0 * X0;
       },
     );
 
-    // Peak response frequency: f_peak = f₀√(1 - 2ζ²)
-    // The driving frequency that produces maximum displacement amplitude.
-    // Only exists for ζ < 1/√2. For higher damping, amplitude is maximized at f=0.
-    this.peakResponseFrequencyProperty = new DerivedProperty(
-      [inputs.naturalFrequencyHzProperty, inputs.dampingRatioProperty, inputs.drivingEnabledProperty],
-      (f0: number, zeta: number, enabled: boolean) => {
-        if (!enabled) {
-          return 0;
-        }
-        const term = 1 - 2 * zeta * zeta;
-        if (term <= 0) {
-          return 0; // No resonance peak for ζ ≥ 1/√2
-        }
-        return f0 * Math.sqrt(term);
-      },
-    );
-
-    // Peak displacement amplitude: X₀ evaluated at f_peak
-    // X_peak = F₀ / (2kζ√(1-ζ²)) = A / (2ζ√(1-ζ²))  (for ζ < 1/√2)
-    this.peakDisplacementAmplitudeProperty = new DerivedProperty(
-      [
-        inputs.drivingAmplitudeProperty,
-        inputs.springConstantProperty,
-        inputs.dampingRatioProperty,
-        inputs.drivingEnabledProperty,
-      ],
-      (A: number, k: number, zeta: number, enabled: boolean) => {
-        if (!enabled) {
-          return 0;
-        }
-        const term = 1 - zeta * zeta;
-        if (zeta * zeta >= 0.5 || term <= 0) {
-          // No resonance peak; maximum is at DC. Return static deflection F₀/k = A
-          return A;
-        }
-        const F0 = k * A;
-        return F0 / (2 * k * zeta * Math.sqrt(term));
-      },
-    );
-
-    // Steady-state RMS displacement: X₀/√2
-    // Analytical RMS of sinusoidal steady-state displacement (no transient contribution)
+    // RMS displacement, velocity and acceleration of the sinusoidal steady state (no transient)
     this.steadyStateRmsDisplacementProperty = new DerivedProperty(
       [this.displacementAmplitudeProperty],
       (X0: number) => X0 / Math.SQRT2,
     );
-
-    // Steady-state RMS velocity: ωX₀/√2
-    // Analytical RMS of sinusoidal steady-state velocity
     this.steadyStateRmsVelocityProperty = new DerivedProperty(
       [this.velocityAmplitudeProperty],
       (V0: number) => V0 / Math.SQRT2,
     );
-
-    // Steady-state RMS acceleration: ω²X₀/√2
-    // Analytical RMS of sinusoidal steady-state acceleration
     this.steadyStateRmsAccelerationProperty = new DerivedProperty(
       [this.accelerationAmplitudeProperty],
       (A0: number) => A0 / Math.SQRT2,
     );
 
-    // ============================================
-    // Steady-state time-averaged energy and power
-    // (analytical counterparts to instantaneous numerical properties)
-    // ============================================
-
-    // Steady-state average kinetic energy: <KE> = ¼mω²X₀²
-    // For x(t) = X₀sin(ωt - φ), v(t) = ωX₀cos(ωt - φ), so <v²> = ω²X₀²/2
-    // Counterpart to instantaneous kineticEnergyProperty (½mv²)
+    // Average kinetic energy: <KE> = ¼mω²X₀²
     this.steadyStateKineticEnergyProperty = new DerivedProperty(
-      [
-        inputs.massProperty,
-        inputs.drivingFrequencyProperty,
-        this.displacementAmplitudeProperty,
-        inputs.drivingEnabledProperty,
-      ],
+      [massProperty, drivingFrequencyProperty, this.displacementAmplitudeProperty, drivingEnabledProperty],
       (m: number, freqHz: number, X0: number, enabled: boolean) => {
         if (!enabled) {
           return 0;
         }
-        const omega = freqHz * 2 * Math.PI;
+        const omega = toAngularFrequency(freqHz);
         return 0.25 * m * omega * omega * X0 * X0;
       },
     );
 
-    // Steady-state average spring potential energy: <PE_spring> = ¼kX₀²
-    // For x(t) = X₀sin(ωt - φ), <x²> = X₀²/2
-    // Counterpart to instantaneous springPotentialEnergyProperty (½kx²)
+    // Average spring potential energy: <PE_spring> = ¼kX₀²
     this.steadyStatePotentialEnergyProperty = new DerivedProperty(
-      [inputs.springConstantProperty, this.displacementAmplitudeProperty, inputs.drivingEnabledProperty],
-      (k: number, X0: number, enabled: boolean) => {
-        if (!enabled) {
-          return 0;
-        }
-        return 0.25 * k * X0 * X0;
-      },
+      [springConstantProperty, this.displacementAmplitudeProperty, drivingEnabledProperty],
+      (k: number, X0: number, enabled: boolean) => (enabled ? 0.25 * k * X0 * X0 : 0),
     );
 
-    // Steady-state average driving power: <P_drive> = ½F₀ωX₀sin(φ)
-    // Time-averaged power input from the driver.
-    // In steady state this equals the time-averaged dissipation ½bω²X₀²
-    // (energy balance: all input power is dissipated by damping).
-    // Counterpart to instantaneous drivingPowerProperty (F_drive·v)
+    // Average driving power: <P_drive> = ½F₀ωX₀sin(φ); in steady state it equals the damping
+    // dissipation ½bω²X₀²
     this.steadyStateDrivingPowerProperty = new DerivedProperty(
       [
         this.forceAmplitudeProperty,
-        inputs.drivingFrequencyProperty,
+        drivingFrequencyProperty,
         this.displacementAmplitudeProperty,
         this.phaseAngleProperty,
-        inputs.drivingEnabledProperty,
+        drivingEnabledProperty,
       ],
       (F0: number, freqHz: number, X0: number, phi: number, enabled: boolean) => {
         if (!enabled) {
           return 0;
         }
-        const omega = freqHz * 2 * Math.PI;
+        const omega = toAngularFrequency(freqHz);
         return 0.5 * F0 * omega * X0 * Math.sin(phi);
       },
     );
 
-    // Steady-state average damping power: <P_damp> = -½bω²X₀²
-    // Time-averaged power removed by damping (always non-positive).
-    // Counterpart to instantaneous dampingPowerProperty (-bv²)
+    // Average damping power: <P_damp> = −½bω²X₀² (non-positive)
     this.steadyStateDampingPowerProperty = new DerivedProperty(
-      [
-        inputs.dampingProperty,
-        inputs.drivingFrequencyProperty,
-        this.displacementAmplitudeProperty,
-        inputs.drivingEnabledProperty,
-      ],
+      [dampingProperty, drivingFrequencyProperty, this.displacementAmplitudeProperty, drivingEnabledProperty],
       (b: number, freqHz: number, X0: number, enabled: boolean) => {
         if (!enabled) {
           return 0;
         }
-        const omega = freqHz * 2 * Math.PI;
+        const omega = toAngularFrequency(freqHz);
         return -0.5 * b * omega * omega * X0 * X0;
       },
     );

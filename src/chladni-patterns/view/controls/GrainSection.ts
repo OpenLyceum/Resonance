@@ -5,7 +5,7 @@
  * Includes grain count selection, actual count display, and replenish button.
  */
 
-import { DerivedProperty, type TReadOnlyProperty } from "scenerystack/axon";
+import { DerivedProperty, PatternStringProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { HBox, type Node, Text, VBox } from "scenerystack/scenery";
 import type { ComboBoxItem } from "scenerystack/sun";
 import { AquaRadioButtonGroup, ComboBox, TextPushButton } from "scenerystack/sun";
@@ -60,13 +60,14 @@ export class GrainSection extends VBox {
     });
 
     // --- Actual Grain Count Display ---
-    const actualCountText = new Text("", {
+    const actualCountStringProperty = new PatternStringProperty(
+      chladniStrings.actualGrainCountPatternStringProperty,
+      { count: model.actualParticleCountProperty },
+      { maps: { count: (count: number) => count.toLocaleString() } },
+    );
+    const actualCountText = new Text(actualCountStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
       fill: ResonanceColors.textProperty,
-    });
-
-    model.actualParticleCountProperty.link((count) => {
-      actualCountText.string = `(${count.toLocaleString()})`;
     });
 
     // --- Replenish Button ---

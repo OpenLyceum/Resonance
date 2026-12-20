@@ -111,22 +111,15 @@ export function createResonatorCountControl(model: BaseOscillatorScreenModel): N
     delta: 1,
     decimalPlaces: 0,
     minorTickSpacing: 1,
-    majorTicks: [
-      {
-        value: 1,
-        label: new Text("1", {
+    majorTicks: [ResonanceConstants.RESONATOR_COUNT_RANGE.min, ResonanceConstants.RESONATOR_COUNT_RANGE.max].map(
+      (value) => ({
+        value,
+        label: new Text(toFixed(value, 0), {
           font: ResonanceConstants.TICK_LABEL_FONT,
           fill: ResonanceColors.textProperty,
         }),
-      },
-      {
-        value: 10,
-        label: new Text("10", {
-          font: ResonanceConstants.TICK_LABEL_FONT,
-          fill: ResonanceColors.textProperty,
-        }),
-      },
-    ],
+      }),
+    ),
   });
 }
 
@@ -302,15 +295,23 @@ export function createNaturalFrequencyReadout(model: BaseOscillatorScreenModel):
   });
 
   // Initialize with first resonator's frequency
-  const freq = model.getResonatorModel(0).naturalFrequencyHzProperty.value;
-  const valueWithUnit = StringUtils.fillIn(unitStrings.hertzPatternStringProperty, { value: toFixed(freq, 3) });
-  naturalFrequencyText.string = `${controlStrings.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
+  naturalFrequencyText.string = formatNaturalFrequency(model.getResonatorModel(0).naturalFrequencyHzProperty.value);
 
   const naturalFrequencyBox = new AlignBox(naturalFrequencyText, {
     alignBounds: new Bounds2(0, 0, ResonanceConstants.SEPARATOR_WIDTH, 0),
   });
 
   return { naturalFrequencyText, naturalFrequencyBox };
+}
+
+/**
+ * The natural-frequency readout text, e.g. "frequency = 1.592 Hz", in the current locale.
+ */
+export function formatNaturalFrequency(frequencyHz: number): string {
+  return StringUtils.fillIn(controlStrings.naturalFrequencyReadoutPatternStringProperty, {
+    label: controlStrings.frequencyEqualsStringProperty,
+    value: StringUtils.fillIn(unitStrings.hertzPatternStringProperty, { value: toFixed(frequencyHz, 3) }),
+  });
 }
 
 /**

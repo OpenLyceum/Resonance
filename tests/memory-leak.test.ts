@@ -100,6 +100,7 @@ const panelLinkedProperties = (model: MultipleOscillatorsModel | SingleOscillato
   controlStrings.rulerStringProperty,
   controlStrings.traceStringProperty,
   controlStrings.frequencyEqualsStringProperty,
+  controlStrings.naturalFrequencyReadoutPatternStringProperty,
   unitStrings.hertzPatternStringProperty,
   panelA11y.labelStringProperty,
   panelA11y.resonatorSelectorLabelStringProperty,

@@ -20,9 +20,8 @@
  */
 
 import { type NumberProperty, Property } from "scenerystack/axon";
-import { type Bounds2, toFixed } from "scenerystack/dot";
+import type { Bounds2 } from "scenerystack/dot";
 import { optionize } from "scenerystack/phet-core";
-import { StringUtils } from "scenerystack/phetcommon";
 import { type HBox, Line, type Node, type Text, VBox, VStrut } from "scenerystack/scenery";
 import type { NumberControl } from "scenerystack/scenery-phet";
 import { Panel, type PanelOptions } from "scenerystack/sun";
@@ -46,6 +45,7 @@ import {
   createPresetControls,
   createResonatorCountControl,
   createResonatorSelectionControls,
+  formatNaturalFrequency,
 } from "./OscillatorParameterControls.js";
 
 const controlStrings = StringManager.getInstance().getControlStrings();
@@ -407,9 +407,9 @@ export class OscillatorControlPanel extends Panel {
   private setupNaturalFrequencySync(): void {
     const updateNaturalFrequency = () => {
       const index = this.model.selectedResonatorIndexProperty.value;
-      const freq = this.model.getResonatorModel(index).naturalFrequencyHzProperty.value;
-      const valueWithUnit = StringUtils.fillIn(unitStrings.hertzPatternStringProperty, { value: toFixed(freq, 3) });
-      this.naturalFrequencyText.string = `${controlStrings.frequencyEqualsStringProperty.value} ${valueWithUnit}`;
+      this.naturalFrequencyText.string = formatNaturalFrequency(
+        this.model.getResonatorModel(index).naturalFrequencyHzProperty.value,
+      );
     };
 
     this.listenerTracker.link(this.model.selectedResonatorIndexProperty, updateNaturalFrequency);
@@ -420,6 +420,7 @@ export class OscillatorControlPanel extends Panel {
     // Also update when locale changes (string properties update)
     this.listenerTracker.link(unitStrings.hertzPatternStringProperty, updateNaturalFrequency);
     this.listenerTracker.link(controlStrings.frequencyEqualsStringProperty, updateNaturalFrequency);
+    this.listenerTracker.link(controlStrings.naturalFrequencyReadoutPatternStringProperty, updateNaturalFrequency);
   }
 
   public reset(): void {

@@ -21,12 +21,13 @@ First three screens share `BaseOscillatorScreenModel` / `BaseOscillatorScreenVie
 
 | Area | Location |
 |---|---|
-| Oscillator physics | `src/common/model/ResonanceModel.ts`, `ResonanceAnalysis.ts` (closed-form response), `BaseModel.ts`; `src/ResonanceConstants.ts` |
+| Oscillator physics | `src/common/model/ResonanceModel.ts`, `ResonanceAnalysis.ts` (closed-form response Properties), `resonanceFormulas.ts` (the pure formulas behind them), `ResonancePresets.ts`, `BaseModel.ts`; `src/ResonanceConstants.ts` |
 | ODE solvers | `src/common/model/{RungeKutta,AdaptiveRK45,Analytical}Solver.ts`, `ODESolver.ts` |
 | Frequency sweep | `FrequencySweepController.ts`, `SweepButton.ts` |
-| Trace / graph | `OscillatorTraceNode.ts`, `TraceDataModel.ts`, `src/common/view/graph/ConfigurableGraph.ts` |
-| Chladni | `src/chladni-patterns/model/`, `src/chladni-patterns/view/`, `src/chladni-patterns/model/ChladniConstants.ts`, `ResonanceCurveCalculator.ts`, `ResonanceSonification.ts` |
-| Keyboard | `ChladniHotkeyData.ts` (shared by `ChladniScreenView`'s global `KeyboardListener` and `ChladniKeyboardHelpContent`); oscillator screens use `ResonanceKeyboardHelpContent` |
+| Oscillator view | `BaseOscillatorScreenView.ts` composes `OscillatorDriverLinkage.ts`, `OscillatorResonatorsNode.ts`, `OscillatorRulerNode.ts`, `addOscillatorContextResponses.ts` and `createOscillatorGraph.ts` (all in `src/common/view/`) |
+| Trace / graph | `OscillatorTraceNode.ts`, `TraceDataModel.ts`, `src/common/view/graph/ConfigurableGraph.ts` (with `GraphAxisLabels.ts`, `GraphControlButtons.ts`, `graphGridAndTicks.ts`) |
+| Chladni | `src/chladni-patterns/model/`, `src/chladni-patterns/view/`, `src/chladni-patterns/model/ChladniConstants.ts`, `ResonanceCurveCalculator.ts`, `ResonanceSonification.ts`; `ChladniScreenView.ts` composes `ChladniResizeHandle.ts`, `createChladniPlaybackControls.ts`, `addChladniKeyboardControls.ts` and `addChladniContextResponses.ts` |
+| Keyboard | `ChladniHotkeyData.ts` (shared by the global `KeyboardListener` in `addChladniKeyboardControls.ts` and `ChladniKeyboardHelpContent`); oscillator screens use `ResonanceKeyboardHelpContent` |
 | Colors / i18n | `ResonanceColors.ts`, `src/i18n/strings_{en,es,fr}.json`, `StringManager.ts` |
 
 ## Model
@@ -57,6 +58,7 @@ None. This sim follows the template, the compliance audit and the skill probes w
 | Path | Purpose |
 |---|---|
 | `tests/common/model/ResonanceModel.test.ts` | Core oscillator model |
+| `tests/common/model/resonanceFormulas.test.ts` | Closed-form response formulas |
 | `tests/common/model/BaseModel.test.ts` | Shared model base |
 | `tests/common/model/ODESolvers.test.ts` | Numerical integrators |
 | `tests/common/model/AnalyticalSolver.test.ts` | Analytic reference paths |
@@ -82,5 +84,9 @@ runs the suite when a `test` script is present.
 ## Development notes
 
 - **New oscillator screen:** extend `BaseOscillatorScreenModel` / `BaseOscillatorScreenView`;
-  register in `main.ts`.
+  register in `main.ts`. Pass `showTrace: false` in the view options to hide the trace checkbox
+  (as Multiple Oscillators does).
 - **Graph layer:** `ConfigurableGraph` + `PlottableProperty` drive phase-space and trace displays.
+  Oscillator screens build one with `createConfigurableGraphSetup()`. Axis titles fill
+  `controls.graphAxisLabelPattern`; the toolbar buttons are PDOM buttons named from
+  `a11y.common.controls.graphButtons`.

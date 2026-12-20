@@ -24,19 +24,29 @@ src/common/model/
   ├─ BaseModel.ts                 composes TimeModel; dt capping, solver strategy
   ├─ ResonanceModel.ts            single driven damped oscillator (state, forces, energies)
   ├─ ResonanceAnalysis.ts         closed-form steady state, impedance, Q/bandwidth (`model.analysis`)
+  ├─ resonanceFormulas.ts         pure closed-form formulas behind ResonanceAnalysis
+  ├─ ResonancePresets.ts          named mass/spring/damping presets
   ├─ BaseOscillatorScreenModel.ts 1–10 ResonanceModel instances, sweep, shared driver params
   ├─ RungeKuttaSolver.ts, AdaptiveRK45Solver.ts, AnalyticalSolver.ts
   └─ FrequencySweepController.ts, TraceDataModel.ts, MeasurementLineModel.ts
 
 src/common/view/
-  ├─ BaseOscillatorScreenView.ts  driver plate, springs, masses, ruler, control panel
+  ├─ BaseOscillatorScreenView.ts  lays out the oscillator screen; composes the pieces below
+  ├─ OscillatorDriverLinkage.ts   connection rod, rod marker and driver plate
+  ├─ OscillatorResonatorsNode.ts  spring and mass nodes, positioned from the model
+  ├─ OscillatorRulerNode.ts       draggable vertical ruler
+  ├─ addOscillatorContextResponses.ts, createOscillatorGraph.ts
   ├─ OscillatorControlPanel.ts    presets combo, parameter controls, sweep button (full dispose)
   ├─ OscillatorScreenSummaryContent.ts, ResonanceKeyboardHelpContent.ts
-  └─ graph/ConfigurableGraph.ts, GraphControlsPanel.ts, GraphInteractionHandler.ts, PlottableProperty.ts
+  └─ graph/ConfigurableGraph.ts, GraphAxisLabels.ts, GraphControlButtons.ts, graphGridAndTicks.ts,
+         GraphControlsPanel.ts, GraphInteractionHandler.ts, PlottableProperty.ts
 
 src/chladni-patterns/
   ├─ model/ChladniModel.ts        coordinates ModalCalculator, ParticleManager, sweep, curve cache
-  └─ view/                        Canvas/WebGL renderers, ExcitationMarkerNode, sonification, control panel
+  └─ view/ChladniScreenView.ts    composes ChladniResizeHandle, createChladniPlaybackControls,
+                                  addChladniKeyboardControls, addChladniContextResponses; the rest of
+                                  view/ holds Canvas/WebGL renderers, ExcitationMarkerNode,
+                                  sonification and the control panel
 ```
 
 Data flows Model → View through AXON `Property` objects. Model +y is up; views subtract through
@@ -54,8 +64,8 @@ Data flows Model → View through AXON `Property` objects. Model +y is up; views
   precompute via `requestAnimationFrame` with version guard — background cache only, never partial
   reads in physics.
 - **Chladni keyboard shortcuts.** Bindings live in `ChladniHotkeyData.ts`, shared by
-  `ChladniScreenView`'s global `KeyboardListener` (scenery enables it only while that screen is
-  displayed) and `ChladniKeyboardHelpContent`. Space and the arrow keys are skipped while a PDOM
+  the global `KeyboardListener` in `addChladniKeyboardControls.ts` (scenery enables it only while
+  the Chladni screen is displayed) and `ChladniKeyboardHelpContent`. Space and the arrow keys are skipped while a PDOM
   control has focus, since the focused control owns them. The oscillator screens have no
   screen-level hotkeys; `ResonanceKeyboardHelpContent` documents only drag and slider input.
 - **Localized material names.** `Material.name` is an English identifier; user-visible text goes
@@ -67,13 +77,14 @@ Data flows Model → View through AXON `Property` objects. Model +y is up; views
   overriding `?solverType`, `?rendererType`, or `?showModalControls` defaults. Chladni renderers
   require initialized render state, and `ResonanceModel.ts` checks oscillator state vectors at model
   boundaries.
-- **Chladni interaction details.** `ChladniScreenView.ts` uses `Color.TRANSPARENT` for the plate
+- **Chladni interaction details.** `ChladniResizeHandle.ts` uses `Color.TRANSPARENT` for the plate
   resize-handle hit area (no hardcoded color carve-out), and `ExcitationMarkerNode.ts` derives its
   keyboard drag bounds directly from the current plate dimensions.
 - **Disposal and touch safety.** `OscillatorControlPanel.ts` tracks links built by its static
   helpers through its `ListenerTracker` and disposes all controls and combo-box list parents on
   `dispose()`. `ConfigurableGraph.ts`, `GraphControlsPanel.ts`, and `GraphInteractionHandler.ts`
-  follow an `attach()`/`dispose()` lifecycle so global color/string links are released;
+  follow an `attach()`/`dispose()` lifecycle so global color/string links are released, and
+  `GraphAxisLabels.ts` unlinks the localized axis-title pattern and quantity names on `dispose()`;
   `GraphInteractionHandler.ts` also clamps the pinch-zoom finger distance divisor to at least 1 px
   so two touching fingers cannot divide by zero.
 
@@ -114,7 +125,7 @@ npm run check:architecture && npm run check:unused
 ```
 
 `tests/memory-leak.test.ts` covers `ListenerTracker`, `OscillatorControlPanel`, `ConfigurableGraph`,
-`GraphControlsPanel`, `GraphInteractionHandler`, `ChladniModel`, `ChladniVisualizationNode`,
+`GraphControlsPanel`, `GraphInteractionHandler`, `GraphAxisLabels`, `ChladniModel`, `ChladniVisualizationNode`,
 `CanvasParticleRenderer`, `OscillatorVectorNode`, and the oscillator screen models. Key physics
 invariants tested: f₀ = (1/2π)√(k/m), critical damping b = 2√(mk), solver agreement, state-vector
 boundary checks, and energy behavior without drive/damping.

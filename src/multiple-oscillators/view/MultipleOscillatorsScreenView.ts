@@ -4,20 +4,23 @@
  * (trace is not useful with multiple resonators).
  */
 
+import { type EmptySelfOptions, optionize, type StrictOmit } from "scenerystack/phet-core";
 import {
   BaseOscillatorScreenView,
   type BaseOscillatorScreenViewOptions,
 } from "../../common/view/BaseOscillatorScreenView.js";
-import type { OscillatorControlPanelOptions } from "../../common/view/OscillatorControlPanel.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { MultipleOscillatorsModel } from "../model/MultipleOscillatorsModel.js";
 
-export class MultipleOscillatorsScreenView extends BaseOscillatorScreenView {
-  public constructor(model: MultipleOscillatorsModel, providedOptions?: BaseOscillatorScreenViewOptions) {
-    super(model, StringManager.getInstance().getMultipleOscillatorsA11yStrings(), providedOptions);
-  }
+export type MultipleOscillatorsScreenViewOptions = StrictOmit<BaseOscillatorScreenViewOptions, "showTrace">;
 
-  protected override getControlPanelOptions(): Partial<OscillatorControlPanelOptions> {
-    return { showTrace: false };
+export class MultipleOscillatorsScreenView extends BaseOscillatorScreenView {
+  public constructor(model: MultipleOscillatorsModel, providedOptions?: MultipleOscillatorsScreenViewOptions) {
+    const options = optionize<
+      MultipleOscillatorsScreenViewOptions,
+      EmptySelfOptions,
+      BaseOscillatorScreenViewOptions
+    >()({ showTrace: false }, providedOptions);
+    super(model, StringManager.getInstance().getMultipleOscillatorsA11yStrings(), options);
   }
 }

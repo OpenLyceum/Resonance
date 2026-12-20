@@ -16,6 +16,13 @@ import type { PhaseAnalysisModel } from "../model/PhaseAnalysisModel.js";
 
 const controlStrings = StringManager.getInstance().getControlStrings();
 
+// ===== Graph layout (view px), in the upper-left area of the screen =====
+const GRAPH_WIDTH = 350;
+const GRAPH_HEIGHT = 250;
+const GRAPH_LEFT_MARGIN = 20;
+const GRAPH_TOP_MARGIN = 60; // leaves room for the checkbox, header bar and title above
+const GRAPH_CHECKBOX_TOP_MARGIN = 10;
+
 export type PhaseAnalysisScreenViewOptions = BaseOscillatorScreenViewOptions;
 
 export class PhaseAnalysisScreenView extends BaseOscillatorScreenView {
@@ -158,20 +165,20 @@ export class PhaseAnalysisScreenView extends BaseOscillatorScreenView {
       plottableProperties,
       initialXIndex: 0, // Time
       initialYIndex: 2, // Velocity
-      graphWidth: 350,
-      graphHeight: 250,
+      graphWidth: GRAPH_WIDTH,
+      graphHeight: GRAPH_HEIGHT,
       initiallyVisible: true,
     });
 
     this.configurableGraph = graph;
 
     // Position the graph in the upper-left area of the screen
-    this.configurableGraph.x = this.layoutBounds.left + 20;
-    this.configurableGraph.y = this.layoutBounds.top + 60;
+    this.configurableGraph.x = this.layoutBounds.left + GRAPH_LEFT_MARGIN;
+    this.configurableGraph.y = this.layoutBounds.top + GRAPH_TOP_MARGIN;
 
     // Position the checkbox above the graph
-    checkbox.left = this.layoutBounds.left + 20;
-    checkbox.top = this.layoutBounds.top + 10;
+    checkbox.left = this.layoutBounds.left + GRAPH_LEFT_MARGIN;
+    checkbox.top = this.layoutBounds.top + GRAPH_CHECKBOX_TOP_MARGIN;
   }
 
   public override step(dt: number): void {

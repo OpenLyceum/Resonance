@@ -21,6 +21,21 @@ import { OscillatorVectorNode } from "./OscillatorVectorNode.js";
 
 const controlStrings = StringManager.getInstance().getControlStrings();
 
+// ===== Graph layout (view px) =====
+// The graph fills the space right of the mass and left of the control panel, from just below
+// the panel top down to just above the driver plate, up to a maximum size.
+const GRAPH_MAX_WIDTH = 350;
+const GRAPH_MAX_HEIGHT = 300;
+const GRAPH_MARGIN_AFTER_MASS = 60;
+const GRAPH_MARGIN_BEFORE_CONTROL_PANEL = 20;
+const GRAPH_MARGIN_ABOVE_DRIVER = 40;
+
+/** Room above the graph for its header bar and "(Y vs X)" title. */
+const GRAPH_HEADER_OFFSET = 60;
+
+/** Gap between the vector control panel and the Graph checkbox below it. */
+const GRAPH_CHECKBOX_TOP_MARGIN = 10;
+
 export type SingleOscillatorScreenViewOptions = BaseOscillatorScreenViewOptions;
 
 export class SingleOscillatorScreenView extends BaseOscillatorScreenView {
@@ -48,8 +63,8 @@ export class SingleOscillatorScreenView extends BaseOscillatorScreenView {
       appliedForceVisibleProperty: this.vectorControlPanel.appliedForceVisibleProperty,
     });
 
-    // Add vector node to the resonators container so it appears with the mass
-    this.resonatorsContainer.addChild(this.vectorNode);
+    // Add vector node to the resonators node so it appears with the mass
+    this.resonatorsNode.addChild(this.vectorNode);
 
     // Initial vector position update
     this.updateVectorPosition();
@@ -99,16 +114,18 @@ export class SingleOscillatorScreenView extends BaseOscillatorScreenView {
     // - Right of the mass (mass is at layoutBounds.centerX + DRIVER_CENTER_X_OFFSET)
     // - Left of the control panel
     const massAreaRight =
-      this.layoutBounds.centerX + ResonanceConstants.DRIVER_CENTER_X_OFFSET + ResonanceConstants.MAX_MASS_SIZE / 2 + 60; // margin after mass
-    const controlPanelLeft = this.controlPanel.left - 20; // margin before control panel
-    const graphWidth = Math.min(350, controlPanelLeft - massAreaRight);
+      this.layoutBounds.centerX +
+      ResonanceConstants.DRIVER_CENTER_X_OFFSET +
+      ResonanceConstants.MAX_MASS_SIZE / 2 +
+      GRAPH_MARGIN_AFTER_MASS;
+    const controlPanelLeft = this.controlPanel.left - GRAPH_MARGIN_BEFORE_CONTROL_PANEL;
+    const graphWidth = Math.min(GRAPH_MAX_WIDTH, controlPanelLeft - massAreaRight);
 
     // Calculate height: from control panel top to above driver plate
-    const graphHeaderOffset = 60;
     const driverPlateTopViewY = this.modelViewTransform.modelToViewY(ResonanceConstants.DRIVER_PLATE_REST_MODEL_Y);
-    const graphTop = this.controlPanel.top + graphHeaderOffset;
-    const graphBottom = driverPlateTopViewY - 40; // margin above driver
-    const graphHeight = Math.min(300, graphBottom - graphTop);
+    const graphTop = this.controlPanel.top + GRAPH_HEADER_OFFSET;
+    const graphBottom = driverPlateTopViewY - GRAPH_MARGIN_ABOVE_DRIVER;
+    const graphHeight = Math.min(GRAPH_MAX_HEIGHT, graphBottom - graphTop);
 
     // Create graph, checkbox, and combo box parent via shared helper
     const { graph, checkbox } = this.createConfigurableGraphSetup({
@@ -127,7 +144,7 @@ export class SingleOscillatorScreenView extends BaseOscillatorScreenView {
 
     // Position the checkbox below the vector control panel
     checkbox.left = this.vectorControlPanel.left;
-    checkbox.top = this.vectorControlPanel.bottom + 10;
+    checkbox.top = this.vectorControlPanel.bottom + GRAPH_CHECKBOX_TOP_MARGIN;
   }
 
   /**
@@ -135,7 +152,7 @@ export class SingleOscillatorScreenView extends BaseOscillatorScreenView {
    * The vectors originate from the bottom of the mass (the spring connection point).
    */
   private updateVectorPosition(): void {
-    const massNode = this.massNodes[0];
+    const massNode = this.resonatorsNode.massNodes[0];
     if (massNode) {
       // Get the bottom of the mass node in parent coordinates
       // massNode.y is already the bottom of the mass (local origin is at bottom)

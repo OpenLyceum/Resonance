@@ -7,7 +7,7 @@
  * soundManager owns the audio graph and the master sound toggle.
  */
 
-import { DerivedProperty, Property, type TReadOnlyProperty } from "scenerystack/axon";
+import { BooleanProperty, DerivedProperty, Property, type TReadOnlyProperty } from "scenerystack/axon";
 import { SoundGenerator, soundManager } from "scenerystack/tambo";
 import type { ChladniModel } from "../model/ChladniModel.js";
 
@@ -36,7 +36,7 @@ export class ResonanceSonification extends SoundGenerator {
   private readonly model: ChladniModel;
   private oscillator: OscillatorNode | null = null;
 
-  public readonly isAtResonanceProperty: Property<boolean>;
+  public readonly isAtResonanceProperty: BooleanProperty;
   public readonly normalizedStrengthProperty: Property<number>;
 
   private maxStrength = 1;
@@ -48,7 +48,7 @@ export class ResonanceSonification extends SoundGenerator {
     soundManager.addSoundGenerator(this);
 
     this.normalizedStrengthProperty = new Property<number>(0);
-    this.isAtResonanceProperty = new Property<boolean>(false);
+    this.isAtResonanceProperty = new BooleanProperty(false);
 
     audioEnabledProperty.link((enabled) => {
       this.enabledProperty.value = enabled;

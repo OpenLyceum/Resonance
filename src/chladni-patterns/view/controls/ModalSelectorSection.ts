@@ -5,7 +5,7 @@
  * Includes checkbox to show modal shape overlay and controls for selecting the mode (m, n).
  */
 
-import { NumberProperty, Property } from "scenerystack/axon";
+import { BooleanProperty, NumberProperty, Property } from "scenerystack/axon";
 import { Range } from "scenerystack/dot";
 import { HBox, Text, VBox } from "scenerystack/scenery";
 import { Checkbox, NumberSpinner } from "scenerystack/sun";
@@ -26,7 +26,7 @@ export class ModalSelectorSection extends VBox {
   /**
    * Property controlling whether the modal shape visualization is shown.
    */
-  public readonly showModalShapeProperty: Property<boolean>;
+  public readonly showModalShapeProperty: BooleanProperty;
 
   /**
    * Property containing the currently selected mode (m, n).
@@ -39,7 +39,7 @@ export class ModalSelectorSection extends VBox {
 
   public constructor() {
     // Create properties with default values
-    const showModalShapeProperty = new Property<boolean>(false);
+    const showModalShapeProperty = new BooleanProperty(false);
     const selectedModeProperty = new Property<ModeSelection>({ m: 1, n: 1 });
 
     // Internal properties for individual mode numbers

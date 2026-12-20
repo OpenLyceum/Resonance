@@ -5,7 +5,7 @@
  * Uses modular section components for better organization.
  */
 
-import type { Property, TReadOnlyProperty } from "scenerystack/axon";
+import type { BooleanProperty, Property, TReadOnlyProperty } from "scenerystack/axon";
 import type { Bounds2 } from "scenerystack/dot";
 import { Line, Node, VBox } from "scenerystack/scenery";
 import { Panel } from "scenerystack/sun";
@@ -35,27 +35,27 @@ export class ChladniControlPanel extends Panel {
   /**
    * Property controlling the visibility of the resonance curve graph.
    */
-  public readonly showResonanceCurveProperty: Property<boolean>;
+  public readonly showResonanceCurveProperty: BooleanProperty;
 
   /**
    * Property controlling the visibility of the ruler.
    */
-  public readonly showRulerProperty: Property<boolean>;
+  public readonly showRulerProperty: BooleanProperty;
 
   /**
    * Property controlling the visibility of the grid.
    */
-  public readonly showGridProperty: Property<boolean>;
+  public readonly showGridProperty: BooleanProperty;
 
   /**
    * Property controlling the visibility of the displacement colormap.
    */
-  public readonly showColormapProperty: Property<boolean>;
+  public readonly showColormapProperty: BooleanProperty;
 
   /**
    * Property controlling whether modal shape visualization is enabled.
    */
-  public readonly showModalShapeProperty: Property<boolean>;
+  public readonly showModalShapeProperty: BooleanProperty;
 
   /**
    * Property containing the currently selected mode (m, n).

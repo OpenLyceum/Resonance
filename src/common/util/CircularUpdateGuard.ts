@@ -20,13 +20,13 @@
  * ```
  */
 export class CircularUpdateGuard {
-  private _isUpdating = false;
+  private updating = false;
 
   /**
    * Returns true if currently inside a guarded callback.
    */
   public get isUpdating(): boolean {
-    return this._isUpdating;
+    return this.updating;
   }
 
   /**
@@ -35,15 +35,15 @@ export class CircularUpdateGuard {
    * @returns true if the callback was executed, false if skipped due to reentrant call
    */
   public run(callback: () => void): boolean {
-    if (this._isUpdating) {
+    if (this.updating) {
       return false;
     }
-    this._isUpdating = true;
+    this.updating = true;
     try {
       callback();
       return true;
     } finally {
-      this._isUpdating = false;
+      this.updating = false;
     }
   }
 }

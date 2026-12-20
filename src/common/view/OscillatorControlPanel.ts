@@ -19,7 +19,7 @@
  * - Phase Analysis
  */
 
-import { type NumberProperty, Property } from "scenerystack/axon";
+import { BooleanProperty, type NumberProperty, type Property } from "scenerystack/axon";
 import type { Bounds2 } from "scenerystack/dot";
 import { optionize } from "scenerystack/phet-core";
 import { type HBox, Line, type Node, type Text, VBox, VStrut } from "scenerystack/scenery";
@@ -80,7 +80,7 @@ export class OscillatorControlPanel extends Panel {
    */
   public readonly presetComboBoxListParent: Node;
 
-  public readonly gravityEnabledProperty: Property<boolean>;
+  public readonly gravityEnabledProperty: BooleanProperty;
   public readonly rulerVisibleProperty: Property<boolean>;
   public readonly gridVisibleProperty: Property<boolean>;
   public readonly traceEnabledProperty: Property<boolean>;
@@ -139,8 +139,6 @@ export class OscillatorControlPanel extends Panel {
 
     const { singleOscillatorMode, showTrace, ...panelOptions } = options;
 
-    // Store model reference for use in methods
-    const tempModel = model;
     const listenerTracker = new ListenerTracker();
 
     // --- Create all controls using extracted methods ---
@@ -150,13 +148,13 @@ export class OscillatorControlPanel extends Panel {
       presetBox,
       presetComboBoxListParent,
       presetProperty: _presetProperty,
-    } = createPresetControls(tempModel, singleOscillatorMode);
+    } = createPresetControls(model, singleOscillatorMode);
 
-    const gravityEnabledProperty = OscillatorControlPanel.createGravityProperty(tempModel);
+    const gravityEnabledProperty = OscillatorControlPanel.createGravityProperty(model);
 
-    const resonatorCountControl = createResonatorCountControl(tempModel);
+    const resonatorCountControl = createResonatorCountControl(model);
 
-    const { configBox, comboBoxListParent } = createConfigurationControls(tempModel);
+    const { configBox, comboBoxListParent } = createConfigurationControls(model);
 
     // Measure configBox size to create matching strut for layout preservation
     // Add to temporary container to force layout calculation
@@ -173,17 +171,17 @@ export class OscillatorControlPanel extends Panel {
       children: [configBox, configBoxStrut],
     });
     // Initially show configBox if count > 1, otherwise show strut
-    configBox.visible = tempModel.resonatorCountProperty.value > 1;
+    configBox.visible = model.resonatorCountProperty.value > 1;
     configBoxStrut.visible = !configBox.visible;
 
-    const { resonatorSelectionBox } = createResonatorSelectionControls(tempModel, listenerTracker);
+    const { resonatorSelectionBox } = createResonatorSelectionControls(model, listenerTracker);
 
     const { massControl, springConstantControl, displayMassProperty, displaySpringConstantProperty } =
-      createMassSpringControls(tempModel);
+      createMassSpringControls(model);
 
-    const { naturalFrequencyText, naturalFrequencyBox } = createNaturalFrequencyReadout(tempModel);
+    const { naturalFrequencyText, naturalFrequencyBox } = createNaturalFrequencyReadout(model);
 
-    const dampingControl = createDampingControl(tempModel);
+    const dampingControl = createDampingControl(model);
 
     const gravityBox = createGravityToggle(gravityEnabledProperty);
 
@@ -299,8 +297,8 @@ export class OscillatorControlPanel extends Panel {
   /**
    * Creates the gravity enabled property that syncs with the model.
    */
-  private static createGravityProperty(model: BaseOscillatorScreenModel): Property<boolean> {
-    const gravityEnabledProperty = new Property<boolean>(model.resonanceModel.gravityProperty.value > 0);
+  private static createGravityProperty(model: BaseOscillatorScreenModel): BooleanProperty {
+    const gravityEnabledProperty = new BooleanProperty(model.resonanceModel.gravityProperty.value > 0);
     gravityEnabledProperty.link((enabled: boolean) => {
       model.resonanceModel.gravityProperty.value = enabled ? ResonanceConstants.GRAVITY_ACCELERATION : 0;
     });

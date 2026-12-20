@@ -5,7 +5,7 @@
  * Includes checkboxes for resonance curve, ruler, grid, and displacement colormap visibility.
  */
 
-import { Property } from "scenerystack/axon";
+import { BooleanProperty } from "scenerystack/axon";
 import { Text, VBox } from "scenerystack/scenery";
 import { Checkbox } from "scenerystack/sun";
 import { StringManager } from "../../../i18n/StringManager.js";
@@ -19,29 +19,29 @@ export class DisplayOptionsSection extends VBox {
   /**
    * Property controlling the visibility of the resonance curve graph.
    */
-  public readonly showResonanceCurveProperty: Property<boolean>;
+  public readonly showResonanceCurveProperty: BooleanProperty;
 
   /**
    * Property controlling the visibility of the ruler.
    */
-  public readonly showRulerProperty: Property<boolean>;
+  public readonly showRulerProperty: BooleanProperty;
 
   /**
    * Property controlling the visibility of the grid.
    */
-  public readonly showGridProperty: Property<boolean>;
+  public readonly showGridProperty: BooleanProperty;
 
   /**
    * Property controlling the visibility of the displacement colormap.
    */
-  public readonly showColormapProperty: Property<boolean>;
+  public readonly showColormapProperty: BooleanProperty;
 
   public constructor() {
     // Create properties with default values
-    const showResonanceCurveProperty = new Property<boolean>(true);
-    const showRulerProperty = new Property<boolean>(false);
-    const showGridProperty = new Property<boolean>(false);
-    const showColormapProperty = new Property<boolean>(false);
+    const showResonanceCurveProperty = new BooleanProperty(true);
+    const showRulerProperty = new BooleanProperty(false);
+    const showGridProperty = new BooleanProperty(false);
+    const showColormapProperty = new BooleanProperty(false);
 
     // --- Show Resonance Curve Checkbox ---
     const showResonanceCurveCheckbox = new Checkbox(

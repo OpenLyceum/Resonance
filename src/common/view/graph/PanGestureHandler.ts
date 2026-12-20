@@ -11,6 +11,9 @@ import { RichDragListener } from "scenerystack/scenery";
 import ResonanceNamespace from "../../../ResonanceNamespace.js";
 import type { ChartConfig, GraphDimensions, GraphListenerSet } from "./GraphTypes.js";
 
+/** Direction of a pan step, as offered by the graph's pan buttons. */
+export type PanDirection = "left" | "right" | "up" | "down";
+
 export class PanGestureHandler {
   private readonly chartConfig: ChartConfig;
   private readonly dimensions: GraphDimensions;
@@ -91,7 +94,7 @@ export class PanGestureHandler {
    * Pan the graph in a given direction by 10% of the current range
    * Note: Does not disable auto-rescaling, allowing the graph to continue adjusting to new data
    */
-  public pan(direction: "left" | "right" | "up" | "down"): void {
+  public pan(direction: PanDirection): void {
     const { chartTransform } = this.chartConfig;
     const currentXRange = chartTransform.modelXRange;
     const currentYRange = chartTransform.modelYRange;

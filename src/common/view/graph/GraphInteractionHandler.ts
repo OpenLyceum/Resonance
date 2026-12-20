@@ -24,7 +24,7 @@ import {
   type GraphUIState,
 } from "./GraphTypes.js";
 import { HeaderDragHandler } from "./HeaderDragHandler.js";
-import { PanGestureHandler } from "./PanGestureHandler.js";
+import { type PanDirection, PanGestureHandler } from "./PanGestureHandler.js";
 import { ResizeGestureHandler } from "./ResizeGestureHandler.js";
 import { ZoomGestureHandler } from "./ZoomGestureHandler.js";
 
@@ -125,7 +125,7 @@ export class GraphInteractionHandler {
     this.zoomHandler.zoomOut();
   }
 
-  public pan(direction: "left" | "right" | "up" | "down"): void {
+  public pan(direction: PanDirection): void {
     this.panHandler.pan(direction);
   }
 }

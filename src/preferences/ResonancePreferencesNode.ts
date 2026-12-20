@@ -7,7 +7,8 @@
  * - Chladni Screen: modal controls toggle and renderer selection
  */
 
-import { HStrut, Text, VBox } from "scenerystack/scenery";
+import type { TReadOnlyProperty } from "scenerystack/axon";
+import { HStrut, type Node, Text, VBox } from "scenerystack/scenery";
 import { PhetFont } from "scenerystack/scenery-phet";
 import { Checkbox, VerticalAquaRadioButtonGroup } from "scenerystack/sun";
 import { SolverType } from "../common/model/SolverType.js";
@@ -19,213 +20,236 @@ import type { ResonancePreferencesModel } from "./ResonancePreferencesModel.js";
 const screenNames = StringManager.getInstance().getScreenNames();
 const preferenceStrings = StringManager.getInstance().getPreferences().simulation;
 
+const SECTION_HEADER_FONT = new PhetFont({ size: 18, weight: "bold" });
+const SUBSECTION_TITLE_FONT = new PhetFont({ size: 14, weight: "bold" });
+const OPTION_TITLE_FONT = new PhetFont(14);
+const DESCRIPTION_FONT = new PhetFont(11);
+
+// Vertical spacing (view px), from the gap between screen sections down to the gap between a
+// label's title and description lines
+const SECTION_SPACING = 24;
+const SECTION_CONTENT_SPACING = 12;
+const SUBSECTION_SPACING = 8;
+const RADIO_BUTTON_SPACING = 10;
+const RADIO_LABEL_LINE_SPACING = 4;
+const CHECKBOX_LABEL_LINE_SPACING = 2;
+
+/** Minimum width of the preferences content (view px). */
+const MIN_CONTENT_WIDTH = 600;
+
+/** Wrap widths for description text (view px); option descriptions sit indented beside a button. */
+const SUBSECTION_DESCRIPTION_MAX_WIDTH = 550;
+const OPTION_DESCRIPTION_MAX_WIDTH = 500;
+
+const RADIO_BUTTON_RADIUS = 8;
+const CHECKBOX_BOX_WIDTH = 16;
+
 export class ResonancePreferencesNode extends VBox {
   public constructor(preferencesModel: ResonancePreferencesModel) {
     super({
       align: "left",
-      spacing: 24,
+      spacing: SECTION_SPACING,
       children: [
-        ResonancePreferencesNode.createOscillatorSection(preferencesModel),
-        new HStrut(600), // Set minimum width
-        ResonancePreferencesNode.createChladniSection(preferencesModel),
+        createOscillatorSection(preferencesModel),
+        new HStrut(MIN_CONTENT_WIDTH),
+        createChladniSection(preferencesModel),
       ],
     });
   }
+}
 
-  /**
-   * Create the Oscillator Screens preferences section:
-   * solver method radio buttons.
-   */
-  private static createOscillatorSection(preferencesModel: ResonancePreferencesModel): VBox {
-    const header = new Text(screenNames.singleOscillatorStringProperty, {
-      font: new PhetFont({ size: 18, weight: "bold" }),
-      fill: ResonanceColors.preferencesTextProperty,
-    });
+/**
+ * Create the Oscillator Screens preferences section:
+ * solver method radio buttons.
+ */
+function createOscillatorSection(preferencesModel: ResonancePreferencesModel): VBox {
+  return new VBox({
+    align: "left",
+    spacing: SECTION_CONTENT_SPACING,
+    children: [createSectionHeader(screenNames.singleOscillatorStringProperty), createSolverSection(preferencesModel)],
+  });
+}
 
-    const solverSection = ResonancePreferencesNode.createSolverSection(preferencesModel);
-
-    return new VBox({
-      align: "left",
-      spacing: 12,
-      children: [header, solverSection],
-    });
-  }
-
-  /**
-   * Create the solver method radio button group section.
-   */
-  private static createSolverSection(preferencesModel: ResonancePreferencesModel): VBox {
-    const solverRadioButtonGroup = new VerticalAquaRadioButtonGroup(
-      preferencesModel.solverTypeProperty,
-      [
-        {
-          value: SolverType.RUNGE_KUTTA_4,
-          createNode: () =>
-            ResonancePreferencesNode.createRadioButtonLabel(
-              preferenceStrings.solverRK4StringProperty,
-              preferenceStrings.solverRK4DescriptionStringProperty,
-            ),
-          tandemName: "rk4RadioButton",
-        },
-        {
-          value: SolverType.ADAPTIVE_RK45,
-          createNode: () =>
-            ResonancePreferencesNode.createRadioButtonLabel(
-              preferenceStrings.solverAdaptiveRK45StringProperty,
-              preferenceStrings.solverAdaptiveRK45DescriptionStringProperty,
-            ),
-          tandemName: "adaptiveRK45RadioButton",
-        },
-        {
-          value: SolverType.ANALYTICAL,
-          createNode: () =>
-            ResonancePreferencesNode.createRadioButtonLabel(
-              preferenceStrings.solverAnalyticalStringProperty,
-              preferenceStrings.solverAnalyticalDescriptionStringProperty,
-            ),
-          tandemName: "analyticalRadioButton",
-        },
-      ],
+/**
+ * Create the solver method radio button group section.
+ */
+function createSolverSection(preferencesModel: ResonancePreferencesModel): VBox {
+  const solverRadioButtonGroup = new VerticalAquaRadioButtonGroup(
+    preferencesModel.solverTypeProperty,
+    [
       {
-        spacing: 10,
-        radioButtonOptions: { radius: 8 },
-        accessibleName: preferenceStrings.solverMethodStringProperty,
+        value: SolverType.RUNGE_KUTTA_4,
+        createNode: () =>
+          createRadioButtonLabel(
+            preferenceStrings.solverRK4StringProperty,
+            preferenceStrings.solverRK4DescriptionStringProperty,
+          ),
+        tandemName: "rk4RadioButton",
       },
-    );
+      {
+        value: SolverType.ADAPTIVE_RK45,
+        createNode: () =>
+          createRadioButtonLabel(
+            preferenceStrings.solverAdaptiveRK45StringProperty,
+            preferenceStrings.solverAdaptiveRK45DescriptionStringProperty,
+          ),
+        tandemName: "adaptiveRK45RadioButton",
+      },
+      {
+        value: SolverType.ANALYTICAL,
+        createNode: () =>
+          createRadioButtonLabel(
+            preferenceStrings.solverAnalyticalStringProperty,
+            preferenceStrings.solverAnalyticalDescriptionStringProperty,
+          ),
+        tandemName: "analyticalRadioButton",
+      },
+    ],
+    {
+      spacing: RADIO_BUTTON_SPACING,
+      radioButtonOptions: { radius: RADIO_BUTTON_RADIUS },
+      accessibleName: preferenceStrings.solverMethodStringProperty,
+    },
+  );
 
-    return new VBox({
-      align: "left",
-      spacing: 8,
-      children: [
-        new Text(preferenceStrings.solverMethodStringProperty, {
-          font: new PhetFont({ size: 14, weight: "bold" }),
-          fill: ResonanceColors.preferencesTextProperty,
-        }),
-        new Text(preferenceStrings.solverDescriptionStringProperty, {
-          font: new PhetFont(11),
-          fill: ResonanceColors.preferencesTextSecondaryProperty,
-          maxWidth: 550,
-        }),
-        solverRadioButtonGroup,
-      ],
-    });
-  }
+  return createSubsection(
+    preferenceStrings.solverMethodStringProperty,
+    preferenceStrings.solverDescriptionStringProperty,
+    solverRadioButtonGroup,
+  );
+}
 
-  /**
-   * Create the Chladni Patterns screen preferences section:
-   * modal controls toggle and renderer selection.
-   */
-  private static createChladniSection(preferencesModel: ResonancePreferencesModel): VBox {
-    const header = new Text(screenNames.chladniPatternsStringProperty, {
-      font: new PhetFont({ size: 18, weight: "bold" }),
-      fill: ResonanceColors.preferencesTextProperty,
-    });
+/**
+ * Create the Chladni Patterns screen preferences section:
+ * modal controls toggle and renderer selection.
+ */
+function createChladniSection(preferencesModel: ResonancePreferencesModel): VBox {
+  const modalControlsCheckbox = new Checkbox(
+    preferencesModel.showModalControlsProperty,
+    createOptionLabel(
+      preferenceStrings.showModalControlsStringProperty,
+      preferenceStrings.showModalControlsDescriptionStringProperty,
+      CHECKBOX_LABEL_LINE_SPACING,
+    ),
+    {
+      boxWidth: CHECKBOX_BOX_WIDTH,
+      checkboxColor: ResonanceColors.controlSurfaceTextColorProperty,
+      checkboxColorBackground: ResonanceColors.controlSurfaceColorProperty,
+    },
+  );
 
-    const modalControlsCheckbox = new Checkbox(
-      preferencesModel.showModalControlsProperty,
-      new VBox({
-        align: "left",
-        spacing: 2,
-        children: [
-          new Text(preferenceStrings.showModalControlsStringProperty, {
-            font: new PhetFont(14),
-            fill: ResonanceColors.preferencesTextProperty,
-          }),
-          new Text(preferenceStrings.showModalControlsDescriptionStringProperty, {
-            font: new PhetFont(11),
-            fill: ResonanceColors.preferencesTextSecondaryProperty,
-            maxWidth: 500,
-          }),
-        ],
+  return new VBox({
+    align: "left",
+    spacing: SECTION_CONTENT_SPACING,
+    children: [
+      createSectionHeader(screenNames.chladniPatternsStringProperty),
+      modalControlsCheckbox,
+      createRendererSection(preferencesModel),
+    ],
+  });
+}
+
+/**
+ * Create the renderer selection radio button group section.
+ */
+function createRendererSection(preferencesModel: ResonancePreferencesModel): VBox {
+  const rendererRadioButtonGroup = new VerticalAquaRadioButtonGroup(
+    preferencesModel.rendererTypeProperty,
+    [
+      {
+        value: RendererType.CANVAS,
+        createNode: () =>
+          createRadioButtonLabel(
+            preferenceStrings.rendererCanvasStringProperty,
+            preferenceStrings.rendererCanvasDescriptionStringProperty,
+          ),
+        tandemName: "canvasRadioButton",
+      },
+      {
+        value: RendererType.WEBGL,
+        createNode: () =>
+          createRadioButtonLabel(
+            preferenceStrings.rendererWebGLStringProperty,
+            preferenceStrings.rendererWebGLDescriptionStringProperty,
+          ),
+        tandemName: "webglRadioButton",
+      },
+    ],
+    {
+      spacing: RADIO_BUTTON_SPACING,
+      radioButtonOptions: { radius: RADIO_BUTTON_RADIUS },
+      accessibleName: preferenceStrings.rendererStringProperty,
+    },
+  );
+
+  return createSubsection(
+    preferenceStrings.rendererStringProperty,
+    preferenceStrings.rendererDescriptionStringProperty,
+    rendererRadioButtonGroup,
+  );
+}
+
+/** A screen section's bold header. */
+function createSectionHeader(stringProperty: TReadOnlyProperty<string>): Text {
+  return new Text(stringProperty, {
+    font: SECTION_HEADER_FONT,
+    fill: ResonanceColors.preferencesTextProperty,
+  });
+}
+
+/** A titled, described group of controls within a screen section. */
+function createSubsection(
+  titleStringProperty: TReadOnlyProperty<string>,
+  descriptionStringProperty: TReadOnlyProperty<string>,
+  content: Node,
+): VBox {
+  return new VBox({
+    align: "left",
+    spacing: SUBSECTION_SPACING,
+    children: [
+      new Text(titleStringProperty, {
+        font: SUBSECTION_TITLE_FONT,
+        fill: ResonanceColors.preferencesTextProperty,
       }),
-      {
-        boxWidth: 16,
-        checkboxColor: ResonanceColors.controlSurfaceTextColorProperty,
-        checkboxColorBackground: ResonanceColors.controlSurfaceColorProperty,
-      },
-    );
+      new Text(descriptionStringProperty, {
+        font: DESCRIPTION_FONT,
+        fill: ResonanceColors.preferencesTextSecondaryProperty,
+        maxWidth: SUBSECTION_DESCRIPTION_MAX_WIDTH,
+      }),
+      content,
+    ],
+  });
+}
 
-    const rendererSection = ResonancePreferencesNode.createRendererSection(preferencesModel);
+/**
+ * Create a radio button label with title and description text.
+ */
+function createRadioButtonLabel(
+  titleStringProperty: TReadOnlyProperty<string>,
+  descriptionStringProperty: TReadOnlyProperty<string>,
+): VBox {
+  return createOptionLabel(titleStringProperty, descriptionStringProperty, RADIO_LABEL_LINE_SPACING);
+}
 
-    return new VBox({
-      align: "left",
-      spacing: 12,
-      children: [header, modalControlsCheckbox, rendererSection],
-    });
-  }
-
-  /**
-   * Create the renderer selection radio button group section.
-   */
-  private static createRendererSection(preferencesModel: ResonancePreferencesModel): VBox {
-    const rendererRadioButtonGroup = new VerticalAquaRadioButtonGroup(
-      preferencesModel.rendererTypeProperty,
-      [
-        {
-          value: RendererType.CANVAS,
-          createNode: () =>
-            ResonancePreferencesNode.createRadioButtonLabel(
-              preferenceStrings.rendererCanvasStringProperty,
-              preferenceStrings.rendererCanvasDescriptionStringProperty,
-            ),
-          tandemName: "canvasRadioButton",
-        },
-        {
-          value: RendererType.WEBGL,
-          createNode: () =>
-            ResonancePreferencesNode.createRadioButtonLabel(
-              preferenceStrings.rendererWebGLStringProperty,
-              preferenceStrings.rendererWebGLDescriptionStringProperty,
-            ),
-          tandemName: "webglRadioButton",
-        },
-      ],
-      {
-        spacing: 10,
-        radioButtonOptions: { radius: 8 },
-        accessibleName: preferenceStrings.rendererStringProperty,
-      },
-    );
-
-    return new VBox({
-      align: "left",
-      spacing: 8,
-      children: [
-        new Text(preferenceStrings.rendererStringProperty, {
-          font: new PhetFont({ size: 14, weight: "bold" }),
-          fill: ResonanceColors.preferencesTextProperty,
-        }),
-        new Text(preferenceStrings.rendererDescriptionStringProperty, {
-          font: new PhetFont(11),
-          fill: ResonanceColors.preferencesTextSecondaryProperty,
-          maxWidth: 550,
-        }),
-        rendererRadioButtonGroup,
-      ],
-    });
-  }
-
-  /**
-   * Create a radio button label with title and description text.
-   */
-  private static createRadioButtonLabel(
-    titleStringProperty: import("scenerystack/axon").TReadOnlyProperty<string>,
-    descriptionStringProperty: import("scenerystack/axon").TReadOnlyProperty<string>,
-  ): VBox {
-    return new VBox({
-      align: "left",
-      spacing: 4,
-      children: [
-        new Text(titleStringProperty, {
-          font: new PhetFont(14),
-          fill: ResonanceColors.preferencesTextProperty,
-        }),
-        new Text(descriptionStringProperty, {
-          font: new PhetFont(11),
-          fill: ResonanceColors.preferencesTextSecondaryProperty,
-          maxWidth: 500,
-        }),
-      ],
-    });
-  }
+/** A checkbox or radio button label: a title line over a smaller description line. */
+function createOptionLabel(
+  titleStringProperty: TReadOnlyProperty<string>,
+  descriptionStringProperty: TReadOnlyProperty<string>,
+  lineSpacing: number,
+): VBox {
+  return new VBox({
+    align: "left",
+    spacing: lineSpacing,
+    children: [
+      new Text(titleStringProperty, {
+        font: OPTION_TITLE_FONT,
+        fill: ResonanceColors.preferencesTextProperty,
+      }),
+      new Text(descriptionStringProperty, {
+        font: DESCRIPTION_FONT,
+        fill: ResonanceColors.preferencesTextSecondaryProperty,
+        maxWidth: OPTION_DESCRIPTION_MAX_WIDTH,
+      }),
+    ],
+  });
 }

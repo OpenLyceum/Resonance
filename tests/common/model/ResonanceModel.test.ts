@@ -7,7 +7,8 @@
 
 import { Property } from "scenerystack/axon";
 import { beforeEach, describe, expect, it } from "vitest";
-import { ResonanceModel, ResonancePresets } from "../../../src/common/model/ResonanceModel.js";
+import { ResonanceModel } from "../../../src/common/model/ResonanceModel.js";
+import { ResonancePresets } from "../../../src/common/model/ResonancePresets.js";
 import { SolverType } from "../../../src/common/model/SolverType.js";
 
 // Mock preferences model for testing

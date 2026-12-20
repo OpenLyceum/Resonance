@@ -19,17 +19,29 @@ import {
   BooleanProperty,
   DerivedProperty,
   NumberProperty,
-  Property,
-  type ReadOnlyProperty,
+  type Property,
   type TReadOnlyProperty,
 } from "scenerystack/axon";
-import { StringManager } from "../../i18n/StringManager.js";
 import { BaseModel, type SubStepDataPoint } from "./BaseModel.js";
 import { ResonanceAnalysis } from "./ResonanceAnalysis.js";
+import type { ResonancePreset } from "./ResonancePresets.js";
 import { assertResonanceState, type ResonanceState } from "./ResonanceState.js";
 import type { SolverType } from "./SolverType.js";
 
-const presetStrings = StringManager.getInstance().getPresetStrings();
+/** Below this elapsed time (s) or natural frequency (Hz), RMS values and ratios read zero. */
+const ZERO_THRESHOLD = 1e-10;
+
+// Driver settings applied by setPreset() when a preset leaves them out
+const PRESET_DEFAULT_DRIVING_AMPLITUDE = 0.01; // m (1 cm)
+const PRESET_DEFAULT_DRIVING_FREQUENCY = 0.5; // Hz
+
+/**
+ * Instantaneous acceleration a = (−kx − bv − mg + F_drive) / m, with gravity pulling toward −y
+ * (positive y is upward).
+ */
+function computeAcceleration(k: number, x: number, b: number, v: number, m: number, g: number, FDrive: number) {
+  return (-k * x - b * v - m * g + FDrive) / m;
+}
 
 export class ResonanceModel extends BaseModel {
   // State variables
@@ -50,7 +62,7 @@ export class ResonanceModel extends BaseModel {
   // Driving force parameters
   public readonly drivingAmplitudeProperty: NumberProperty; // driving displacement amplitude (m)
   public readonly drivingFrequencyProperty: NumberProperty; // driving frequency (Hz)
-  public readonly drivingEnabledProperty: Property<boolean>; // whether driving force is enabled
+  public readonly drivingEnabledProperty: BooleanProperty; // whether driving force is enabled
   public readonly drivingPhaseProperty: NumberProperty; // accumulated phase (radians) for phase-continuous frequency changes
 
   // Derived properties
@@ -78,14 +90,6 @@ export class ResonanceModel extends BaseModel {
 
   // Additional energy
   public readonly gravitationalPotentialEnergyProperty: TReadOnlyProperty<number>; // J (m*g*x)
-  /** @unused Not referenced outside this class; not in any plottable properties list. */
-  public readonly dampingPowerProperty: TReadOnlyProperty<number>; // W (-b*v², power dissipated)
-  /** @unused Not referenced outside this class; not in any plottable properties list. */
-  public readonly drivingPowerProperty: TReadOnlyProperty<number>; // W (F_drive*v, power input from driver)
-  /** @unused Not referenced outside this class; not in any plottable properties list. */
-  public readonly springPowerProperty: TReadOnlyProperty<number>; // W (-kxv, spring energy exchange rate)
-  /** @unused Not referenced outside this class; not in any plottable properties list. */
-  public readonly gravitationalPowerProperty: TReadOnlyProperty<number>; // W (-mgv, gravitational energy exchange rate)
 
   // Cumulative energy quantities (integrated via ODE solver)
   public readonly driverEnergyProperty: NumberProperty; // J (∫ F_drive · v dt, total work done by driver)
@@ -127,7 +131,7 @@ export class ResonanceModel extends BaseModel {
     // Initialize driving force parameters
     this.drivingAmplitudeProperty = new NumberProperty(0.005); // 0.5 cm (in meters)
     this.drivingFrequencyProperty = new NumberProperty(1.0); // Start at 1.0 Hz
-    this.drivingEnabledProperty = new Property<boolean>(false); // Disabled by default
+    this.drivingEnabledProperty = new BooleanProperty(false); // Disabled by default
     this.drivingPhaseProperty = new NumberProperty(0.0); // Start at zero phase
 
     // Initialize cumulative energy accumulators (integrated by the ODE solver)
@@ -141,13 +145,13 @@ export class ResonanceModel extends BaseModel {
     // RMS displacement = √(∫x²dt / t)
     this.rmsDisplacementProperty = new DerivedProperty(
       [this.sumSquaredDisplacementProperty, this.timer.timeProperty],
-      (sumX2: number, t: number) => (t > 1e-10 ? Math.sqrt(sumX2 / t) : 0),
+      (sumX2: number, t: number) => (t > ZERO_THRESHOLD ? Math.sqrt(sumX2 / t) : 0),
     );
 
     // RMS velocity = √(∫v²dt / t)
     this.rmsVelocityProperty = new DerivedProperty(
       [this.sumSquaredVelocityProperty, this.timer.timeProperty],
-      (sumV2: number, t: number) => (t > 1e-10 ? Math.sqrt(sumV2 / t) : 0),
+      (sumV2: number, t: number) => (t > ZERO_THRESHOLD ? Math.sqrt(sumV2 / t) : 0),
     );
 
     // Compute natural frequency: ω₀ = √(k/m)
@@ -201,20 +205,8 @@ export class ResonanceModel extends BaseModel {
         this.drivingPhaseProperty,
         this.drivingEnabledProperty,
       ],
-      (
-        k: number,
-        x: number,
-        b: number,
-        v: number,
-        m: number,
-        g: number,
-        A: number,
-        phase: number,
-        enabled: boolean,
-      ) => {
-        const FDrive = enabled ? k * A * Math.sin(phase) : 0;
-        return (-k * x - b * v - m * g + FDrive) / m;
-      },
+      (k: number, x: number, b: number, v: number, m: number, g: number, A: number, phase: number, enabled: boolean) =>
+        computeAcceleration(k, x, b, v, m, g, enabled ? k * A * Math.sin(phase) : 0),
     );
 
     // Compute instantaneous applied (driving) force: F = k * A * sin(phase)
@@ -263,32 +255,6 @@ export class ResonanceModel extends BaseModel {
       (m: number, g: number, x: number) => m * g * x,
     );
 
-    // Compute power dissipated by damping: P = -b * v² (always non-positive)
-    this.dampingPowerProperty = new DerivedProperty(
-      [this.dampingProperty, this.velocityProperty],
-      (b: number, v: number) => -b * v * v,
-    );
-
-    // Compute power injected by the driving force: P_drive = F_drive * v
-    this.drivingPowerProperty = new DerivedProperty(
-      [this.appliedForceProperty, this.velocityProperty],
-      (F: number, v: number) => F * v,
-    );
-
-    // Compute spring power: P_spring = F_spring * v = -k * x * v
-    // Positive when spring releases energy (restoring toward equilibrium), negative when storing
-    this.springPowerProperty = new DerivedProperty(
-      [this.springForceProperty, this.velocityProperty],
-      (F: number, v: number) => F * v,
-    );
-
-    // Compute gravitational power: P_grav = F_grav * v = -m * g * v
-    // Rate of energy exchange with gravitational field (zero when gravity is off)
-    this.gravitationalPowerProperty = new DerivedProperty(
-      [this.massProperty, this.gravityProperty, this.velocityProperty],
-      (m: number, g: number, v: number) => -m * g * v,
-    );
-
     // Compute driver plate position: x_driver = A * sin(phase)
     this.driverPositionProperty = new DerivedProperty(
       [this.drivingAmplitudeProperty, this.drivingPhaseProperty, this.drivingEnabledProperty],
@@ -304,7 +270,7 @@ export class ResonanceModel extends BaseModel {
     this.frequencyRatioProperty = new DerivedProperty(
       [this.drivingFrequencyProperty, this.naturalFrequencyHzProperty],
       (fDrive: number, fNatural: number) => {
-        if (fNatural < 1e-10) {
+        if (fNatural < ZERO_THRESHOLD) {
           return 0;
         }
         return fDrive / fNatural;
@@ -398,9 +364,8 @@ export class ResonanceModel extends BaseModel {
       phaseDerivative = omega; // dphase/dt = ω
     }
 
-    // Calculate acceleration: a = F_total / m
-    // F_total = -k*x (spring) - b*v (damping) - m*g (gravity, downward in upward-positive coords) + F_drive
-    const acceleration = (-k * x - b * v - m * g + FDrive) / m;
+    // a = F_total / m with spring, damping, gravity and the moving-base drive
+    const acceleration = computeAcceleration(k, x, b, v, m, g, FDrive);
 
     // Cumulative energy derivatives
     const dDriverEnergy = FDrive * v; // Power input from driver (can be negative)
@@ -474,15 +439,20 @@ export class ResonanceModel extends BaseModel {
     assertResonanceState(state);
     const [position, velocity, phase] = state;
 
-    // Compute derived quantities from state
-    const m = this.massProperty.value;
-    const k = this.springConstantProperty.value;
-    const A = this.drivingAmplitudeProperty.value;
-
     // Compute acceleration and applied force at this state
-    const appliedForce = this.drivingEnabledProperty.value ? k * A * Math.sin(phase) : 0;
-    const acceleration =
-      (-k * position - this.dampingProperty.value * velocity - m * this.gravityProperty.value + appliedForce) / m;
+    const k = this.springConstantProperty.value;
+    const appliedForce = this.drivingEnabledProperty.value
+      ? k * this.drivingAmplitudeProperty.value * Math.sin(phase)
+      : 0;
+    const acceleration = computeAcceleration(
+      k,
+      position,
+      this.dampingProperty.value,
+      velocity,
+      this.massProperty.value,
+      this.gravityProperty.value,
+      appliedForce,
+    );
 
     this.subStepDataBuffer.push({
       time: this.timer.timeProperty.value + elapsedTime,
@@ -519,91 +489,7 @@ export class ResonanceModel extends BaseModel {
     this.dampingProperty.value = preset.damping;
     this.positionProperty.value = preset.initialPosition;
     this.velocityProperty.value = preset.initialVelocity ?? 0;
-    this.drivingAmplitudeProperty.value = preset.drivingAmplitude ?? 0.01; // Default 1 cm
-    this.drivingFrequencyProperty.value = preset.drivingFrequency ?? 0.5;
+    this.drivingAmplitudeProperty.value = preset.drivingAmplitude ?? PRESET_DEFAULT_DRIVING_AMPLITUDE;
+    this.drivingFrequencyProperty.value = preset.drivingFrequency ?? PRESET_DEFAULT_DRIVING_FREQUENCY;
   }
 }
-
-/**
- * Configuration preset for the resonance model
- */
-export type ResonancePreset = {
-  nameKey: "lightAndBouncy" | "heavyAndSlow" | "underdamped" | "criticallyDamped" | "overdamped" | "resonanceDemo"; // Key for localized name
-  mass: number; // kg
-  springConstant: number; // N/m
-  damping: number; // N·s/m
-  initialPosition: number; // m
-  initialVelocity?: number; // m/s
-  drivingAmplitude?: number; // m (displacement amplitude)
-  drivingFrequency?: number; // Hz
-};
-
-/**
- * Get the localized name for a preset
- */
-export function getPresetName(preset: ResonancePreset): ReadOnlyProperty<string> {
-  return presetStrings[`${preset.nameKey}StringProperty`];
-}
-
-/**
- * Predefined presets demonstrating different damping regimes and resonance
- */
-export const ResonancePresets: ResonancePreset[] = [
-  {
-    nameKey: "lightAndBouncy",
-    mass: 0.5,
-    springConstant: 50,
-    damping: 0.1,
-    initialPosition: 1.0,
-    drivingAmplitude: 0.01, // 1 cm displacement
-    drivingFrequency: 1.6, // Near natural frequency ~1.59 Hz
-  },
-  {
-    nameKey: "heavyAndSlow",
-    mass: 5.0,
-    springConstant: 10, // Minimum k for slow natural frequency
-    damping: 0.5,
-    initialPosition: 1.0,
-    drivingAmplitude: 0.015, // 1.5 cm displacement
-    drivingFrequency: 0.2, // Near natural frequency √(10/5)/(2π) ≈ 0.225 Hz
-  },
-  {
-    // All three damping presets share the same natural frequency (2 Hz)
-    // m = 0.1 kg, k = 16 N/m → f₀ = √(16/0.1)/(2π) ≈ 2.01 Hz
-    // Critical damping: b_crit = 2√(mk) = 2√1.6 ≈ 2.53 N·s/m
-    nameKey: "underdamped",
-    mass: 0.1,
-    springConstant: 16,
-    damping: 0.5, // ζ = 0.5/2.53 ≈ 0.2 (underdamped)
-    initialPosition: 1.0,
-    drivingAmplitude: 0.01, // 1 cm displacement
-    drivingFrequency: 2.0, // At natural frequency
-  },
-  {
-    nameKey: "criticallyDamped",
-    mass: 0.1,
-    springConstant: 16,
-    damping: 2.5, // ζ = 2.5/2.53 ≈ 1.0 (critical damping)
-    initialPosition: 1.0,
-    drivingAmplitude: 0.01, // 1 cm displacement
-    drivingFrequency: 2.0, // At natural frequency
-  },
-  {
-    nameKey: "overdamped",
-    mass: 0.1,
-    springConstant: 16,
-    damping: 4.0, // ζ = 4.0/2.53 ≈ 1.6 (overdamped)
-    initialPosition: 1.0,
-    drivingAmplitude: 0.01, // 1 cm displacement
-    drivingFrequency: 2.0, // At natural frequency
-  },
-  {
-    nameKey: "resonanceDemo",
-    mass: 1.0,
-    springConstant: 10.0,
-    damping: 0.3, // Light damping for clear resonance
-    initialPosition: 0.5,
-    drivingAmplitude: 0.01, // 1 cm displacement
-    drivingFrequency: 0.503, // Exactly at natural frequency √(10/1)/(2π) ≈ 0.503 Hz
-  },
-];

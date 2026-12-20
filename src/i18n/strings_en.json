@@ -192,7 +192,9 @@
         "showGridLabel": "Show Grid",
         "showGridDescription": "Toggle visibility of the reference grid",
         "showColormapLabel": "Show Displacement",
-        "showColormapDescription": "Toggle visibility of the displacement colormap"
+        "showColormapDescription": "Toggle visibility of the displacement colormap",
+        "showModalShapeLabel": "Show Modal Shape",
+        "showModalShapeDescription": "Toggle visibility of the selected mode's shape"
       }
     },
     "common": {
@@ -256,6 +258,8 @@
           "gridCheckboxDescription": "Toggle grid visibility",
           "traceCheckboxLabel": "Trace",
           "traceCheckboxDescription": "Toggle trace mode to record mass motion over time",
+          "graphCheckboxLabel": "Graph",
+          "graphCheckboxDescription": "Shows or hides a graph of two quantities you choose",
           "presetLabel": "Oscillator preset"
         },
         "resonator": {

@@ -16,6 +16,7 @@ import { MAX_MODE } from "../../model/ChladniConstants.js";
 import type { ModeSelection } from "../ModalShapeNode.js";
 
 const chladniStrings = StringManager.getInstance().getChladniStrings();
+const a11yStrings = StringManager.getInstance().getChladniPatternsA11yStrings();
 
 /**
  * Range for mode numbers (0 to MAX_MODE, but we start at 1 for user-friendly display)
@@ -65,6 +66,8 @@ export class ModalSelectorSection extends VBox {
         boxWidth: ResonanceConstants.RULER_CHECKBOX_BOX_WIDTH,
         checkboxColor: ResonanceColors.textProperty,
         checkboxColorBackground: ResonanceColors.panelFillProperty,
+        accessibleName: a11yStrings.controls.showModalShapeLabelStringProperty,
+        accessibleHelpText: a11yStrings.controls.showModalShapeDescriptionStringProperty,
       },
     );
 

@@ -192,7 +192,9 @@
         "showGridLabel": "Afficher la Grille",
         "showGridDescription": "Basculer la visibilité de la grille de référence",
         "showColormapLabel": "Afficher le Déplacement",
-        "showColormapDescription": "Basculer la visibilité de la carte de couleurs de déplacement"
+        "showColormapDescription": "Basculer la visibilité de la carte de couleurs de déplacement",
+        "showModalShapeLabel": "Afficher la Forme Modale",
+        "showModalShapeDescription": "Basculer la visibilité de la forme du mode sélectionné"
       }
     },
     "common": {
@@ -256,6 +258,8 @@
           "gridCheckboxDescription": "Basculer la visibilité de la grille",
           "traceCheckboxLabel": "Tracé",
           "traceCheckboxDescription": "Basculer le mode tracé pour enregistrer le mouvement de la masse",
+          "graphCheckboxLabel": "Graphique",
+          "graphCheckboxDescription": "Affiche ou masque un graphique de deux grandeurs de votre choix",
           "presetLabel": "Préréglage de l’oscillateur"
         },
         "resonator": {

@@ -13,6 +13,7 @@ import { ConfigurableGraph } from "./graph/ConfigurableGraph.js";
 import type { PlottableProperty } from "./graph/PlottableProperty.js";
 
 const controlStrings = StringManager.getInstance().getControlStrings();
+const panelA11yStrings = StringManager.getInstance().getA11yStrings().common.controls.resonatorPanel;
 
 const CHECKBOX_BOX_WIDTH = 14;
 const CHECKBOX_SPACING = 6;
@@ -78,6 +79,8 @@ export function createOscillatorGraph(options: OscillatorGraphOptions): Oscillat
     checkboxColor: ResonanceColors.textProperty,
     checkboxColorBackground: ResonanceColors.panelFillProperty,
     spacing: CHECKBOX_SPACING,
+    accessibleName: panelA11yStrings.graphCheckboxLabelStringProperty,
+    accessibleHelpText: panelA11yStrings.graphCheckboxDescriptionStringProperty,
   });
 
   return { graph, checkbox, comboBoxListParent };

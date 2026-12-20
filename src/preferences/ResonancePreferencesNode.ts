@@ -135,6 +135,8 @@ function createChladniSection(preferencesModel: ResonancePreferencesModel): VBox
       boxWidth: CHECKBOX_BOX_WIDTH,
       checkboxColor: ResonanceColors.controlSurfaceTextColorProperty,
       checkboxColorBackground: ResonanceColors.controlSurfaceColorProperty,
+      accessibleName: preferenceStrings.showModalControlsStringProperty,
+      accessibleHelpText: preferenceStrings.showModalControlsDescriptionStringProperty,
     },
   );
 

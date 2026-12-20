@@ -192,7 +192,9 @@
         "showGridLabel": "Mostrar Cuadrícula",
         "showGridDescription": "Alternar visibilidad de la cuadrícula de referencia",
         "showColormapLabel": "Mostrar Desplazamiento",
-        "showColormapDescription": "Alternar visibilidad del mapa de colores de desplazamiento"
+        "showColormapDescription": "Alternar visibilidad del mapa de colores de desplazamiento",
+        "showModalShapeLabel": "Mostrar Forma Modal",
+        "showModalShapeDescription": "Alternar visibilidad de la forma del modo seleccionado"
       }
     },
     "common": {
@@ -256,6 +258,8 @@
           "gridCheckboxDescription": "Alternar visibilidad de la cuadrícula",
           "traceCheckboxLabel": "Traza",
           "traceCheckboxDescription": "Alternar modo de traza para registrar el movimiento de la masa",
+          "graphCheckboxLabel": "Gráfica",
+          "graphCheckboxDescription": "Muestra u oculta una gráfica de dos magnitudes que elijas",
           "presetLabel": "Preajuste del oscilador"
         },
         "resonator": {

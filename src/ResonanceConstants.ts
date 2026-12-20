@@ -20,7 +20,6 @@ const DRIVER_BOX_WIDTH = 600;
 const DRIVER_BOX_HEIGHT = 70; // slimmer height
 const DRIVER_BOX_CORNER_RADIUS = 10;
 const DRIVER_BOX_LINE_WIDTH = 2;
-const DRIVER_BOTTOM_MARGIN = 40; // moved down (closer to bottom)
 const DRIVER_CENTER_X_OFFSET = -100; // offset from layout center
 
 // Driver box position in model coordinates (Y position for top of driver box)
@@ -35,20 +34,13 @@ const DRIVER_BOX_TOP_MODEL_Y = -0.27; // 27 cm below equilibrium in model coords
 // This matches the physics where the plate is at the bottom of the spring
 const DRIVER_PLATE_REST_MODEL_Y = -0.2; // -20 cm (matches spring natural length)
 const DRIVER_PLATE_HEIGHT_MODEL = 0.02; // 2 cm plate thickness in model coords
-const DRIVER_PLATE_HEIGHT = 20; // view pixels (for legacy compatibility)
 const DRIVER_PLATE_CORNER_RADIUS = 5;
 const CONNECTION_ROD_WIDTH = 20; // view pixels - wider for better visibility
-const CONNECTION_ROD_CORNER_RADIUS = 0; // no corner radius - true rectangle
 
 // ===== DRIVER CONTROLS =====
 
 const CONTROL_SCALE = 0.85;
 const POWER_TOGGLE_SPACING = 8;
-const POWER_TOGGLE_LEFT = 15;
-const POWER_TOGGLE_TOP = 15;
-const FREQUENCY_CONTROL_TOP = 40;
-const AMPLITUDE_CONTROL_LEFT = 10;
-const AMPLITUDE_CONTROL_BOTTOM_MARGIN = 40;
 
 // ===== PHYSICS RANGES =====
 
@@ -67,10 +59,6 @@ const DAMPING_RANGE = new Range(0.0, 5); // 0 N·s/m to 5 N·s/m
 const MODEL_VIEW_SCALE = 600; // pixels per meter (isometric scaling)
 const EQUILIBRIUM_VIEW_X = 412; // view X coordinate of model (0, 0)
 const EQUILIBRIUM_VIEW_Y = 310; // view Y coordinate of model (0, 0) - moved down 5cm (30px)
-
-// Legacy bounds (kept for reference, may be removed later)
-const MODEL_BOUNDS_MIN = -0.5; // meters (symmetric: -0.5 m to +0.5 m = 1 m total)
-const MODEL_BOUNDS_MAX = 0.5; // meters
 
 // ===== SPRING AND MASS RENDERING =====
 
@@ -142,7 +130,6 @@ const RESET_ALL_BOTTOM_MARGIN = 20; // 20px from bottom edge
 // ===== PLAYBACK CONTROLS =====
 
 const STEP_DT = 0.016; // 16ms for 60fps
-const PLAY_PAUSE_SCALE = 0.8;
 const PLAYBACK_CONTROLS_SPACING = 10;
 const SPEED_CONTROL_SPACING = 5;
 const SPEED_RADIO_BUTTON_RADIUS = 8;
@@ -186,26 +173,18 @@ const ResonanceConstants = {
   DRIVER_BOX_HEIGHT,
   DRIVER_BOX_CORNER_RADIUS,
   DRIVER_BOX_LINE_WIDTH,
-  DRIVER_BOTTOM_MARGIN,
   DRIVER_CENTER_X_OFFSET,
   DRIVER_BOX_TOP_MODEL_Y,
 
   // Driver plate and connection rod
   DRIVER_PLATE_REST_MODEL_Y,
   DRIVER_PLATE_HEIGHT_MODEL,
-  DRIVER_PLATE_HEIGHT,
   DRIVER_PLATE_CORNER_RADIUS,
   CONNECTION_ROD_WIDTH,
-  CONNECTION_ROD_CORNER_RADIUS,
 
   // Driver controls
   CONTROL_SCALE,
   POWER_TOGGLE_SPACING,
-  POWER_TOGGLE_LEFT,
-  POWER_TOGGLE_TOP,
-  FREQUENCY_CONTROL_TOP,
-  AMPLITUDE_CONTROL_LEFT,
-  AMPLITUDE_CONTROL_BOTTOM_MARGIN,
 
   // Physics ranges
   FREQUENCY_RANGE,
@@ -219,8 +198,6 @@ const ResonanceConstants = {
   MODEL_VIEW_SCALE,
   EQUILIBRIUM_VIEW_X,
   EQUILIBRIUM_VIEW_Y,
-  MODEL_BOUNDS_MIN,
-  MODEL_BOUNDS_MAX,
 
   // Spring and mass rendering
   MAX_MASS_SIZE,
@@ -278,7 +255,6 @@ const ResonanceConstants = {
 
   // Playback controls
   STEP_DT,
-  PLAY_PAUSE_SCALE,
   PLAYBACK_CONTROLS_SPACING,
   SPEED_CONTROL_SPACING,
   SPEED_RADIO_BUTTON_RADIUS,

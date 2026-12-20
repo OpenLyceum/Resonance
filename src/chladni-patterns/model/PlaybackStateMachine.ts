@@ -112,24 +112,10 @@ export class PlaybackStateMachine {
   }
 
   /**
-   * Get the current playback state.
-   */
-  public get state(): PlaybackState {
-    return this.stateProperty.value;
-  }
-
-  /**
    * Check if animation is currently playing.
    */
   public get isPlaying(): boolean {
     return this.isPlayingProperty.value;
-  }
-
-  /**
-   * Check if a sweep is active (including when paused).
-   */
-  public get isSweepActive(): boolean {
-    return this.isSweepActiveProperty.value;
   }
 
   /**
@@ -164,17 +150,6 @@ export class PlaybackStateMachine {
       this.stateProperty.value = "idle";
     } else if (currentState === "sweeping") {
       this.stateProperty.value = "paused_sweeping";
-    }
-  }
-
-  /**
-   * Toggle between playing and paused states.
-   */
-  public togglePlayPause(): void {
-    if (this.isPlaying) {
-      this.pause();
-    } else {
-      this.play();
     }
   }
 
@@ -214,44 +189,5 @@ export class PlaybackStateMachine {
   public reset(): void {
     this.stateProperty.value = "idle";
     // isPlayingProperty will be updated via the link
-  }
-
-  /**
-   * Check if a given state transition is valid.
-   *
-   * @param from - Current state
-   * @param to - Target state
-   * @returns true if the transition is valid
-   * @unused - Currently not used in the codebase but kept for future validation needs
-   */
-  public isValidTransition(from: PlaybackState, to: PlaybackState): boolean {
-    const pausedSweeping: PlaybackState = "paused_sweeping";
-    const validTransitions: Record<PlaybackState, PlaybackState[]> = {
-      idle: ["playing", "sweeping"],
-      playing: ["idle", "sweeping"],
-      sweeping: ["playing", pausedSweeping],
-      [pausedSweeping]: ["idle", "sweeping"],
-    };
-
-    return validTransitions[from]?.includes(to) ?? false;
-  }
-
-  /**
-   * Get a human-readable description of the current state.
-   * @unused - Currently not used in the codebase but kept for debugging purposes
-   */
-  public getStateDescription(): string {
-    switch (this.stateProperty.value) {
-      case "idle":
-        return "Paused";
-      case "playing":
-        return "Playing";
-      case "sweeping":
-        return "Sweeping";
-      case "paused_sweeping":
-        return "Sweep Paused";
-      default:
-        return "Unknown";
-    }
   }
 }

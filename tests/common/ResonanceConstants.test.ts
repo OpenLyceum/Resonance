@@ -166,10 +166,6 @@ describe("ResonanceConstants", () => {
   });
 
   describe("driver plate dimensions", () => {
-    it("should have positive plate height", () => {
-      expect(ResonanceConstants.DRIVER_PLATE_HEIGHT).toBeGreaterThan(0);
-    });
-
     it("should have driver plate rest position in model coordinates", () => {
       expect(ResonanceConstants.DRIVER_PLATE_REST_MODEL_Y).toBeLessThan(0);
     });
@@ -180,19 +176,6 @@ describe("ResonanceConstants", () => {
 
     it("should have connection rod width", () => {
       expect(ResonanceConstants.CONNECTION_ROD_WIDTH).toBeGreaterThan(0);
-    });
-  });
-
-  describe("model-view transform constants", () => {
-    it("should have symmetric model bounds", () => {
-      expect(ResonanceConstants.MODEL_BOUNDS_MIN).toBe(-ResonanceConstants.MODEL_BOUNDS_MAX);
-    });
-
-    it("should represent reasonable physical scale (meters)", () => {
-      const totalRange = ResonanceConstants.MODEL_BOUNDS_MAX - ResonanceConstants.MODEL_BOUNDS_MIN;
-      // Should be around 1 meter total
-      expect(totalRange).toBeGreaterThan(0.1);
-      expect(totalRange).toBeLessThan(10);
     });
   });
 
@@ -257,11 +240,6 @@ describe("ResonanceConstants", () => {
       expect(ResonanceConstants.STEP_DT).toBeGreaterThan(0.001);
       expect(ResonanceConstants.STEP_DT).toBeLessThan(0.1);
     });
-
-    it("should have valid play/pause scale", () => {
-      expect(ResonanceConstants.PLAY_PAUSE_SCALE).toBeGreaterThan(0);
-      expect(ResonanceConstants.PLAY_PAUSE_SCALE).toBeLessThanOrEqual(1);
-    });
   });
 
   describe("font definitions", () => {
@@ -284,8 +262,6 @@ describe("ResonanceConstants", () => {
         "DAMPING_RANGE",
         "DRIVER_BOX_WIDTH",
         "DRIVER_BOX_HEIGHT",
-        "MODEL_BOUNDS_MIN",
-        "MODEL_BOUNDS_MAX",
         "GRAVITY_ACCELERATION",
         "STEP_DT",
       ];

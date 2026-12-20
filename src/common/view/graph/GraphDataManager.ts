@@ -284,13 +284,6 @@ export class GraphDataManager {
   }
 
   /**
-   * Get the manually zoomed state
-   */
-  public isManualZoom(): boolean {
-    return this.isManuallyZoomed;
-  }
-
-  /**
    * Get the number of data points
    */
   public getDataPointCount(): number {

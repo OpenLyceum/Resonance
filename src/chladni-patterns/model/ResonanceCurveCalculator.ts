@@ -60,7 +60,6 @@ export class ResonanceCurveCalculator {
   private progressiveIndex: number = 0;
   private progressiveMaxStrength: number = 0;
   private progressiveAnimationId: number | null = null;
-  private isComputationValid: boolean = false;
   private computationVersion: number = 0;
 
   // Cached data points for getData() to avoid allocations
@@ -95,7 +94,6 @@ export class ResonanceCurveCalculator {
     }
 
     this.precomputedMaxStrength = maxStrength;
-    this.isComputationValid = true;
     this.computationVersion++;
   }
 
@@ -112,7 +110,6 @@ export class ResonanceCurveCalculator {
 
     // Increment version to invalidate any stale callbacks
     const version = ++this.computationVersion;
-    this.isComputationValid = false;
 
     // Initialize progressive state
     this.progressiveIndex = 0;
@@ -148,7 +145,6 @@ export class ResonanceCurveCalculator {
         // Check if complete
         if (this.progressiveIndex >= TOTAL_CURVE_SAMPLES) {
           this.precomputedMaxStrength = this.progressiveMaxStrength;
-          this.isComputationValid = true;
           this.progressiveAnimationId = null;
           resolve();
         } else {
@@ -170,25 +166,6 @@ export class ResonanceCurveCalculator {
       cancelAnimationFrame(this.progressiveAnimationId);
       this.progressiveAnimationId = null;
     }
-  }
-
-  /**
-   * Check if the current computation is valid and complete.
-   * @unused - Currently not used in the codebase but kept for future validation needs
-   */
-  public isValid(): boolean {
-    return this.isComputationValid;
-  }
-
-  /**
-   * Get the progress of the current progressive computation (0-1).
-   * @unused - Currently not used in the codebase but kept for progress tracking features
-   */
-  public getProgress(): number {
-    if (this.isComputationValid) {
-      return 1;
-    }
-    return this.progressiveIndex / TOTAL_CURVE_SAMPLES;
   }
 
   /**
@@ -266,15 +243,6 @@ export class ResonanceCurveCalculator {
     }
 
     return new Range(min, max);
-  }
-
-  /**
-   * Get the maximum precomputed strength value.
-   * Useful for normalization purposes.
-   * @unused - Currently not used in the codebase but kept for external analysis tools
-   */
-  public getMaxStrength(): number {
-    return this.precomputedMaxStrength;
   }
 
   /**

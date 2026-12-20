@@ -9,7 +9,7 @@
  */
 
 import { NumberProperty, type Property } from "scenerystack/axon";
-import { Bounds2, Range, Vector2 } from "scenerystack/dot";
+import { Range, Vector2 } from "scenerystack/dot";
 import { DEFAULT_PLATE_HEIGHT, DEFAULT_PLATE_WIDTH, MIN_PLATE_HEIGHT, MIN_PLATE_WIDTH } from "./ChladniConstants.js";
 
 /**
@@ -78,13 +78,6 @@ export class PlateGeometry {
   }
 
   /**
-   * Get the plate aspect ratio (width / height).
-   */
-  public get aspectRatio(): number {
-    return this.widthProperty.value / this.heightProperty.value;
-  }
-
-  /**
    * Get half the plate width.
    */
   public get halfWidth(): number {
@@ -99,15 +92,6 @@ export class PlateGeometry {
   }
 
   /**
-   * Get the plate bounds in model coordinates (centered at origin).
-   */
-  public getBounds(): Bounds2 {
-    const hw = this.halfWidth;
-    const hh = this.halfHeight;
-    return new Bounds2(-hw, -hh, hw, hh);
-  }
-
-  /**
    * Check if a point is within the plate bounds.
    *
    * @param x - X coordinate in model space
@@ -118,17 +102,6 @@ export class PlateGeometry {
     const hw = this.halfWidth;
     const hh = this.halfHeight;
     return x >= -hw && x <= hw && y >= -hh && y <= hh;
-  }
-
-  /**
-   * Check if a Vector2 point is within the plate bounds.
-   *
-   * @param point - Point in model space
-   * @returns true if the point is within the plate bounds
-   * @unused - Currently not used in the codebase but kept for boundary checking
-   */
-  public containsVector(point: Vector2): boolean {
-    return this.containsPoint(point.x, point.y);
   }
 
   /**
@@ -171,64 +144,6 @@ export class PlateGeometry {
     if (clamped.x !== pos.x || clamped.y !== pos.y) {
       excitationPositionProperty.value = clamped;
     }
-  }
-
-  /**
-   * Convert physics coordinates (0 to width, 0 to height) to model coordinates
-   * (centered at origin).
-   *
-   * @param physX - X in physics space (0 to width)
-   * @param physY - Y in physics space (0 to height)
-   * @returns [modelX, modelY] coordinates centered at origin
-   * @unused - Currently not used in the codebase but kept for coordinate transformations
-   */
-  public physicsToModel(physX: number, physY: number): [number, number] {
-    return [physX - this.halfWidth, physY - this.halfHeight];
-  }
-
-  /**
-   * Convert model coordinates (centered at origin) to physics coordinates
-   * (0 to width, 0 to height).
-   *
-   * @param modelX - X in model space (centered)
-   * @param modelY - Y in model space (centered)
-   * @returns [physX, physY] coordinates in physics space
-   * @unused - Currently not used in the codebase but kept for coordinate transformations
-   */
-  public modelToPhysics(modelX: number, modelY: number): [number, number] {
-    return [modelX + this.halfWidth, modelY + this.halfHeight];
-  }
-
-  /**
-   * Get the plate area in square meters.
-   * @unused - Currently not used in the codebase but kept for area calculations
-   */
-  public getArea(): number {
-    return this.widthProperty.value * this.heightProperty.value;
-  }
-
-  /**
-   * Get the geometric mean of width and height.
-   * Used for damping calculations.
-   * @unused - Currently not used in the codebase but kept for physics calculations
-   */
-  public getGeometricMean(): number {
-    return Math.sqrt(this.widthProperty.value * this.heightProperty.value);
-  }
-
-  /**
-   * Add a listener for when plate dimensions change.
-   *
-   * @param listener - Callback function (width, height)
-   * @unused - Currently not used in the codebase but kept for dimension change notifications
-   */
-  public linkDimensions(listener: (width: number, height: number) => void): void {
-    // Link both properties and call the listener
-    const update = () => {
-      listener(this.widthProperty.value, this.heightProperty.value);
-    };
-    this.widthProperty.link(update);
-    this.heightProperty.lazyLink(update);
   }
 
   /**

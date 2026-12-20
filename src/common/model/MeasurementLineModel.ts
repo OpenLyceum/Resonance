@@ -31,13 +31,6 @@ export class MeasurementLineModel {
     this.dragBoundsProperty = new Property(dragBounds);
   }
 
-  /**
-   * Get the displacement from equilibrium (positive = up, same as mass position).
-   */
-  public get displacement(): number {
-    return this.positionProperty.value.y;
-  }
-
   public reset(): void {
     this.positionProperty.reset();
   }

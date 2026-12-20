@@ -44,7 +44,7 @@ import { Material, type MaterialType } from "./Material.js";
 import { ModalCalculator } from "./ModalCalculator.js";
 import { ParticleManager } from "./ParticleManager.js";
 import { PlateGeometry } from "./PlateGeometry.js";
-import { type PlaybackState, PlaybackStateMachine } from "./PlaybackStateMachine.js";
+import { PlaybackStateMachine } from "./PlaybackStateMachine.js";
 import { ResonanceCurveCalculator } from "./ResonanceCurveCalculator.js";
 
 // Re-export types for backward compatibility
@@ -142,11 +142,6 @@ export class ChladniModel {
   // Particle positions (from particle manager)
   public get particlePositions(): Vector2[] {
     return this.particleManager.particlePositions;
-  }
-
-  // Current wave number (for modal visualization)
-  public get waveNumber(): number {
-    return this.cachedWaveNumber;
   }
 
   public constructor() {
@@ -378,43 +373,7 @@ export class ChladniModel {
     return this.modalCalculator.strength(freq);
   }
 
-  /**
-   * Get the current playback state.
-   */
-  public get playbackState(): PlaybackState {
-    return this.playbackStateMachine.state;
-  }
-
-  /**
-   * Get the playback state machine for advanced state management.
-   */
-  public getPlaybackStateMachine(): PlaybackStateMachine {
-    return this.playbackStateMachine;
-  }
-
-  /**
-   * Get the plate geometry manager for bounds calculations.
-   */
-  public getPlateGeometry(): PlateGeometry {
-    return this.plateGeometry;
-  }
-
   // --- Convenience Getters ---
-
-  /** @unused Not referenced outside this class. */
-  public get frequency(): number {
-    return this.frequencyProperty.value;
-  }
-
-  /** @unused Not referenced outside this class. */
-  public get materialName(): string {
-    return this.materialProperty.value.name;
-  }
-
-  /** @unused Not referenced outside this class. */
-  public get particleCount(): number {
-    return this.grainCountProperty.value.value;
-  }
 
   public get plateWidth(): number {
     return this.plateGeometry.width;
@@ -422,20 +381,5 @@ export class ChladniModel {
 
   public get plateHeight(): number {
     return this.plateGeometry.height;
-  }
-
-  /** @unused Not referenced outside this class. */
-  public get aspectRatio(): number {
-    return this.plateGeometry.aspectRatio;
-  }
-
-  /** @unused Not referenced outside this class. */
-  public get defaultPlateWidth(): number {
-    return this.plateGeometry.defaultWidth;
-  }
-
-  /** @unused Not referenced outside this class. */
-  public get defaultPlateHeight(): number {
-    return this.plateGeometry.defaultHeight;
   }
 }

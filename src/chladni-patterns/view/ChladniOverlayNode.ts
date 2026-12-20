@@ -10,16 +10,6 @@ import { roundSymmetric } from "scenerystack/dot";
 import { Node } from "scenerystack/scenery";
 
 /**
- * Overlay dimension parameters used for creating and updating overlays.
- */
-export interface OverlayDimensions {
-  visualizationWidth: number;
-  visualizationHeight: number;
-  plateWidthMeters: number;
-  plateHeightMeters: number;
-}
-
-/**
  * Pixels per centimeter in X and Y directions.
  */
 export interface PixelsPerCm {
@@ -121,17 +111,5 @@ export abstract class ChladniOverlayNode extends Node {
 
     this.removeAllChildren();
     this.create();
-  }
-
-  /**
-   * Get the current dimensions.
-   */
-  public getDimensions(): OverlayDimensions {
-    return {
-      visualizationWidth: this.visualizationWidth,
-      visualizationHeight: this.visualizationHeight,
-      plateWidthMeters: this.plateWidthMeters,
-      plateHeightMeters: this.plateHeightMeters,
-    };
   }
 }

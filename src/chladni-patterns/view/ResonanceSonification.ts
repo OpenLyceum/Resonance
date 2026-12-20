@@ -7,7 +7,7 @@
  * soundManager owns the audio graph and the master sound toggle.
  */
 
-import { BooleanProperty, DerivedProperty, Property, type TReadOnlyProperty } from "scenerystack/axon";
+import { BooleanProperty, DerivedProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { SoundGenerator, soundManager } from "scenerystack/tambo";
 import type { ChladniModel } from "../model/ChladniModel.js";
 
@@ -16,6 +16,12 @@ import type { ChladniModel } from "../model/ChladniModel.js";
  * Normalized strength above this value triggers the resonance indicator.
  */
 const RESONANCE_THRESHOLD = 0.7;
+
+/**
+ * The first samples after a reset always update the running maximum used to normalize
+ * strength, so the scale settles quickly.
+ */
+const STRENGTH_WARMUP_SAMPLES = 10;
 
 /** Minimum strength to produce any sound (below this is silent). */
 const MIN_STRENGTH_FOR_SOUND = 0.1;
@@ -37,7 +43,6 @@ export class ResonanceSonification extends SoundGenerator {
   private oscillator: OscillatorNode | null = null;
 
   public readonly isAtResonanceProperty: BooleanProperty;
-  public readonly normalizedStrengthProperty: Property<number>;
 
   private maxStrength = 1;
   private strengthSampleCount = 0;
@@ -47,7 +52,6 @@ export class ResonanceSonification extends SoundGenerator {
     this.model = model;
     soundManager.addSoundGenerator(this);
 
-    this.normalizedStrengthProperty = new Property<number>(0);
     this.isAtResonanceProperty = new BooleanProperty(false);
 
     audioEnabledProperty.link((enabled) => {
@@ -98,12 +102,11 @@ export class ResonanceSonification extends SoundGenerator {
     const strength = this.model.strength(frequency);
 
     this.strengthSampleCount++;
-    if (strength > this.maxStrength || this.strengthSampleCount < 10) {
+    if (strength > this.maxStrength || this.strengthSampleCount < STRENGTH_WARMUP_SAMPLES) {
       this.maxStrength = Math.max(this.maxStrength, strength);
     }
 
     const normalizedStrength = this.maxStrength > 0 ? Math.min(strength / this.maxStrength, 1) : 0;
-    this.normalizedStrengthProperty.value = normalizedStrength;
     this.isAtResonanceProperty.value = normalizedStrength > RESONANCE_THRESHOLD;
 
     if (this.oscillator) {

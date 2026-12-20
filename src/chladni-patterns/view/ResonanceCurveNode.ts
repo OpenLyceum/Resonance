@@ -306,14 +306,4 @@ export class ResonanceCurveNode extends Node {
     this.frequencyMarker.y1 = 0;
     this.frequencyMarker.y2 = CHART_HEIGHT;
   }
-
-  /**
-   * Force a full update of the curve and marker.
-   * @unused Not called from outside this class; updates are driven by internal property links.
-   */
-  public update(): void {
-    this.updateWindowRange();
-    this.updateCurveFromPrecomputed();
-    this.updateFrequencyMarker();
-  }
 }

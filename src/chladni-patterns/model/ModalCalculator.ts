@@ -277,8 +277,7 @@ export class ModalCalculator {
    * The |φₘₙ(x',y')|² term weights each mode by its amplitude at the excitation point.
    */
   public strength(frequency: number): number {
-    const C = this.materialProperty.value.dispersionConstant;
-    const k = Math.sqrt(frequency / C);
+    const k = this.calculateWaveNumber(frequency);
     const gamma = this.cachedDamping;
     const a = this.plateWidthProperty.value;
     const b = this.plateHeightProperty.value;

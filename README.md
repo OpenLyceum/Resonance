@@ -31,6 +31,7 @@ npm start        # dev server → http://localhost:5173
 | `npm run build` | Type-check + production build → `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm test` | Run Vitest unit tests (includes memory-leak suite) |
+| `npm run test:browser` | Run Playwright browser specs under `tests/browser` |
 | `npm run test:coverage` | Vitest with a v8 coverage report |
 | `npm run test:fuzz` | Optional Playwright fuzz smoke: pointer (`?fuzz`) + keyboard (`?fuzzBoard`), with `?ea`, 30s each |
 | `npm run test:fuzz -- 90` | Same fuzz for 90 seconds (`--duration 90` or `FUZZ_DURATION=90` also work) |

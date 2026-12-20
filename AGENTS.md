@@ -51,7 +51,8 @@ oscillator screens); `ChladniScreenView` registers `ChladniScreenSummaryContent`
 
 ## Compliance carve-outs
 
-None. This sim follows the template, the compliance audit and the skill probes without approved deviations.
+- `test:coverage`: Vitest with a v8 coverage report.
+- `@vitest/coverage-v8`: the coverage provider for `test:coverage`.
 
 ## Testing
 

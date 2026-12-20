@@ -264,7 +264,20 @@
         },
         "rulerAccessibleName": "Ruler",
         "horizontalAxis": "Horizontal axis",
-        "verticalAxis": "Vertical axis"
+        "verticalAxis": "Vertical axis",
+        "graphButtons": {
+          "rescale": "Rescale",
+          "rescaleHelpText": "Fit both axes to the plotted data.",
+          "zoomIn": "Zoom in",
+          "zoomInHelpText": "Narrow both axis ranges to magnify the plot.",
+          "zoomOut": "Zoom out",
+          "zoomOutHelpText": "Widen both axis ranges to show more of the plot.",
+          "panLeft": "Pan left",
+          "panRight": "Pan right",
+          "panUp": "Pan up",
+          "panDown": "Pan down",
+          "panHelpText": "Shift the visible part of the graph."
+        }
       }
     }
   },

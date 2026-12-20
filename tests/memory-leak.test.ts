@@ -28,6 +28,7 @@ import { describeDisposalLeaks, expectNoListenerGrowth, forceGC } from "./helper
 
 const controlStrings = StringManager.getInstance().getControlStrings();
 const unitStrings = StringManager.getInstance().getUnitStrings();
+const graphButtonStrings = StringManager.getInstance().getA11yStrings().common.controls.graphButtons;
 const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 function createAndDispose(): WeakRef<object> {
@@ -211,6 +212,8 @@ describe("ConfigurableGraph", () => {
         controlStrings.graphVsStringProperty,
         controlStrings.graphTitleCloseStringProperty,
         controlStrings.graphAxisLabelPatternStringProperty,
+        graphButtonStrings.rescaleStringProperty,
+        graphButtonStrings.panHelpTextStringProperty,
         timeNameProperty,
       ],
       () => {

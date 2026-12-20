@@ -264,7 +264,20 @@
         },
         "rulerAccessibleName": "Regla",
         "horizontalAxis": "Eje horizontal",
-        "verticalAxis": "Eje vertical"
+        "verticalAxis": "Eje vertical",
+        "graphButtons": {
+          "rescale": "Reajustar escala",
+          "rescaleHelpText": "Ajusta ambos ejes a los datos graficados.",
+          "zoomIn": "Acercar",
+          "zoomInHelpText": "Reduce el rango de ambos ejes para ampliar la gráfica.",
+          "zoomOut": "Alejar",
+          "zoomOutHelpText": "Amplía el rango de ambos ejes para mostrar más de la gráfica.",
+          "panLeft": "Desplazar a la izquierda",
+          "panRight": "Desplazar a la derecha",
+          "panUp": "Desplazar hacia arriba",
+          "panDown": "Desplazar hacia abajo",
+          "panHelpText": "Desplaza la parte visible de la gráfica."
+        }
       }
     }
   },

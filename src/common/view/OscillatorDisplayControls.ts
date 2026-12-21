@@ -3,7 +3,7 @@
  */
 
 import type { Property } from "scenerystack/axon";
-import { HBox, SceneryConstants, Text, voicingUtteranceQueue } from "scenerystack/scenery";
+import { HBox, SceneryConstants, Text } from "scenerystack/scenery";
 import { GridIcon } from "scenerystack/scenery-phet";
 import { Checkbox, ToggleSwitch } from "scenerystack/sun";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -27,16 +27,7 @@ export function createGravityToggle(gravityEnabledProperty: Property<boolean>): 
     accessibleHelpText: a11yStrings.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
     accessibleContextResponseLeftValue: a11yStrings.alerts.gravityOffStringProperty,
     accessibleContextResponseRightValue: a11yStrings.alerts.gravityOnStringProperty,
-    // Voicing support - announce name on focus
-    voicingNameResponse: a11yStrings.controls.resonatorPanel.gravityToggleLabelStringProperty,
     voicingHintResponse: a11yStrings.controls.resonatorPanel.gravityToggleDescriptionStringProperty,
-  });
-
-  // Announce state changes via voicing
-  const alerts = a11yStrings.alerts;
-  gravityEnabledProperty.lazyLink((enabled: boolean) => {
-    const announcement = enabled ? alerts.gravityOnStringProperty.value : alerts.gravityOffStringProperty.value;
-    voicingUtteranceQueue.addToBack(announcement);
   });
 
   const gravityLabel = new Text(controlStrings.gravityStringProperty, {
@@ -53,11 +44,8 @@ export function createGravityToggle(gravityEnabledProperty: Property<boolean>): 
 /**
  * Creates the ruler visibility checkbox with voicing support.
  */
-export function createRulerCheckbox(
-  rulerVisibleProperty: Property<boolean>,
-  listenerTracker: ListenerTracker,
-): Checkbox {
-  const checkbox = new Checkbox(
+export function createRulerCheckbox(rulerVisibleProperty: Property<boolean>): Checkbox {
+  return new Checkbox(
     rulerVisibleProperty,
     new Text(controlStrings.rulerStringProperty, {
       font: ResonanceConstants.CONTROL_FONT,
@@ -72,26 +60,15 @@ export function createRulerCheckbox(
       accessibleHelpText: a11yStrings.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
       accessibleContextResponseChecked: a11yStrings.alerts.rulerShownStringProperty,
       accessibleContextResponseUnchecked: a11yStrings.alerts.rulerHiddenStringProperty,
-      // Voicing support
-      voicingNameResponse: a11yStrings.controls.resonatorPanel.rulerCheckboxLabelStringProperty,
       voicingHintResponse: a11yStrings.controls.resonatorPanel.rulerCheckboxDescriptionStringProperty,
     },
   );
-
-  // Announce visibility changes via voicing
-  listenerTracker.lazyLink(rulerVisibleProperty, (visible: boolean) => {
-    const alerts = a11yStrings.alerts;
-    const announcement = visible ? alerts.rulerShownStringProperty.value : alerts.rulerHiddenStringProperty.value;
-    voicingUtteranceQueue.addToBack(announcement);
-  });
-
-  return checkbox;
 }
 
 /**
  * Creates the grid visibility checkbox with a grid icon and voicing support.
  */
-export function createGridCheckbox(gridVisibleProperty: Property<boolean>, listenerTracker: ListenerTracker): Checkbox {
+export function createGridCheckbox(gridVisibleProperty: Property<boolean>): Checkbox {
   // Use GridIcon instead of text - color adapts to color profile
   const gridIcon = new GridIcon({
     size: 24,
@@ -99,7 +76,7 @@ export function createGridCheckbox(gridVisibleProperty: Property<boolean>, liste
     stroke: ResonanceColors.gridIconProperty,
   });
 
-  const checkbox = new Checkbox(gridVisibleProperty, gridIcon, {
+  return new Checkbox(gridVisibleProperty, gridIcon, {
     boxWidth: ResonanceConstants.RULER_CHECKBOX_BOX_WIDTH,
     checkboxColor: ResonanceColors.textProperty,
     checkboxColorBackground: ResonanceColors.panelFillProperty,
@@ -108,19 +85,8 @@ export function createGridCheckbox(gridVisibleProperty: Property<boolean>, liste
     accessibleHelpText: a11yStrings.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
     accessibleContextResponseChecked: a11yStrings.alerts.gridShownStringProperty,
     accessibleContextResponseUnchecked: a11yStrings.alerts.gridHiddenStringProperty,
-    // Voicing support
-    voicingNameResponse: a11yStrings.controls.resonatorPanel.gridCheckboxLabelStringProperty,
     voicingHintResponse: a11yStrings.controls.resonatorPanel.gridCheckboxDescriptionStringProperty,
   });
-
-  // Announce visibility changes via voicing
-  listenerTracker.lazyLink(gridVisibleProperty, (visible: boolean) => {
-    const gridAlerts = a11yStrings.alerts;
-    const announcement = visible ? gridAlerts.gridShownStringProperty.value : gridAlerts.gridHiddenStringProperty.value;
-    voicingUtteranceQueue.addToBack(announcement);
-  });
-
-  return checkbox;
 }
 
 /**
@@ -147,7 +113,6 @@ export function createTraceCheckbox(
       accessibleHelpText: a11yStrings.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
       accessibleContextResponseChecked: a11yStrings.alerts.traceStartedStringProperty,
       accessibleContextResponseUnchecked: a11yStrings.alerts.traceStoppedStringProperty,
-      voicingNameResponse: a11yStrings.controls.resonatorPanel.traceCheckboxLabelStringProperty,
       voicingHintResponse: a11yStrings.controls.resonatorPanel.traceCheckboxDescriptionStringProperty,
     },
   );
@@ -160,15 +125,6 @@ export function createTraceCheckbox(
     if (!gridVisible) {
       traceEnabledProperty.value = false;
     }
-  });
-
-  // Announce trace state changes via voicing
-  listenerTracker.lazyLink(traceEnabledProperty, (enabled: boolean) => {
-    const traceAlerts = a11yStrings.alerts;
-    const announcement = enabled
-      ? traceAlerts.traceStartedStringProperty.value
-      : traceAlerts.traceStoppedStringProperty.value;
-    voicingUtteranceQueue.addToBack(announcement);
   });
 
   return checkbox;

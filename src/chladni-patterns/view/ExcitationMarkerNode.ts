@@ -9,7 +9,8 @@
 import { DerivedProperty, Property } from "scenerystack/axon";
 import { Bounds2, Matrix3, Transform3, Vector2 } from "scenerystack/dot";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
-import { Circle, Node, RichDragListener, Voicing } from "scenerystack/scenery";
+import { Circle, type Node, RichDragListener, Voicing, VoicingNode } from "scenerystack/scenery";
+import { formatPosition } from "../../common/view/formatPosition.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import type { ChladniModel } from "../model/ChladniModel.js";
@@ -50,9 +51,6 @@ export interface ExcitationMarkerNodeOptions {
   onDragEnd?: () => void;
 }
 
-// Apply Voicing mixin to Node for spoken descriptions
-const VoicingNode = Voicing(Node);
-
 export class ExcitationMarkerNode extends VoicingNode {
   private readonly model: ChladniModel;
   private readonly options: ExcitationMarkerNodeOptions;
@@ -64,7 +62,15 @@ export class ExcitationMarkerNode extends VoicingNode {
   private isUpdatingFromView = false;
 
   public constructor(model: ChladniModel, options: ExcitationMarkerNodeOptions) {
-    super({ cursor: "pointer" });
+    super({
+      cursor: "pointer",
+      tagName: "div",
+      focusable: true,
+      accessibleNameBehavior: Voicing.BASIC_ACCESSIBLE_NAME_BEHAVIOR,
+      accessibleName: a11yStrings.excitationMarkerLabelStringProperty,
+      accessibleHelpTextBehavior: Voicing.BASIC_HELP_TEXT_BEHAVIOR,
+      accessibleHelpText: a11yStrings.excitationMarkerDescriptionStringProperty,
+    });
 
     this.model = model;
     this.options = options;
@@ -103,17 +109,6 @@ export class ExcitationMarkerNode extends VoicingNode {
     this.viewPositionProperty.link((viewPos) => {
       this.center = viewPos;
     });
-
-    // --- Accessibility (PDOM) Setup ---
-    this.tagName = "div";
-    this.focusable = true;
-    this.accessibleName = a11yStrings.excitationMarkerLabelStringProperty;
-    this.descriptionContent = a11yStrings.excitationMarkerDescriptionStringProperty;
-
-    // --- Voicing Setup ---
-    // Spoken when the marker receives focus
-    this.voicingNameResponse = a11yStrings.excitationMarkerLabelStringProperty;
-    this.voicingHintResponse = a11yStrings.excitationMarkerVoicingHintStringProperty;
   }
 
   /**
@@ -180,6 +175,10 @@ export class ExcitationMarkerNode extends VoicingNode {
 
     this.addInputListener(
       new RichDragListener({
+        end: () =>
+          this.voicingSpeakObjectResponse({
+            objectResponse: formatPosition(this.model.excitationPositionProperty.value),
+          }),
         dragListenerOptions: {
           positionProperty: this.viewPositionProperty,
           dragBoundsProperty: viewDragBoundsProperty,

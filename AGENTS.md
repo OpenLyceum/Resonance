@@ -49,6 +49,12 @@ oscillator screens); `ChladniScreenView` registers `ChladniScreenSummaryContent`
 `accessibleHelpText` and screen summaries live under `a11y.<screenKey>` in each locale JSON. Use
 `get<Screen>A11yStrings()` for each screen and `getA11yStrings().common` for shared oscillator text.
 
+Resonance opts into SceneryStack Voicing. Each screen owns a `ScreenResponseNode` that sends
+simulation events to screen readers and Voicing, using separate reusable utterances so Voicing
+preferences cannot suppress screen reader announcements. Let standard controls announce user
+input themselves. Custom draggables share accessible names and hints with Voicing and report
+positions or sizes at drag end. Never use `voicingUtteranceQueue` directly.
+
 ## Compliance carve-outs
 
 - `test:coverage`: Vitest with a v8 coverage report.

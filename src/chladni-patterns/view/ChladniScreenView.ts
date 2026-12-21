@@ -5,7 +5,7 @@
  * Contains the particle visualization with its overlays (grid, ruler, displacement colormap,
  * modal shape), the control panel and resonance curve, and playback controls.
  * Supports resizing the plate via a corner drag handle (ChladniResizeHandle).
- * Keyboard shortcuts are in addChladniKeyboardControls; screen-reader context responses
+ * Keyboard shortcuts are in addChladniKeyboardControls; screen reader and Voicing responses
  * are in addChladniContextResponses.
  *
  * Coordinate System:
@@ -21,6 +21,7 @@ import { Node, Text, VBox } from "scenerystack/scenery";
 import { ResetAllButton } from "scenerystack/scenery-phet";
 import { audioManager, ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/ResonanceButtonOptions.js";
+import { ScreenResponseNode } from "../../common/view/ScreenResponseNode.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { ResonancePreferencesModel } from "../../preferences/ResonancePreferencesModel.js";
 import ResonanceColors from "../../ResonanceColors.js";
@@ -214,11 +215,13 @@ export class ChladniScreenView extends ScreenView {
     // Resize the visualization and its overlays whenever the plate dimensions change
     Multilink.multilink([model.plateWidthProperty, model.plateHeightProperty], () => this.updateVisualizationSize());
 
-    addChladniKeyboardControls(this, model, resetAll);
+    const responses = new ScreenResponseNode();
+    this.addChild(responses);
+    addChladniKeyboardControls(this, model, resetAll, responses);
 
-    // Audio sonification for resonance peaks, also announced to screen readers
+    // Audio sonification for resonance peaks, also announced by the screen response node
     const sonification = new ResonanceSonification(model, audioManager.audioAndSoundEnabledProperty);
-    addChladniContextResponses(this, model, sonification.isAtResonanceProperty);
+    addChladniContextResponses(responses, model, sonification.isAtResonanceProperty);
 
     // ── Accessibility: keyboard / reading traversal order ───────────────────────
     // Deterministic Tab/reading order: the plate visualization and excitation

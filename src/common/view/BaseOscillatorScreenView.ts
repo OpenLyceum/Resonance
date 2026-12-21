@@ -42,6 +42,7 @@ import { OscillatorResonatorsNode } from "./OscillatorResonatorsNode.js";
 import { OscillatorRulerNode } from "./OscillatorRulerNode.js";
 import { OscillatorScreenSummaryContent } from "./OscillatorScreenSummaryContent.js";
 import { OscillatorTraceNode } from "./OscillatorTraceNode.js";
+import { ScreenResponseNode } from "./ScreenResponseNode.js";
 
 // ===== Grid constants =====
 const GRID_MAJOR_SPACING = 0.05; // 5 cm between major grid lines (model meters)
@@ -246,7 +247,9 @@ export class BaseOscillatorScreenView extends ScreenView {
       }
     });
 
-    addOscillatorContextResponses(this, model);
+    const responses = new ScreenResponseNode();
+    this.addChild(responses);
+    addOscillatorContextResponses(responses, model);
 
     // ── Accessibility: keyboard / reading traversal order ───────────────────────
     // Deterministic Tab/reading order: the resonators (draggable masses) and

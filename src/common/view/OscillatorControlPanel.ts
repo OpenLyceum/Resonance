@@ -185,9 +185,9 @@ export class OscillatorControlPanel extends Panel {
 
     const gravityBox = createGravityToggle(gravityEnabledProperty);
 
-    const rulerCheckbox = createRulerCheckbox(rulerVisibleProperty, listenerTracker);
+    const rulerCheckbox = createRulerCheckbox(rulerVisibleProperty);
 
-    const gridCheckbox = createGridCheckbox(gridVisibleProperty, listenerTracker);
+    const gridCheckbox = createGridCheckbox(gridVisibleProperty);
 
     const traceCheckbox = createTraceCheckbox(traceEnabledProperty, gridVisibleProperty, listenerTracker);
 

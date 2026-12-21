@@ -11,10 +11,11 @@
 
 import { PatternStringProperty } from "scenerystack/axon";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
-import { Line, Node, Rectangle, RichDragListener } from "scenerystack/scenery";
+import { Line, Node, Rectangle, RichDragListener, Voicing, VoicingNode } from "scenerystack/scenery";
 import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import { type MeasurementLineModel, MeasurementLinesModel } from "../model/MeasurementLineModel.js";
+import { formatCentimeters } from "./formatPosition.js";
 
 const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
@@ -26,7 +27,7 @@ const LINE_DASH_PATTERN = [10, 6];
 /**
  * View for a single draggable measurement line with a handle.
  */
-class MeasurementLineNode extends Node {
+class MeasurementLineNode extends VoicingNode {
   public constructor(
     model: MeasurementLineModel,
     driverWidth: number,
@@ -34,7 +35,17 @@ class MeasurementLineNode extends Node {
     modelViewTransform: ModelViewTransform2,
     lineNumber: number,
   ) {
-    super();
+    super({
+      cursor: "ns-resize",
+      tagName: "div",
+      focusable: true,
+      accessibleNameBehavior: Voicing.BASIC_ACCESSIBLE_NAME_BEHAVIOR,
+      accessibleName: new PatternStringProperty(a11yStrings.measurementLinePatternStringProperty, {
+        number: lineNumber,
+      }),
+      accessibleHelpTextBehavior: Voicing.BASIC_HELP_TEXT_BEHAVIOR,
+      accessibleHelpText: a11yStrings.measurementLineHelpTextStringProperty,
+    });
 
     // Create the dashed horizontal line
     const lineLength = driverWidth;
@@ -59,15 +70,6 @@ class MeasurementLineNode extends Node {
     handle.left = line.left - handleWidth / 2 - 5;
     this.addChild(handle);
 
-    this.cursor = "ns-resize";
-
-    // Make focusable for keyboard navigation
-    this.tagName = "div";
-    this.focusable = true;
-    this.accessibleName = new PatternStringProperty(a11yStrings.measurementLinePatternStringProperty, {
-      number: lineNumber,
-    });
-
     // Position the node based on model position
     // With isometric transform, model Y=0 is equilibrium, use modelToViewY directly
     model.positionProperty.link((position) => {
@@ -79,6 +81,8 @@ class MeasurementLineNode extends Node {
     this.addInputListener(
       new RichDragListener({
         positionProperty: model.positionProperty,
+        end: () =>
+          this.voicingSpeakObjectResponse({ objectResponse: formatCentimeters(model.positionProperty.value.y) }),
         transform: modelViewTransform,
         dragBoundsProperty: model.dragBoundsProperty,
         dragListenerOptions: {

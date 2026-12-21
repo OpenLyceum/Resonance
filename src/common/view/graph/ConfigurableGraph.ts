@@ -15,7 +15,8 @@ import { BooleanProperty, Property } from "scenerystack/axon";
 import { ChartRectangle, ChartTransform, LinePlot } from "scenerystack/bamboo";
 import { Range } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
-import { Color, Node, Rectangle } from "scenerystack/scenery";
+import { Color, Node, Rectangle, Voicing } from "scenerystack/scenery";
+import { StringManager } from "../../../i18n/StringManager.js";
 import ResonanceColors from "../../../ResonanceColors.js";
 import ResonanceConstants from "../../../ResonanceConstants.js";
 import ResonanceNamespace from "../../../ResonanceNamespace.js";
@@ -28,6 +29,7 @@ import { GraphInteractionHandler } from "./GraphInteractionHandler.js";
 import { createGraphGridAndTicks } from "./graphGridAndTicks.js";
 import type { PlottableProperty } from "./PlottableProperty.js";
 
+const VoicingChartRectangle = Voicing(ChartRectangle);
 const PLOT_LINE_WIDTH = 2;
 
 /** Model range of both axes before any data arrives. */
@@ -46,6 +48,7 @@ const ACTIVE_GESTURE_OPACITY = 0.8;
 export class ConfigurableGraph extends Node {
   private readonly xPropertyProperty: Property<PlottableProperty>;
   private readonly yPropertyProperty: Property<PlottableProperty>;
+  private readonly chartRectangle: ChartRectangle;
   private readonly chartTransform: ChartTransform;
   private graphWidth: number;
   private graphHeight: number;
@@ -126,11 +129,18 @@ export class ConfigurableGraph extends Node {
       modelYRange: INITIAL_AXIS_RANGE,
     });
 
-    const chartRectangle = new ChartRectangle(this.chartTransform, {
+    const controls = StringManager.getInstance().getA11yStrings().common.controls;
+    this.chartRectangle = new VoicingChartRectangle(this.chartTransform, {
+      tagName: "div",
+      focusable: true,
+      accessibleNameBehavior: Voicing.BASIC_ACCESSIBLE_NAME_BEHAVIOR,
+      accessibleName: controls.resonatorPanel.graphCheckboxLabelStringProperty,
+      accessibleHelpTextBehavior: Voicing.BASIC_HELP_TEXT_BEHAVIOR,
+      accessibleHelpText: controls.graphButtons.panHelpTextStringProperty,
       fill: ResonanceColors.graphBackgroundProperty,
       stroke: ResonanceColors.controlPanelStrokeProperty,
     });
-    this.graphContentNode.addChild(chartRectangle);
+    this.graphContentNode.addChild(this.chartRectangle);
 
     const gridAndTicks = createGraphGridAndTicks(
       this.chartTransform,
@@ -221,7 +231,7 @@ export class ConfigurableGraph extends Node {
     this.interactionHandler = new GraphInteractionHandler(
       {
         chartTransform: this.chartTransform,
-        chartRectangle: chartRectangle,
+        chartRectangle: this.chartRectangle,
         dataManager: this.dataManager,
       },
       {
@@ -374,6 +384,7 @@ export class ConfigurableGraph extends Node {
 
   public override dispose(): void {
     this.interactionHandler.dispose();
+    this.chartRectangle.dispose();
     this.controlsPanel.dispose();
     this.headerBar.dispose();
     // The buttons and axis titles link to sim-lifetime color Properties.

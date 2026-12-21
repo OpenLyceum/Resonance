@@ -5,7 +5,9 @@
 
 import type { Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
-import { Color, Node, Path, Rectangle, RichDragListener } from "scenerystack/scenery";
+import { StringUtils } from "scenerystack/phetcommon";
+import { Color, Path, Rectangle, RichDragListener, Voicing, VoicingNode } from "scenerystack/scenery";
+import { formatCentimeters } from "../../common/view/formatPosition.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
 import type { ChladniModel } from "../model/ChladniModel.js";
@@ -25,7 +27,7 @@ const GRIP_LINE_WIDTH = 2.5;
 /** With the center fixed, moving the corner by d changes the plate size by 2d. */
 const SIZE_CHANGE_PER_CORNER_MOVE = 2;
 
-export class ChladniResizeHandle extends Node {
+export class ChladniResizeHandle extends VoicingNode {
   /**
    * @param model - the plate whose width and height the handle drags
    * @param pixelsPerMeter - the plate's view scale, used to turn pointer motion into plate size
@@ -56,12 +58,20 @@ export class ChladniResizeHandle extends Node {
       cursor: "nwse-resize",
       tagName: "div",
       focusable: true,
+      accessibleNameBehavior: Voicing.BASIC_ACCESSIBLE_NAME_BEHAVIOR,
+      accessibleHelpTextBehavior: Voicing.BASIC_HELP_TEXT_BEHAVIOR,
+      accessibleHelpText: a11yStrings.resizeHandleHelpTextStringProperty,
       accessibleName: a11yStrings.resizeHandleLabelStringProperty,
     });
 
     let dragStartPoint: Vector2 | null = null;
     let startWidth = 0;
     let startHeight = 0;
+
+    const resize = (width: number, height: number): void => {
+      model.plateWidthProperty.value = model.plateWidthProperty.range.constrainValue(width);
+      model.plateHeightProperty.value = model.plateHeightProperty.range.constrainValue(height);
+    };
 
     this.addInputListener(
       new RichDragListener({
@@ -79,12 +89,25 @@ export class ChladniResizeHandle extends Node {
             const widthDelta = (delta.x * SIZE_CHANGE_PER_CORNER_MOVE) / pixelsPerMeter;
             const heightDelta = (delta.y * SIZE_CHANGE_PER_CORNER_MOVE) / pixelsPerMeter;
 
-            model.plateWidthProperty.value = model.plateWidthProperty.range.constrainValue(startWidth + widthDelta);
-            model.plateHeightProperty.value = model.plateHeightProperty.range.constrainValue(startHeight + heightDelta);
+            resize(startWidth + widthDelta, startHeight + heightDelta);
           },
-          end: () => {
-            dragStartPoint = null;
+        },
+        keyboardDragListenerOptions: {
+          // Arrow keys change the full plate dimensions by 1 cm, or 1 mm with Shift.
+          dragDelta: 0.01,
+          shiftDragDelta: 0.001,
+          drag: (_event, listener) => {
+            resize(model.plateWidth + listener.modelDelta.x, model.plateHeight + listener.modelDelta.y);
           },
+        },
+        end: () => {
+          dragStartPoint = null;
+          this.voicingSpeakObjectResponse({
+            objectResponse: StringUtils.fillIn(a11yStrings.plateSizePatternStringProperty, {
+              width: formatCentimeters(model.plateWidth),
+              height: formatCentimeters(model.plateHeight),
+            }),
+          });
         },
       }),
     );

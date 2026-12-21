@@ -8,10 +8,20 @@
  * - Phase Analysis
  */
 
-import { type NumberProperty, Property } from "scenerystack/axon";
+import { type NumberProperty, PatternStringProperty, Property } from "scenerystack/axon";
 import { type Bounds2, Vector2, Vector2Property } from "scenerystack/dot";
 import { type ModelViewTransform2, StringUtils } from "scenerystack/phetcommon";
-import { Color, LinearGradient, Node, type Path, Rectangle, RichDragListener, Text } from "scenerystack/scenery";
+import {
+  Color,
+  LinearGradient,
+  type Node,
+  type Path,
+  Rectangle,
+  RichDragListener,
+  Text,
+  Voicing,
+  VoicingNode,
+} from "scenerystack/scenery";
 import { ParametricSpringNode, PhetFont } from "scenerystack/scenery-phet";
 import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceColors from "../../ResonanceColors.js";
@@ -19,6 +29,7 @@ import ResonanceConstants from "../../ResonanceConstants.js";
 import { BaseOscillatorScreenModel } from "../model/BaseOscillatorScreenModel.js";
 import type { ResonanceModel } from "../model/ResonanceModel.js";
 import { CircularUpdateGuard } from "../util/CircularUpdateGuard.js";
+import { formatCentimeters } from "./formatPosition.js";
 
 const resonatorStrings = StringManager.getInstance().getA11yStrings().common.controls.resonator;
 
@@ -171,7 +182,17 @@ export const OscillatorResonatorNodeBuilder = {
   createMassNode(resonatorModel: ResonanceModel, index: number, context: ResonatorBuildContext): Node {
     const { modelViewTransform, layoutBounds, selectedResonatorIndexProperty } = context;
 
-    const massNode = new Node();
+    const massNode = new VoicingNode({
+      cursor: "ns-resize",
+      tagName: "div",
+      focusable: true,
+      accessibleNameBehavior: Voicing.BASIC_ACCESSIBLE_NAME_BEHAVIOR,
+      accessibleName: new PatternStringProperty(resonatorStrings.massLabelStringProperty, { number: index + 1 }),
+      accessibleHelpTextBehavior: Voicing.BASIC_HELP_TEXT_BEHAVIOR,
+      accessibleHelpText: new PatternStringProperty(resonatorStrings.massDescriptionStringProperty, {
+        number: index + 1,
+      }),
+    });
     const initialMassSize = OscillatorResonatorNodeBuilder.calculateMassSize(resonatorModel.massProperty.value);
     // Position the mass box so its bottom is at y=0 (local origin at bottom)
     // This way, when mass size changes, the bottom stays fixed and it grows upward
@@ -207,9 +228,6 @@ export const OscillatorResonatorNodeBuilder = {
     resonatorModel.isDraggingProperty.link((isDragging: boolean) => {
       massLabel.fill = isDragging ? ResonanceColors.massLabelDraggingProperty : ResonanceColors.massLabelProperty;
     });
-
-    // Add vertical drag listener using positionProperty
-    massNode.cursor = "ns-resize";
 
     // Create a Vector2Property for dragging that stays synchronized with the resonator's position
     const massPositionProperty = new Vector2Property(new Vector2(0, 0));
@@ -263,22 +281,12 @@ export const OscillatorResonatorNodeBuilder = {
         },
         end: () => {
           resonatorModel.isDraggingProperty.value = false;
+          massNode.voicingSpeakObjectResponse({
+            objectResponse: formatCentimeters(resonatorModel.positionProperty.value),
+          });
         },
       }),
     );
-
-    // Make focusable for keyboard navigation (tab key)
-    // Generate accessible label and description with resonator number
-    const massNumber = index + 1;
-    const accessibleMassLabel = StringUtils.fillIn(resonatorStrings.massLabelStringProperty, { number: massNumber });
-    const accessibleMassDescription = StringUtils.fillIn(resonatorStrings.massDescriptionStringProperty, {
-      number: massNumber,
-    });
-
-    massNode.tagName = "div";
-    massNode.focusable = true;
-    massNode.accessibleName = accessibleMassLabel;
-    massNode.descriptionContent = accessibleMassDescription;
 
     return massNode;
   },

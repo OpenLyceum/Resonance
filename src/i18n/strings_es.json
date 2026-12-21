@@ -147,7 +147,6 @@
       "visualizationLabel": "Visualización de Placa de Chladni",
       "excitationMarkerLabel": "Punto de Excitación",
       "excitationMarkerDescription": "Marcador arrastrable que muestra dónde se excita la placa. Use las teclas de flecha para mover. Mantenga presionado Shift para control fino.",
-      "excitationMarkerVoicingHint": "Use las teclas de flecha para mover. Mantenga presionado Shift para control fino.",
       "resonancePeakAlert": "Pico de resonancia detectado a {{frequency}} Hz",
       "sweepCompleteAlert": "Barrido de frecuencia completado",
       "simulationPlayingAlert": "Simulación reproduciendo",
@@ -170,7 +169,9 @@
       "responseNearPeak": "Cerca de un pico de resonancia.",
       "responseModerate": "Nivel de respuesta moderado.",
       "responseLow": "Nivel de respuesta bajo.",
-      "resizeHandleLabel": "Redimensionar la placa — arrastra para cambiar el tamaño",
+      "resizeHandleLabel": "Cambiar el tamaño de la placa",
+      "resizeHandleHelpText": "Arrastre la esquina o use las flechas para cambiar el tamaño de la placa. Mantenga pulsada la tecla Mayús para hacer ajustes más pequeños.",
+      "plateSizePattern": "Ancho de la placa {{width}}, alto {{height}}.",
       "speedControlLabel": "Velocidad de la simulación",
       "controls": {
         "materialLabel": "Selección de Material",
@@ -214,6 +215,9 @@
         "traceStopped": "Grabación de traza detenida"
       },
       "measurementLinePattern": "Línea de Medición {{number}}",
+      "measurementLineHelpText": "Use las flechas arriba y abajo para mover la línea. Mantenga pulsada la tecla Mayús para mayor precisión.",
+      "rulerHelpText": "Use las flechas para mover. Mantenga pulsada la tecla Mayús para mayor precisión.",
+      "positionPattern": "Posición horizontal {{x}}, posición vertical {{y}}.",
       "playingLabel": "en marcha",
       "pausedLabel": "en pausa",
       "controls": {

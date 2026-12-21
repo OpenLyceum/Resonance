@@ -222,8 +222,6 @@ export function createResonatorSelectionControls(
     // Accessibility
     accessibleName: a11yStrings.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
     accessibleHelpText: a11yStrings.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
-    // Voicing support
-    voicingNameResponse: a11yStrings.controls.resonatorPanel.resonatorSelectorLabelStringProperty,
     voicingHintResponse: a11yStrings.controls.resonatorPanel.resonatorSelectorDescriptionStringProperty,
   });
 

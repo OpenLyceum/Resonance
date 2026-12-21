@@ -16,7 +16,7 @@ import { toFixed } from "scenerystack/dot";
 import { StringUtils } from "scenerystack/phetcommon";
 import { getPDOMFocusedNode, HotkeyData, KeyboardListener, type OneKeyStroke } from "scenerystack/scenery";
 import type { ScreenView } from "scenerystack/sim";
-import { Utterance } from "scenerystack/utterance-queue";
+import type { ScreenResponseNode } from "../../common/view/ScreenResponseNode.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { ChladniModel } from "../model/ChladniModel.js";
 import { ChladniHotkeyData } from "./ChladniHotkeyData.js";
@@ -31,12 +31,18 @@ const FREQUENCY_STEP_LARGE = 500;
 const SHIFT_PREFIX = "shift+";
 
 /**
- * @param view - the screen view that scopes the listener and announces frequency changes
+ * @param view - the screen view that scopes the listener
  * @param model - the Chladni model the shortcuts act on
  * @param resetAll - the same action as the Reset All button
+ * @param responses - announces keyboard frequency changes
  */
-export function addChladniKeyboardControls(view: ScreenView, model: ChladniModel, resetAll: () => void): void {
-  const frequencyUtterance = new Utterance({ priority: Utterance.LOW_PRIORITY });
+export function addChladniKeyboardControls(
+  view: ScreenView,
+  model: ChladniModel,
+  resetAll: () => void,
+  responses: ScreenResponseNode,
+): void {
+  const announceFrequency = responses.createResponse("object");
 
   // Clamp the frequency change to the valid range, and announce keyboard adjustments
   // without reading every step of an automatic sweep.
@@ -45,10 +51,11 @@ export function addChladniKeyboardControls(view: ScreenView, model: ChladniModel
     model.frequencyProperty.value = model.frequencyRange.constrainValue(currentFrequency + delta);
 
     if (model.frequencyProperty.value !== currentFrequency) {
-      frequencyUtterance.alert = StringUtils.fillIn(a11yStrings.frequencyChangedAlertStringProperty, {
-        frequency: toFixed(model.frequencyProperty.value, 0),
-      });
-      view.addAccessibleContextResponse(frequencyUtterance);
+      announceFrequency(
+        StringUtils.fillIn(a11yStrings.frequencyChangedAlertStringProperty, {
+          frequency: toFixed(model.frequencyProperty.value, 0),
+        }),
+      );
     }
   };
 

@@ -7,10 +7,11 @@
 import { Property } from "scenerystack/axon";
 import { Bounds2, type Vector2 } from "scenerystack/dot";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
-import { RichDragListener } from "scenerystack/scenery";
+import { RichDragListener, Voicing } from "scenerystack/scenery";
 import { RulerNode } from "scenerystack/scenery-phet";
 import { StringManager } from "../../i18n/StringManager.js";
 import ResonanceConstants from "../../ResonanceConstants.js";
+import { formatPosition } from "./formatPosition.js";
 
 const unitStrings = StringManager.getInstance().getUnitStrings();
 const a11yStrings = StringManager.getInstance().getA11yStrings().common;
@@ -23,7 +24,7 @@ const DRAG_MARGIN = 20;
 const KEYBOARD_DRAG_SPEED = 150; // view px per second
 const KEYBOARD_SHIFT_DRAG_SPEED = 50; // slower with Shift
 
-export class OscillatorRulerNode extends RulerNode {
+export class OscillatorRulerNode extends Voicing(RulerNode) {
   /**
    * @param positionProperty - center of the ruler (model m)
    * @param modelViewTransform - the oscillator screens' transform
@@ -56,6 +57,9 @@ export class OscillatorRulerNode extends RulerNode {
         cursor: "move",
         tagName: "div",
         focusable: true,
+        accessibleNameBehavior: Voicing.BASIC_ACCESSIBLE_NAME_BEHAVIOR,
+        accessibleHelpTextBehavior: Voicing.BASIC_HELP_TEXT_BEHAVIOR,
+        accessibleHelpText: a11yStrings.rulerHelpTextStringProperty,
         accessibleName: a11yStrings.controls.rulerAccessibleNameStringProperty,
       },
     );
@@ -75,6 +79,7 @@ export class OscillatorRulerNode extends RulerNode {
     this.addInputListener(
       new RichDragListener({
         positionProperty: positionProperty,
+        end: () => this.voicingSpeakObjectResponse({ objectResponse: formatPosition(positionProperty.value) }),
         transform: modelViewTransform,
         dragBoundsProperty: new Property(modelViewTransform.viewToModelBounds(dragBounds)),
         dragListenerOptions: {

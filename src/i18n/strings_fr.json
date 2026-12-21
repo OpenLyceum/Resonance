@@ -147,7 +147,6 @@
       "visualizationLabel": "Visualisation de la Plaque de Chladni",
       "excitationMarkerLabel": "Point d'Excitation",
       "excitationMarkerDescription": "Marqueur déplaçable indiquant où la plaque est excitée. Utilisez les touches fléchées pour déplacer. Maintenez Shift pour un contrôle précis.",
-      "excitationMarkerVoicingHint": "Utilisez les touches fléchées pour déplacer. Maintenez Shift pour un contrôle précis.",
       "resonancePeakAlert": "Pic de résonance détecté à {{frequency}} Hz",
       "sweepCompleteAlert": "Balayage de fréquence terminé",
       "simulationPlayingAlert": "Simulation en cours",
@@ -170,7 +169,9 @@
       "responseNearPeak": "Près d'un pic de résonance.",
       "responseModerate": "Réponse modérée.",
       "responseLow": "Réponse faible.",
-      "resizeHandleLabel": "Redimensionner la plaque — faites glisser pour changer la taille",
+      "resizeHandleLabel": "Redimensionner la plaque",
+      "resizeHandleHelpText": "Faites glisser le coin ou utilisez les touches fléchées pour redimensionner la plaque. Maintenez la touche Maj enfoncée pour des ajustements plus fins.",
+      "plateSizePattern": "Largeur de la plaque {{width}}, hauteur {{height}}.",
       "speedControlLabel": "Vitesse de la simulation",
       "controls": {
         "materialLabel": "Sélection du Matériau",
@@ -214,6 +215,9 @@
         "traceStopped": "Enregistrement du tracé arrêté"
       },
       "measurementLinePattern": "Ligne de Mesure {{number}}",
+      "measurementLineHelpText": "Utilisez les flèches haut et bas pour déplacer la ligne. Maintenez la touche Maj enfoncée pour plus de précision.",
+      "rulerHelpText": "Utilisez les touches fléchées pour déplacer la règle. Maintenez la touche Maj enfoncée pour plus de précision.",
+      "positionPattern": "Position horizontale {{x}}, position verticale {{y}}.",
       "playingLabel": "en cours",
       "pausedLabel": "en pause",
       "controls": {

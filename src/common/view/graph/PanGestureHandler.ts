@@ -84,10 +84,6 @@ export class PanGestureHandler {
 
     this.listeners.attach(chartRectangle, dragListener);
     chartRectangle.cursor = "move";
-
-    // Keyboard pan: arrow keys translate the chart model ranges.
-    chartRectangle.focusable = true;
-    chartRectangle.tagName = "div";
   }
 
   /**

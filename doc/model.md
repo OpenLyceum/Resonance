@@ -70,6 +70,10 @@ sits at f_peak = f₀·√(1 − 2ζ²) when ζ < 1/√2.
 - Driver work ∫F_drive·v dt and thermal energy ∫b·v² dt are integrated alongside the motion, so a
   driven run shows input power balancing dissipation in steady state.
 
+The spring energy and spring force use the displacement x, not the spring's full extension x − y_plate.
+The plate's share appears separately as the applied force k·y_plate and the driver's work, so the
+books balance, but while the driver is on ½·k·x² is not the energy actually stored in the spring.
+
 Panels also show closed-form steady-state amplitude and phase, RMS displacement and velocity, and
 bandwidth/Q, computed from the formulas above rather than from the trajectory.
 
@@ -84,32 +88,33 @@ bandwidth/Q, computed from the formulas above rather than from the trajectory.
 | Driving frequency f | 0 – 6 Hz | 1.0 Hz |
 | Gravity | off / 1.62 m/s² | off |
 
-The driver starts switched off. Every oscillator screen starts (and resets) in "Same mass" mode,
-which sets m = 1 kg and k = 4π² N/m so that f₀ = 1.0 Hz; with the default b this gives ζ ≈ 0.08.
-(`ResonanceModel` on its own defaults to m = 2.53 kg, k = 100 N/m, also f₀ ≈ 1.0 Hz; the unit
-tests use those values.)
+The driver starts switched off. Single Oscillator opens (and resets) with the "Light and Bouncy" preset.
+The other two oscillator screens open in "Same mass" mode, which sets m = 1 kg and k = 4π² N/m so that
+f₀ = 1.0 Hz; with the default b this gives ζ ≈ 0.08. (`ResonanceModel` on its own defaults to
+m = 2.53 kg, k = 100 N/m, also f₀ ≈ 1.0 Hz; the unit tests use those values.)
 
 ### Multiple oscillators
 
 All oscillators share the driver (amplitude, frequency, on/off), the damping b and gravity; each
-has its own m and k. Oscillator 1 uses the m and k set on the panel; oscillators i = 2…N get
-target frequencies spread evenly up to 5.5 Hz, f_i = 1.0 + (i−1)/(N−1) × 4.5 Hz. The
-configuration mode decides how each m and k is chosen:
+has its own m and k. Oscillator 1 uses the m and k set on the panel. The configuration mode decides
+the rest, spreading oscillators 2…N evenly:
 
 | Mode | Oscillator 1 when the mode is chosen | Others |
 |---|---|---|
-| Same mass | m = 1 kg, k = (2π·1 Hz)² ≈ 39.5 N/m (f₀ = 1 Hz) | same m, k = (2πf_i)²·m |
-| Same spring constant | k = 200 N/m, m = 200/(2π)² ≈ 5.07 kg (f₀ = 1 Hz; just above the 5 kg slider maximum) | same k, m = k/(2πf_i)² |
-| Mixed / Same frequency | keeps the current m, k | m_i = i·m₁, k_i = i·k₁: identical f₀, different masses |
+| Same mass | m = 1 kg, k = (2π·1 Hz)² ≈ 39.5 N/m | same m; k rises so that f₀ runs from 1 Hz up to 5.5 Hz |
+| Same spring constant | m = 5 kg, k ≈ 197 N/m (f₀ = 1 Hz) | same k; m falls so that f₀ runs up to 5.5 Hz |
+| Mixed | keeps the current m, k | m falls and k rises by the same ratio, so f₀ rises by it too, up to 5.5 Hz |
+| Same frequency | keeps the current m, k | m and k rise together, up to N times oscillator 1's: identical f₀ |
 | Custom | keeps the current m, k | each oscillator edited individually |
 
-"Mixed" and "Same frequency" currently compute the same distribution. In the first two modes the
-1.0 → 5.5 Hz ladder holds only while oscillator 1 stays at 1 Hz; editing its m (or k) moves
-oscillator 1 off 1 Hz while the others keep their targets.
+No oscillator leaves the slider ranges (0.1–5 kg, 10–1200 N/m). When oscillator 1 is heavy or stiff the
+others therefore reach a lower top frequency or a smaller multiple.
 
 ### Presets (Single Oscillator)
 
-Six presets in `ResonancePresets.ts` set m, k, b, the drive, and start the mass displaced:
+Six presets in `ResonancePresets.ts` set m, k, b and the drive's amplitude and frequency, and release the
+mass 15 cm above its rest position. The driver stays as it was. Changing m, k or b afterwards turns the
+menu to "Custom".
 
 | Preset | m | k | b (N·s/m) | Drive | Notes |
 |---|---|---|---|---|---|
@@ -155,7 +160,7 @@ revealing the plate's standing-wave patterns at resonant frequencies.
 - Frequency range **50 – 4000 Hz** (default 500 Hz); the sweep runs at 66 Hz/s at Normal speed
   (6.6 Hz/s at Slow).
 - **Grains:** 1000, 5000, 10 000 (default) or 25 000. Each step a grain takes a random step whose
-  length is proportional to |ψ| at its position, so grains wander out of moving regions and come to
+  length is proportional to |ψ| at its position and to the square root of the time step, so grains wander out of moving regions and come to
   rest where ψ ≈ 0. Grains that leave the plate are clamped to the edge (default) or removed.
 - **Resonance curve:** strength versus frequency is precomputed at 4 samples per Hz across the
   full range, filled in progressively in the background; optional sonification plays it.

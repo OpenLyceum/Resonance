@@ -58,6 +58,9 @@ type SelfOptions = {
 
 export type BaseOscillatorScreenViewOptions = SelfOptions & ScreenViewOptions;
 
+/** Least gap between the control panel and the Reset All button below it, px. */
+const CONTROL_PANEL_BOTTOM_GAP = 6;
+
 export class BaseOscillatorScreenView extends ScreenView {
   protected readonly model: BaseOscillatorScreenModel;
   protected readonly modelViewTransform: ModelViewTransform2;
@@ -213,6 +216,12 @@ export class BaseOscillatorScreenView extends ScreenView {
       bottom: this.layoutBounds.maxY - ResonanceConstants.RESET_ALL_BOTTOM_MARGIN,
     });
     this.addChild(resetAllButton);
+
+    // The tallest panels would reach under the Reset All button, so scale them to end above it.
+    const { right: panelRight, top: panelTop } = this.controlPanel;
+    this.controlPanel.maxHeight = resetAllButton.top - CONTROL_PANEL_BOTTOM_GAP - panelTop;
+    this.controlPanel.right = panelRight;
+    this.controlPanel.top = panelTop;
 
     // ===== PLAYBACK CONTROLS =====
     const playbackControls = new OscillatorPlaybackControlNode(model, this.layoutBounds);

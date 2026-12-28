@@ -162,7 +162,9 @@ export class ParticleManager {
     }
 
     // Scale factor for reasonable animation speed (normalize to target FPS)
-    const timeScale = dt * TARGET_FPS;
+    // A random walk spreads as the square root of time, so the step does too: the pattern then forms at
+    // the same rate at any frame rate, and Slow is slower by exactly its factor.
+    const timeScale = Math.sqrt(dt * TARGET_FPS);
 
     const halfWidth = this.plateWidthProperty.value / 2;
     const halfHeight = this.plateHeightProperty.value / 2;

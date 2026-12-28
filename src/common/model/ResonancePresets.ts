@@ -29,6 +29,9 @@ export function getPresetName(preset: ResonancePreset): ReadOnlyProperty<string>
   return presetStrings[`${preset.nameKey}StringProperty`];
 }
 
+/** Where every preset releases the mass, m above its rest position: a clear swing that stays on screen. */
+const RELEASE_HEIGHT = 0.15;
+
 /**
  * Predefined presets demonstrating different damping regimes and resonance
  */
@@ -38,7 +41,7 @@ export const ResonancePresets: readonly ResonancePreset[] = [
     mass: 0.5,
     springConstant: 50,
     damping: 0.1,
-    initialPosition: 1.0,
+    initialPosition: RELEASE_HEIGHT,
     drivingAmplitude: 0.01, // 1 cm displacement
     drivingFrequency: 1.6, // Near natural frequency ~1.59 Hz
   },
@@ -47,7 +50,7 @@ export const ResonancePresets: readonly ResonancePreset[] = [
     mass: 5.0,
     springConstant: 10, // Minimum k for slow natural frequency
     damping: 0.5,
-    initialPosition: 1.0,
+    initialPosition: RELEASE_HEIGHT,
     drivingAmplitude: 0.015, // 1.5 cm displacement
     drivingFrequency: 0.2, // Near natural frequency √(10/5)/(2π) ≈ 0.225 Hz
   },
@@ -59,7 +62,7 @@ export const ResonancePresets: readonly ResonancePreset[] = [
     mass: 0.1,
     springConstant: 16,
     damping: 0.5, // ζ = 0.5/2.53 ≈ 0.2 (underdamped)
-    initialPosition: 1.0,
+    initialPosition: RELEASE_HEIGHT,
     drivingAmplitude: 0.01, // 1 cm displacement
     drivingFrequency: 2.0, // At natural frequency
   },
@@ -68,7 +71,7 @@ export const ResonancePresets: readonly ResonancePreset[] = [
     mass: 0.1,
     springConstant: 16,
     damping: 2.5, // ζ = 2.5/2.53 ≈ 1.0 (critical damping)
-    initialPosition: 1.0,
+    initialPosition: RELEASE_HEIGHT,
     drivingAmplitude: 0.01, // 1 cm displacement
     drivingFrequency: 2.0, // At natural frequency
   },
@@ -77,7 +80,7 @@ export const ResonancePresets: readonly ResonancePreset[] = [
     mass: 0.1,
     springConstant: 16,
     damping: 4.0, // ζ = 4.0/2.53 ≈ 1.6 (overdamped)
-    initialPosition: 1.0,
+    initialPosition: RELEASE_HEIGHT,
     drivingAmplitude: 0.01, // 1 cm displacement
     drivingFrequency: 2.0, // At natural frequency
   },
@@ -86,8 +89,19 @@ export const ResonancePresets: readonly ResonancePreset[] = [
     mass: 1.0,
     springConstant: 10.0,
     damping: 0.3, // Light damping for clear resonance
-    initialPosition: 0.5,
+    initialPosition: RELEASE_HEIGHT,
     drivingAmplitude: 0.01, // 1 cm displacement
     drivingFrequency: 0.503, // Exactly at natural frequency √(10/1)/(2π) ≈ 0.503 Hz
   },
 ];
+
+/** The preset the single-oscillator screen opens with. */
+export const DEFAULT_PRESET: ResonancePreset = getPreset("lightAndBouncy");
+
+function getPreset(nameKey: ResonancePreset["nameKey"]): ResonancePreset {
+  const preset = ResonancePresets.find((candidate) => candidate.nameKey === nameKey);
+  if (!preset) {
+    throw new Error(`No preset ${nameKey}`);
+  }
+  return preset;
+}

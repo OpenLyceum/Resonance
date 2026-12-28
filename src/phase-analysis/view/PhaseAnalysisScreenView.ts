@@ -17,11 +17,12 @@ import type { PhaseAnalysisModel } from "../model/PhaseAnalysisModel.js";
 const controlStrings = StringManager.getInstance().getControlStrings();
 
 // ===== Graph layout (view px), in the upper-left area of the screen =====
-const GRAPH_WIDTH = 350;
+const GRAPH_WIDTH = 305;
 const GRAPH_HEIGHT = 250;
-const GRAPH_LEFT_MARGIN = 20;
+const GRAPH_LEFT_MARGIN = 65; // room for the vertical axis labels
 const GRAPH_TOP_MARGIN = 60; // leaves room for the checkbox, header bar and title above
 const GRAPH_CHECKBOX_TOP_MARGIN = 10;
+const CHECKBOX_LEFT_MARGIN = 20;
 
 export type PhaseAnalysisScreenViewOptions = BaseOscillatorScreenViewOptions;
 
@@ -177,7 +178,7 @@ export class PhaseAnalysisScreenView extends BaseOscillatorScreenView {
     this.configurableGraph.y = this.layoutBounds.top + GRAPH_TOP_MARGIN;
 
     // Position the checkbox above the graph
-    checkbox.left = this.layoutBounds.left + GRAPH_LEFT_MARGIN;
+    checkbox.left = this.layoutBounds.left + CHECKBOX_LEFT_MARGIN;
     checkbox.top = this.layoutBounds.top + GRAPH_CHECKBOX_TOP_MARGIN;
   }
 

@@ -4,7 +4,7 @@
  * and damping.
  */
 
-import { NumberProperty, Property } from "scenerystack/axon";
+import { NumberProperty, Property, type TReadOnlyProperty } from "scenerystack/axon";
 import { Bounds2, Range, toFixed } from "scenerystack/dot";
 import { StringUtils } from "scenerystack/phetcommon";
 import { AlignBox, HBox, Node, Text, VBox } from "scenerystack/scenery";
@@ -26,47 +26,28 @@ const unitStrings = StringManager.getInstance().getUnitStrings();
 const a11yStrings = StringManager.getInstance().getA11yStrings().common;
 
 /**
- * The presets to show in the combo box for single oscillator mode.
- * Excludes "resonanceDemo" as it's not a physical preset name.
- */
-const DISPLAY_PRESETS: ResonancePreset[] = ResonancePresets.filter((p) => p.nameKey !== "resonanceDemo");
-
-/**
- * Creates the preset combo box for single oscillator mode.
- * Allows the user to quickly set mass, spring constant, and damping
- * to predefined configurations.
+ * Creates the preset combo box for single oscillator mode, with "Custom" for settings that match none.
  * @param model - The oscillator screen model
- * @param singleOscillatorMode - If true, applies preset values to the model
  */
-export function createPresetControls(
-  model: BaseOscillatorScreenModel,
-  singleOscillatorMode: boolean,
-): {
+export function createPresetControls(model: BaseOscillatorScreenModel): {
   presetBox: VBox;
   presetComboBoxListParent: Node;
-  presetProperty: Property<ResonancePreset>;
 } {
-  const displayPresets = DISPLAY_PRESETS;
-
-  // Default to "Heavy and Slow"
-  const defaultPreset = displayPresets.find((p) => p.nameKey === "lightAndBouncy") ?? displayPresets[0];
-  if (defaultPreset === undefined) {
-    throw new Error("DISPLAY_PRESETS must be non-empty");
-  }
-
-  const presetProperty = new Property<ResonancePreset>(defaultPreset);
-
-  const comboBoxItems: ComboBoxItem<ResonancePreset>[] = displayPresets.map((preset) => ({
-    value: preset,
-    createNode: () =>
-      new Text(getPresetName(preset), {
-        font: ResonanceConstants.CONTROL_FONT,
-      }),
-  }));
+  const createItem = (
+    value: ResonancePreset | null,
+    nameProperty: TReadOnlyProperty<string>,
+  ): ComboBoxItem<ResonancePreset | null> => ({
+    value,
+    createNode: () => new Text(nameProperty, { font: ResonanceConstants.CONTROL_FONT }),
+  });
+  const comboBoxItems = [
+    ...ResonancePresets.map((preset) => createItem(preset, getPresetName(preset))),
+    createItem(null, controlStrings.customStringProperty),
+  ];
 
   const presetComboBoxListParent = new Node();
 
-  const presetComboBox = new ComboBox(presetProperty, comboBoxItems, presetComboBoxListParent, {
+  const presetComboBox = new ComboBox(model.presetProperty, comboBoxItems, presetComboBoxListParent, {
     accessibleName: a11yStrings.controls.resonatorPanel.presetLabelStringProperty,
     xMargin: ResonanceConstants.COMBO_BOX_X_MARGIN,
     yMargin: ResonanceConstants.COMBO_BOX_Y_MARGIN,
@@ -84,18 +65,7 @@ export function createPresetControls(
     align: "left",
   });
 
-  // Apply preset when selection changes (only in single oscillator mode)
-  // In multiple oscillator mode, the configuration mode (SAME_MASS, etc.) controls parameters
-  if (singleOscillatorMode) {
-    presetProperty.link((preset: ResonancePreset) => {
-      const resonator = model.resonanceModel;
-      resonator.massProperty.value = preset.mass;
-      resonator.springConstantProperty.value = preset.springConstant;
-      resonator.dampingProperty.value = preset.damping;
-    });
-  }
-
-  return { presetBox, presetComboBoxListParent, presetProperty };
+  return { presetBox, presetComboBoxListParent };
 }
 
 /**

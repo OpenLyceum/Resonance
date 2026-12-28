@@ -56,6 +56,7 @@ const CURVE_LABEL_SPACING = 5;
 
 /** Gap between the control panel and the resonance curve below it (view px). */
 const CURVE_TOP_MARGIN = 15;
+const CURVE_RIGHT_MARGIN = 28; // px between the resonance curve and Reset All
 
 /** An overlay drawn over the plate, sized to the visualization and pinned to its top-left corner. */
 type PlateOverlay = Node & {
@@ -170,7 +171,6 @@ export class ChladniScreenView extends ScreenView {
       spacing: CURVE_LABEL_SPACING,
       align: "center",
     });
-    curveContainer.right = this.layoutBounds.maxX - ResonanceConstants.CONTROL_PANEL_RIGHT_MARGIN;
     curveContainer.top = this.controlPanel.bottom + CURVE_TOP_MARGIN;
     this.addChild(curveContainer);
 
@@ -211,6 +211,9 @@ export class ChladniScreenView extends ScreenView {
       bottom: this.layoutBounds.maxY - ResonanceConstants.RESET_ALL_BOTTOM_MARGIN,
     });
     this.addChild(resetAllButton);
+
+    // Beside the button rather than under it, with room for the "Hz" that hangs off the axis
+    curveContainer.right = resetAllButton.left - CURVE_RIGHT_MARGIN;
 
     // Resize the visualization and its overlays whenever the plate dimensions change
     Multilink.multilink([model.plateWidthProperty, model.plateHeightProperty], () => this.updateVisualizationSize());

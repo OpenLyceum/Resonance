@@ -144,11 +144,7 @@ export class OscillatorControlPanel extends Panel {
     // --- Create all controls using extracted methods ---
 
     // Preset combo box (only shown and applied in single oscillator mode)
-    const {
-      presetBox,
-      presetComboBoxListParent,
-      presetProperty: _presetProperty,
-    } = createPresetControls(model, singleOscillatorMode);
+    const { presetBox, presetComboBoxListParent } = createPresetControls(model);
 
     const gravityEnabledProperty = OscillatorControlPanel.createGravityProperty(model);
 

@@ -96,21 +96,22 @@ export abstract class BaseModel implements ODEModel {
       return;
     }
 
-    // Cap dt to prevent large jumps when user switches tabs or browser loses focus
-    const cappedDt = Math.min(dt, 0.1);
-
-    // Apply time speed multiplier (only when playing automatically)
-    let adjustedDt = cappedDt;
-    if (!forceStep) {
-      const speedMultiplier = this.timer.speedMultiplier;
-      adjustedDt = cappedDt * speedMultiplier;
-    }
+    const adjustedDt = this.getModelTimeStep(dt, forceStep);
 
     // Integrate the physics with sub-step callback for data collection
     this.advanceState(adjustedDt);
 
     // Update time
     this.timer.advance(adjustedDt);
+  }
+
+  /**
+   * Model time covered by a frame of `dt` seconds, whether or not the model is playing. Capped so that
+   * returning to a background tab causes no jump; a manual step ignores the speed setting.
+   */
+  public getModelTimeStep(dt: number, forceStep: boolean = false): number {
+    const cappedDt = Math.min(dt, 0.1);
+    return forceStep ? cappedDt : cappedDt * this.timer.speedMultiplier;
   }
 
   /** Advance state while allowing subclasses to constrain user-controlled motion. */

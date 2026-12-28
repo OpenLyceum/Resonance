@@ -36,11 +36,6 @@ export interface ResonanceCurveCalculatorOptions {
 const PROGRESSIVE_CHUNK_SIZE = 500;
 
 /**
- * Callback type for progressive computation completion
- */
-export type ProgressCallback = (progress: number) => void;
-
-/**
  * ResonanceCurveCalculator handles precomputation and retrieval of resonance curve data.
  * It maintains a cache of strength values across the full frequency range for efficient
  * graph rendering.
@@ -56,9 +51,6 @@ export class ResonanceCurveCalculator {
   private readonly precomputedStrengths: Float32Array;
   private precomputedMaxStrength: number;
 
-  // Progressive computation state
-  private progressiveIndex: number = 0;
-  private progressiveMaxStrength: number = 0;
   private progressiveAnimationId: number | null = null;
   private computationVersion: number = 0;
 
@@ -82,80 +74,52 @@ export class ResonanceCurveCalculator {
     // Cancel any in-progress progressive computation
     this.cancelProgressiveComputation();
 
-    let maxStrength = 0;
-
-    for (let i = 0; i < TOTAL_CURVE_SAMPLES; i++) {
-      const freq = FREQUENCY_MIN + i / CURVE_SAMPLES_PER_HZ;
-      const s = this.modalCalculator.strength(freq);
-      this.precomputedStrengths[i] = s;
-      if (s > maxStrength) {
-        maxStrength = s;
-      }
-    }
-
-    this.precomputedMaxStrength = maxStrength;
+    this.precomputedMaxStrength = this.computeSamples(0, TOTAL_CURVE_SAMPLES);
     this.computationVersion++;
   }
 
   /**
-   * Start progressive recomputation that spreads work across multiple frames.
-   * Returns a promise that resolves when computation is complete.
-   *
-   * @param onProgress - Optional callback called with progress (0-1) after each chunk
-   * @returns Promise that resolves when computation is complete
+   * Recomputes the curve without stalling the page: the visible window around `visibleFrequency` at
+   * once, then the rest in chunks over the next frames. `onUpdate` runs when the whole curve, and so
+   * the maximum it is scaled by, is current again. A newer call replaces one still in progress.
    */
-  public recomputeProgressive(onProgress?: ProgressCallback): Promise<void> {
-    // Cancel any in-progress computation
+  public recomputeProgressive(visibleFrequency: number, onUpdate: () => void): void {
     this.cancelProgressiveComputation();
-
-    // Increment version to invalidate any stale callbacks
     const version = ++this.computationVersion;
 
-    // Initialize progressive state
-    this.progressiveIndex = 0;
-    this.progressiveMaxStrength = 0;
+    const window = this.getGraphWindowRange(visibleFrequency);
+    const toIndex = (frequency: number) => roundSymmetric((frequency - FREQUENCY_MIN) * CURVE_SAMPLES_PER_HZ);
+    this.computeSamples(toIndex(window.min), Math.min(toIndex(window.max) + 1, TOTAL_CURVE_SAMPLES));
 
-    return new Promise<void>((resolve) => {
-      const processChunk = () => {
-        // Check if this computation was superseded
-        if (version !== this.computationVersion) {
-          resolve();
-          return;
-        }
+    let index = 0;
+    let maxStrength = 0;
+    const processChunk = () => {
+      if (version !== this.computationVersion) {
+        return;
+      }
+      const end = Math.min(index + PROGRESSIVE_CHUNK_SIZE, TOTAL_CURVE_SAMPLES);
+      maxStrength = Math.max(maxStrength, this.computeSamples(index, end));
+      index = end;
+      if (index < TOTAL_CURVE_SAMPLES) {
+        this.progressiveAnimationId = requestAnimationFrame(processChunk);
+      } else {
+        this.progressiveAnimationId = null;
+        this.precomputedMaxStrength = maxStrength;
+        onUpdate();
+      }
+    };
+    this.progressiveAnimationId = requestAnimationFrame(processChunk);
+  }
 
-        const endIndex = Math.min(this.progressiveIndex + PROGRESSIVE_CHUNK_SIZE, TOTAL_CURVE_SAMPLES);
-
-        // Process this chunk
-        for (let i = this.progressiveIndex; i < endIndex; i++) {
-          const freq = FREQUENCY_MIN + i / CURVE_SAMPLES_PER_HZ;
-          const s = this.modalCalculator.strength(freq);
-          this.precomputedStrengths[i] = s;
-          if (s > this.progressiveMaxStrength) {
-            this.progressiveMaxStrength = s;
-          }
-        }
-
-        this.progressiveIndex = endIndex;
-
-        // Report progress
-        if (onProgress) {
-          onProgress(this.progressiveIndex / TOTAL_CURVE_SAMPLES);
-        }
-
-        // Check if complete
-        if (this.progressiveIndex >= TOTAL_CURVE_SAMPLES) {
-          this.precomputedMaxStrength = this.progressiveMaxStrength;
-          this.progressiveAnimationId = null;
-          resolve();
-        } else {
-          // Schedule next chunk
-          this.progressiveAnimationId = requestAnimationFrame(processChunk);
-        }
-      };
-
-      // Start processing
-      this.progressiveAnimationId = requestAnimationFrame(processChunk);
-    });
+  /** Fills samples [start, end) and returns the largest of them. */
+  private computeSamples(start: number, end: number): number {
+    let maxStrength = 0;
+    for (let i = start; i < end; i++) {
+      const strength = this.modalCalculator.strength(FREQUENCY_MIN + i / CURVE_SAMPLES_PER_HZ);
+      this.precomputedStrengths[i] = strength;
+      maxStrength = Math.max(maxStrength, strength);
+    }
+    return maxStrength;
   }
 
   /**

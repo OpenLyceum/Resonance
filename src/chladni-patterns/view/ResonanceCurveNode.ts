@@ -182,6 +182,8 @@ export class ResonanceCurveNode extends Node {
       },
     );
 
+    model.resonanceCurveUpdatedEmitter.addListener(() => this.updateCurveFromPrecomputed());
+
     // --- Accessibility (PDOM) Setup ---
     this.tagName = "div";
     this.ariaRole = "img";

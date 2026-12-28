@@ -24,7 +24,7 @@
  * - PlaybackStateMachine: Animation state management
  */
 
-import { Multilink, NumberProperty, Property, StringUnionProperty } from "scenerystack/axon";
+import { Emitter, Multilink, NumberProperty, Property, StringUnionProperty } from "scenerystack/axon";
 import { Range, Vector2 } from "scenerystack/dot";
 import { TimeSpeed } from "scenerystack/scenery-phet";
 import { FrequencySweepController } from "../../common/model/FrequencySweepController.js";
@@ -136,6 +136,9 @@ export class ChladniModel {
     return this.plateGeometry.heightProperty;
   }
 
+  /** Emits once the whole resonance curve is current again after a change to the plate. */
+  public readonly resonanceCurveUpdatedEmitter = new Emitter();
+
   // Actual particle count (from particle manager)
   public readonly actualParticleCountProperty: NumberProperty;
 
@@ -185,22 +188,6 @@ export class ChladniModel {
       this.playbackStateMachine.onSweepComplete();
     });
 
-    // Pause/resume sweep animation based on playback state
-    this.playbackStateMachine.isPlayingProperty.lazyLink((isPlaying) => {
-      if (this.sweepController.isSweeping) {
-        if (isPlaying) {
-          this.sweepController.resumeSweep();
-        } else {
-          this.sweepController.pauseSweep();
-        }
-      }
-    });
-
-    // Update sweep speed when time speed changes
-    this.timer.timeSpeedProperty.lazyLink(() => {
-      this.sweepController.setSpeedFactor(this.timer.speedMultiplier);
-    });
-
     // Create modal calculator
     this.modalCalculator = new ModalCalculator({
       materialProperty: this.materialProperty,
@@ -243,15 +230,15 @@ export class ChladniModel {
     });
 
     // Recompute resonance curve when material or excitation position changes
-    this.materialProperty.link(() => {
+    this.materialProperty.lazyLink(() => {
       this.cachedWaveNumber = this.modalCalculator.calculateWaveNumber(this.frequencyProperty.value);
       this.modalCalculator.invalidateModeCache();
-      this.resonanceCurveCalculator.recompute();
+      this.recomputeResonanceCurve();
     });
 
-    this.excitationPositionProperty.link(() => {
+    this.excitationPositionProperty.lazyLink(() => {
       this.modalCalculator.invalidateModeCache();
-      this.resonanceCurveCalculator.recompute();
+      this.recomputeResonanceCurve();
     });
 
     // Regenerate particles when grain count changes
@@ -262,10 +249,17 @@ export class ChladniModel {
     // Recompute when plate dimensions change - using Multilink for coordinated updates
     Multilink.lazyMultilink([this.plateGeometry.widthProperty, this.plateGeometry.heightProperty], () => {
       this.modalCalculator.updateCachedDamping();
-      this.resonanceCurveCalculator.recompute();
+      this.recomputeResonanceCurve();
       this.particleManager.clampToBounds();
       this.plateGeometry.clampExcitationPosition(this.excitationPositionProperty);
     });
+  }
+
+  /** Brings the curve up to date after a change to the plate, without holding up the page. */
+  private recomputeResonanceCurve(): void {
+    this.resonanceCurveCalculator.recomputeProgressive(this.frequencyProperty.value, () =>
+      this.resonanceCurveUpdatedEmitter.emit(),
+    );
   }
 
   /**
@@ -297,11 +291,12 @@ export class ChladniModel {
    * The dt is scaled by the current time speed multiplier.
    */
   public step(dt: number, forceStep: boolean = false): void {
-    // Note: Frequency sweep is now handled automatically by Animation in the sweep controller.
-    // The animation runs independently and notifies completion via sweepCompletedEmitter.
-
     // Scale dt by time speed multiplier
     const adjustedDt = dt * this.timer.speedMultiplier;
+
+    if (this.isPlayingProperty.value || forceStep) {
+      this.sweepController.step(adjustedDt);
+    }
 
     // Delegate particle stepping to particle manager
     this.particleManager.step(adjustedDt, (x, y) => this.psi(x, y), forceStep);

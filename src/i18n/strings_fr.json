@@ -234,6 +234,7 @@
           "sweepButtonDescription": "Balaye automatiquement la plage de fréquence du minimum au maximum"
         },
         "playbackControl": {
+          "stepBackward": "Reculer d'un pas",
           "label": "Contrôles de Lecture",
           "description": "Contrôles pour la vitesse de lecture et lecture/pause",
           "speedControlLabel": "Vitesse de Simulation",

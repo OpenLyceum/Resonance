@@ -234,6 +234,7 @@
           "sweepButtonDescription": "Barre automáticamente el rango de frecuencia de mínimo a máximo"
         },
         "playbackControl": {
+          "stepBackward": "Retroceder un paso",
           "label": "Controles de Reproducción",
           "description": "Controles para la velocidad de reproducción y reproducir/pausar",
           "speedControlLabel": "Velocidad de Simulación",

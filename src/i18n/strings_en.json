@@ -234,6 +234,7 @@
           "sweepButtonDescription": "Automatically sweeps through the frequency range from minimum to maximum"
         },
         "playbackControl": {
+          "stepBackward": "Step Backward",
           "label": "Playback Controls",
           "description": "Controls for simulation playback speed and play/pause",
           "speedControlLabel": "Simulation Speed",

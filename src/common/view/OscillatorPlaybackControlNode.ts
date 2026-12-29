@@ -62,6 +62,7 @@ export class OscillatorPlaybackControlNode extends HBox {
         },
       },
       stepBackwardButtonOptions: {
+        accessibleName: a11yStrings.controls.playbackControl.stepBackwardStringProperty,
         listener: () => {
           model.step(-ResonanceConstants.STEP_DT, true);
         },
